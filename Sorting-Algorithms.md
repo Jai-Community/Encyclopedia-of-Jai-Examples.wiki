@@ -23,3 +23,23 @@ bubble_sort :: (array: [] int) {
     }
 }
 ```
+
+# Selection Sort
+Selection Sort is a simple comparison-based sorting algorithm. It works by dividing the input list into two parts: the sorted portion and the unsorted portion. The algorithm repeatedly selects the smallest (or largest, depending on the order) element from the unsorted portion and swaps it with the first unsorted element, gradually growing the sorted portion.
+
+The following selection sort algorithm below sorts all the elements in an array in ascending order.
+```
+selection_sort :: (array: [] int) {
+    N := array.count - 1;
+    for i : 0..N {
+        ele := i;
+        for j : (i+1)..N {
+            if array[j] < array[ele] {
+                ele = j;
+            }
+        }
+        array[ele], array[i] = array[i], array[ele];
+    }
+
+}
+```
