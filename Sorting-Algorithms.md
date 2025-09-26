@@ -43,3 +43,45 @@ selection_sort :: (array: [] int) {
 
 }
 ```
+
+# Quicksort
+Quicksort is an efficient, general-purpose sorting algorithm with a time complexity of O(n log n). It is one of the most commonly used algorithmS for sorting.
+
+## Steps Involved in quicksort
+Quicksort selects a pivot element from the array and partitions the other elements into two sub-arrays:
+* Elements less than the pivot
+* Elements greater than the pivot
+It then recursively applies the same logic to the sub-arrays.
+
+```
+quicksort :: (array: [] int) {
+
+    partition :: (array: [] int, low: int, high: int) -> int {
+        pivot := array[high];
+
+        i := low;
+        j := low;
+        while j < high {
+            if array[j] < pivot {
+                array[i], array[j] = array[j], array[i];
+                i += 1;
+            }
+            j += 1;
+        }
+        array[i], array[high] = array[high], array[i];
+        return i;
+    }
+
+    quicksort_helper :: (array: [] int, low: int, high: int) {
+        if (low >= high || low < 0) {
+            return;
+        }
+
+        p := partition(array, low, high);
+        quicksort_helper(array, low, p - 1);
+        quicksort_helper(array, p + 1, high);
+    }
+
+    quicksort_helper(array, 0, array.count - 1);
+}
+```
