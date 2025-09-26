@@ -45,7 +45,7 @@ selection_sort :: (array: [] int) {
 ```
 
 # Quicksort
-Quicksort is an efficient, general-purpose sorting algorithm with a time complexity of O(n log n). It is one of the most commonly used algorithmS for sorting.
+Quicksort is an efficient, general-purpose sorting algorithm with a time complexity of O(n log n). It is one of the most commonly used algorithms for sorting.
 
 ## Steps Involved in quicksort
 Quicksort selects a pivot element from the array and partitions the other elements into two sub-arrays:
