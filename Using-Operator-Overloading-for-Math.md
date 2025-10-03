@@ -51,6 +51,23 @@ c := a - b;
 print("c = %\n", c);
 ```
 
+# Vector Negation
+Here is how one can overload the negation operator for `Vec3`.
+```
+operator - :: (a: Vec3) -> Vec3 {
+    b: Vec3;
+    b.x = -a.x;
+    b.y = -a.y;
+    b.z = -a.z;
+    return b;
+}
+```
+This is a short example demonstrating vector negation:
+```
+a := Vec3.{1, 2, 3};
+b := -a;
+print("b = %\n", b);
+```
 
 # Vector Scalar Multiplication
 
