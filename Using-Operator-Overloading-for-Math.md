@@ -9,6 +9,8 @@ Vec3 :: struct {
 }
 ```
 
+# Vector Addition
+
 Given the above definition, one can overload the addition operator as follows:
 ```
 operator + :: (a: Vec3, b: Vec3) -> Vec3 {
@@ -20,6 +22,16 @@ operator + :: (a: Vec3, b: Vec3) -> Vec3 {
 }
 ```
 
+This is a short example demonstrating vector addition:
+```
+a := Vec3.{1, 2, 3};
+b := Vec3.{3, 4, 5};
+c := a + b;
+print("c = %\n", c);
+```
+
+# Vector Subtraction
+
 Here is how one can overload the subtraction operator for `Vec3`.
 ```
 operator - :: (a: Vec3, b: Vec3) -> Vec3 {
@@ -30,3 +42,39 @@ operator - :: (a: Vec3, b: Vec3) -> Vec3 {
     return c;
 }
 ```
+
+This is a short example demonstrating vector subtraction:
+```
+a := Vec3.{1, 2, 3};
+b := Vec3.{3, 4, 5};
+c := a - b;
+print("c = %\n", c);
+```
+
+
+# Vector Scalar Multiplication
+
+One can overload the multiplication operator so that `Vec3` can support scalar multiplication. We can attach the `#symmetric` keyword to the function so that the scalar `float` value is swappable with the `Vec3`; in this way, we do not need to define two different functions to represent scalar multiplication.
+
+```
+operator * :: (a: Vec3, b: float) -> Vec3 #symmetric {
+    c: Vec3 = a;
+    c.x *= b;
+    c.y *= b;
+    c.z *= b;
+    return c;
+}
+```
+
+When we compile the example below, the ordering of the `Vec3` and scalar `float` value does not need matter.
+```
+a: Vec3 = Vec3.{1, 2, 3};
+b: float = 3.0;
+c := a * b; 
+d := b * a; // <- perform commutative scalar multiplication 
+print("c = %\n", c);
+print("d = %\n", d);
+```
+
+
+
