@@ -85,3 +85,40 @@ quicksort :: (array: [] int) {
     quicksort_helper(array, 0, array.count - 1);
 }
 ```
+
+# Linear Search
+A linear search is a basic search algorithm that examines each element of an array one by one until it finds the correct value. 
+```
+linear_search :: (array: [] int, value: int) -> found: bool, index: int {
+    index := -1;
+    i := 0;
+    while i < array.count {
+        if array[i] == value {
+            return true, i;
+        }
+        i += 1;
+    }
+    return false, -1;
+}
+```
+
+# Binary Search
+Binary search is a search algorithm that efficiently finds the position of a target value within a sorted array within **O(log n)** time.
+
+```
+binary_search :: (array: [] int, value: int) -> found: bool, index: int {
+    low := 0;
+    high := array.count - 1;
+    while low <= high {
+        mid := (low + high) / 2;
+        if array[mid] == value {
+            return true, mid;
+        } else if array[mid] < value {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return false, -1;
+}
+```
