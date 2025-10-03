@@ -7,7 +7,7 @@ This page will describe:
 # Fizz Buzz
 Fizz buzz is a group word game for children to teach them about division. Players take turns to count incrementally, replacing any number divisible by three with the word "fizz", and any number divisible by five with the word "buzz", and any number divisible by both three and five with the word "fizzbuzz". Fizz buzz has been used as an interview screening device for software engineers.
 
-# Fizz Buzz using a while loop.
+## Fizz Buzz using a while loop.
 ```
 main :: () {
 
@@ -29,7 +29,7 @@ main :: () {
 #import "Basic";
 ```
 
-# Fizz Buzz using a for loop.
+## Fizz Buzz using a for loop.
 
 ```
 main :: () {
