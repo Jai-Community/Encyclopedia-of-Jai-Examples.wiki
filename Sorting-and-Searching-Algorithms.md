@@ -105,6 +105,7 @@ linear_search :: (array: [] int, value: int) -> found: bool, index: int {
 # Binary Search
 Binary search is a search algorithm that efficiently finds the position of a target value within a sorted array within **O(log n)** time.
 
+## Iterative Binary Search
 ```
 binary_search :: (array: [] int, value: int) -> found: bool, index: int {
     low := 0;
@@ -120,5 +121,30 @@ binary_search :: (array: [] int, value: int) -> found: bool, index: int {
         }
     }
     return false, -1;
+}
+```
+
+## Recursive Binary Search
+```
+binary_search :: (array: [] int, value: int) -> found: bool, index: int {
+    binary_search_helper :: (array: [] int, value: int, low: int, high: int) -> found: bool, index: int {
+        if low > high {
+            return false, -1;
+        }
+
+        mid := (low + high) / 2;
+        if array[mid] == value {
+            return true, mid;
+        } else if array[mid] < value {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+        found, index := binary_search_helper(array, value, mid + 1, high);
+        return found, index;
+    }
+
+    found, index := binary_search_helper(array, value, 0, array.count - 1);
+    return found, index;
 }
 ```
