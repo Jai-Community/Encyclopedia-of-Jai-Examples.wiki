@@ -150,3 +150,26 @@ max_area :: (height: [] int) -> int {
     return max_value;
 }
 ```
+
+## Optimized Solution
+This is a highly optimized solution to the problem that runs in linear time. For this solution, we track two indices: one starting at the beginning of the array and one at the last element of the array. We always move the pointer that points to the lower line.
+```
+max_area :: (height: [] int) -> int {
+    max_value := 0;
+    i := 0;
+    j := height.count - 1;
+    while i <= j  {
+        area := j - i;
+        if height[i] < height[j]  {
+            area *= height[i];
+            i += 1;
+        } else {
+            area *= height[j];
+            j += 1;
+        }
+        max_value = ifx area > max_value then area else max_value;
+    }
+    return max_value;
+}
+```
+
