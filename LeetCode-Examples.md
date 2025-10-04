@@ -123,3 +123,30 @@ two_sum :: (nums: [] int, value: int) -> int, int {
     return -1, -1;
 }
 ```
+
+# Container With Most Water
+You are given an integer array height of length `n`. There are `n` vertical lines drawn such that the two endpoints of the ith line are `(i, 0)` and `(i, height[i])`.
+
+Find two lines that together with the x-axis form a container, such that the container contains the most water.
+
+Return the maximum amount of water a container can store.
+
+## Naive Solution
+One can naively simulate the solution to the problem in polynomial time. This is a basic solution that runs incredibly slow compared to a more optimized solution.
+```
+max_area :: (height: [] int) -> int {
+    max_value := 0;
+    i := 0;
+    while i < height.count {
+        j := i + 1;
+        while j < height.count {
+            min_value := ifx height[i] < height[j] then height[i] else height[j];
+            area := min_value * (j - i);
+            max_value = ifx area > max_value then area else max_value;
+            j += 1;
+        }
+        i += 1;
+    }
+    return max_value;
+}
+```
