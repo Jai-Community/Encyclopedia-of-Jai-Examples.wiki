@@ -81,6 +81,50 @@ xor_operation :: (n: int, start: int) -> int {
 }
 ```
 
+# Majority Element
+Given an array nums of size `n`, return the majority element. The majority element is the element that appears more than `n / 2` times. You may assume that the majority element always exists in the array.
+
+## Solution by sorting
+To solve the majority element problem, one can sort the array in order from least to greatest. Because the majority element appears more the `n / 2` times, the middle element of a sorted array will always contain the majority.
+```
+majority_element :: (nums: [] int) -> int {
+    quicksort(nums);
+    mid := nums.count / 2;
+    return nums[mid];
+}
+
+quicksort :: (array: [] int) {
+
+    partition :: (array: [] int, low: int, high: int) -> int {
+        pivot := array[high];
+
+        i := low;
+        j := low;
+        while j < high {
+            if array[j] < pivot {
+                array[i], array[j] = array[j], array[i];
+                i += 1;
+            }
+            j += 1;
+        }
+        array[i], array[high] = array[high], array[i];
+        return i;
+    }
+
+    quicksort_helper :: (array: [] int, low: int, high: int) {
+        if (low >= high || low < 0) {
+            return;
+        }
+
+        p := partition(array, low, high);
+        quicksort_helper(array, low, p - 1);
+        quicksort_helper(array, p + 1, high);
+    }
+
+    quicksort_helper(array, 0, array.count - 1);
+}
+```
+
 # Two Sum
 Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
 You may assume that each input would have exactly one solution, and you may not use the same element twice.
