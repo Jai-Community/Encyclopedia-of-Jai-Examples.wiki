@@ -93,5 +93,20 @@ print("c = %\n", c);
 print("d = %\n", d);
 ```
 
+# Vector Dot Product
 
+Dot Product for `Vec3` can be written as follows:
+```
+dot :: (a: Vec3, b: Vec3) -> float {
+    c := (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
+    return c;
+}
+```
+This is a short example demonstrating dot product:
+```
+a := Vec3.{1, 2, 3};
+b := Vec3.{2, 4, 6};
+c := dot(a, b);
+print("c = %\n", c); // <- answer should be 'c = 28.0'
+```
 
