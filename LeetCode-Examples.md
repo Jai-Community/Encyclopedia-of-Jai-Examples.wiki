@@ -65,6 +65,21 @@ Fizz
 FizzBuzz
 ```
 
+# Xor Operation in an Array
+Given an integer `n` and an integer `start`, define an array `nums` where `nums[i] = start + 2 * i` (0-indexed) and `n == nums.length`. Return the bitwise XOR of all elements of nums.
+
+```
+xorOperation :: (n: int, start: int) -> int {
+    value := 0;
+    i := 0;
+    while i < n {
+        value ^= start;
+        start += 2;
+        i += 1;
+    }
+    return value;
+}
+```
 
 # Two Sum
 Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
