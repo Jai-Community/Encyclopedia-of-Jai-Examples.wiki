@@ -72,7 +72,7 @@ You may assume that each input would have exactly one solution, and you may not 
 You can return the answer in any order.
 
 ## Naive Solution
-We can use two nested loops to iterate over the array, examining all the possibilities and finding the two indices.
+We can use two nested loops to iterate over the array, examining all the possibilities and finding the two indices. This naive approach is slow and runs in polynomial time.
 ```
 two_sum :: (nums: [] int, value: int) -> int, int {
     N := nums.count - 1;
@@ -84,6 +84,27 @@ two_sum :: (nums: [] int, value: int) -> int, int {
             }
         }
     }
+    return -1, -1;
+}
+```
+
+## Hash Table Solution
+This is a much more optimized two sum solution using a hash table to store input. This solution runs in linear time.
+```
+two_sum :: (nums: [] int, value: int) -> int, int {
+    // Use the key to represent the array number.
+    // Use the value to represent the array index.
+    table: Table(int, int);
+    for num, i : nums {
+        difference := value - num;
+        j, success := table_find(*table, difference);
+        if success {
+            return i, j;
+        } else {
+            table_add(*table, num, i);
+        }
+    }
+
     return -1, -1;
 }
 ```
