@@ -85,7 +85,7 @@ xor_operation :: (n: int, start: int) -> int {
 Given an array nums of size `n`, return the majority element. The majority element is the element that appears more than `n / 2` times. You may assume that the majority element always exists in the array.
 
 ## Solution by sorting
-To solve the majority element problem, one can sort the array in order from least to greatest. Because the majority element appears more the `n / 2` times, the middle element of a sorted array will always contain the majority.
+To solve the majority element problem, one can sort the array in order from least to greatest. Because the majority element appears more the `n / 2` times, the middle element of a sorted array will always contain the majority. Due to the nature of quicksort, this algorithm runs in O(n log n) time complexity and uses O(1) space.
 ```
 majority_element :: (nums: [] int) -> int {
     quicksort(nums);
@@ -122,6 +122,33 @@ quicksort :: (array: [] int) {
     }
 
     quicksort_helper(array, 0, array.count - 1);
+}
+```
+
+## Solution using a Hash Table
+One can also solve this problem using a Hash Table. The Hash Table key can track the set of values of the array, and the Hash Table value can keep track of the number of times the element appears in the array. At the end, iterate over all key-value pairs and select the key with the highest value. This algorithm runs in linear time O(n), but uses up O(n) memory because the Hash Table has to keep track of all possible elements the array could hold.
+
+```
+majority_element :: (nums: [] int) -> int {
+    table: Table(int, int);
+    for n : nums {
+        table_value, added := find_or_add(*table, n);
+        if added {
+            table_value.* = 1;
+        } else {
+            table_value.* += 1;
+        }
+    }
+
+    count := 0;
+    element := -1;
+    for value, key : table {
+        if(value > count) {
+            count = value;
+            element = key;
+        }
+    }
+    return element;
 }
 ```
 
