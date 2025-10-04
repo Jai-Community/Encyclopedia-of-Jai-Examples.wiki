@@ -24,6 +24,26 @@ bubble_sort :: (array: [] int) {
 }
 ```
 
+# Insertion Sort
+Insertion sort that builds a sorted array one element at a time. Insertion sort iterates, consuming one input element each repetition, and grows a sorted output list. At each iteration, insertion sort removes one element from the input data, finds the correct location within the sorted list, and inserts it there. It repeats until no input elements remain.
+
+The following insertion sort algorithm below sorts all the elements in an array in ascending order.
+```
+insertion_sort :: (array: [] int) {
+    i := 1;
+    while i < array.count {
+        key := array[i];
+        j := i - 1;
+        while j >= 0 && key < array[j] {
+            array[j + 1] = array[j];
+            j -= 1;
+        }
+        array[j + 1] = key;
+        i += 1;
+    }
+}
+```
+
 # Selection Sort
 Selection Sort is a simple comparison-based sorting algorithm. It works by dividing the input list into two parts: the sorted portion and the unsorted portion. The algorithm repeatedly selects the smallest (or largest, depending on the order) element from the unsorted portion and swaps it with the first unsorted element, gradually growing the sorted portion.
 
