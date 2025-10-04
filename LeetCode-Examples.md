@@ -5,9 +5,9 @@ This page will describe:
 * Provide a solution in Jai to solve that problem
 
 # Fizz Buzz
-Fizz buzz is a group word game for children to teach them about division. Players take turns to count incrementally, replacing any number divisible by three with the word "fizz", and any number divisible by five with the word "buzz", and any number divisible by both three and five with the word "fizzbuzz". Fizz buzz has been used as an interview screening device for software engineers.
+**Problem:** Fizz buzz is a group word game for children to teach them about division. Players take turns to count incrementally, replacing any number divisible by three with the word "fizz", and any number divisible by five with the word "buzz", and any number divisible by both three and five with the word "fizzbuzz". Fizz buzz has been used as an interview screening device for software engineers.
 
-## Fizz Buzz using a while loop.
+## Fizz Buzz Solution using a while loop.
 ```
 main :: () {
 
@@ -29,7 +29,7 @@ main :: () {
 #import "Basic";
 ```
 
-## Fizz Buzz using a for loop.
+## Fizz Buzz Solution using a for loop.
 
 ```
 main :: () {
@@ -66,8 +66,9 @@ FizzBuzz
 ```
 
 # Xor Operation in an Array
-Given an integer `n` and an integer `start`, define an array `nums` where `nums[i] = start + 2 * i` (0-indexed) and `n == nums.length`. Return the bitwise XOR of all elements of nums.
+**Problem:** Given an integer `n` and an integer `start`, define an array `nums` where `nums[i] = start + 2 * i` (0-indexed) and `n == nums.length`. Return the bitwise XOR of all elements of nums.
 
+## Solution
 ```
 xor_operation :: (n: int, start: int) -> int {
     value := 0;
@@ -82,7 +83,7 @@ xor_operation :: (n: int, start: int) -> int {
 ```
 
 # Majority Element
-Given an array nums of size `n`, return the majority element. The majority element is the element that appears more than `n / 2` times. You may assume that the majority element always exists in the array.
+**Problem:** Given an array nums of size `n`, return the majority element. The majority element is the element that appears more than `n / 2` times. You may assume that the majority element always exists in the array.
 
 ## Solution by sorting
 To solve the majority element problem, one can sort the array in order from least to greatest. Because the majority element appears more the `n / 2` times, the middle element of a sorted array will always contain the majority. Due to the nature of quicksort, this algorithm runs in O(n log n) time complexity and uses O(1) space.
@@ -155,7 +156,7 @@ majority_element :: (nums: [] int) -> int {
 ```
 
 # Two Sum
-Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
+**Problem:** Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
 You may assume that each input would have exactly one solution, and you may not use the same element twice.
 You can return the answer in any order.
 
@@ -198,7 +199,7 @@ two_sum :: (nums: [] int, value: int) -> int, int {
 ```
 
 # Container With Most Water
-You are given an integer array height of length `n`. There are `n` vertical lines drawn such that the two endpoints of the ith line are `(i, 0)` and `(i, height[i])`.
+**Problem:** You are given an integer array height of length `n`. There are `n` vertical lines drawn such that the two endpoints of the ith line are `(i, 0)` and `(i, height[i])`.
 
 Find two lines that together with the x-axis form a container, such that the container contains the most water.
 
