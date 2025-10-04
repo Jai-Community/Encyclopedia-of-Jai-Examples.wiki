@@ -92,7 +92,9 @@ majority_element :: (nums: [] int) -> int {
     mid := nums.count / 2;
     return nums[mid];
 }
-
+```
+Here is the relevant standard quicksort implementation to give more context to the solution above:
+```
 quicksort :: (array: [] int) {
 
     partition :: (array: [] int, low: int, high: int) -> int {
