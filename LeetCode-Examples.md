@@ -69,7 +69,7 @@ FizzBuzz
 Given an integer `n` and an integer `start`, define an array `nums` where `nums[i] = start + 2 * i` (0-indexed) and `n == nums.length`. Return the bitwise XOR of all elements of nums.
 
 ```
-xorOperation :: (n: int, start: int) -> int {
+xor_operation :: (n: int, start: int) -> int {
     value := 0;
     i := 0;
     while i < n {
