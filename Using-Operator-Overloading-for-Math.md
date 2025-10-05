@@ -148,3 +148,21 @@ operator - :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
     return c;
 }
 ```
+
+# Matrix Multiplication
+Given the definition, one can implement matrix multiplication of two matrices in the following way.
+```
+operator * :: (a: Matrix($M, $X), b: Matrix(X, $N)) -> Matrix(M, N) {
+    c: Matrix(M, N);
+    for i : 0..(M-1) {
+        for j : 0..(N-1) {
+            value: float = 0.0;
+            for k : 0..(X-1) {
+                value += a.data[i][k] * b.data[k][j];
+            }
+            c.data[i][j] = value;
+        }
+    }
+    return c;
+}
+```
