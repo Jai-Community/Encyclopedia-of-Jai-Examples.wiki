@@ -110,3 +110,38 @@ c := dot(a, b);
 print("c = %\n", c); // <- answer should be 'c = 28.0'
 ```
 
+# Matrix
+There are many possible implementations of a matrix that have many pros and cons. This is one possible implementation of a matrix.
+```
+Matrix :: struct(M: int, N: int) {
+    data: [M][N] float;
+}
+```
+In this definition, a matrix is a 2D array of data, which takes M and N as a parameter for the struct for the rows and columns of the matrix, respectively.
+
+# Matrix Addition
+Given the definition, one can implement matrix addition by adding up the corresponding elements between matrix `A` and matrix `B` to get matrix `C`.
+```
+operator + :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
+    c: Matrix(M, N);
+    for i : 0..(M-1) {
+        for j : 0..(N-1) {
+            c.data[i][j] = a.data[i][j] + b.data[i][j];
+        }
+    }
+    return c;
+}
+```
+# Matrix Subtraction
+Given the definition, one can implement matrix subtraction by subtracting the corresponding elements between matrix `A` and matrix `B` to get matrix `C`.
+```
+operator - :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
+    c: Matrix(M, N);
+    for i : 0..(M-1) {
+        for j : 0..(N-1) {
+            c.data[i][j] = a.data[i][j] - b.data[i][j];
+        }
+    }
+    return c;
+}
+```
