@@ -1,5 +1,7 @@
 When programming, there are many occasions where one wants to define addition/multiplication and different kinds of operations for a mathematical object. For example, one might define a vector or matrix and some addition/subtraction/multiplication functions to go with it.
 
+# Vector3 Struct Definition
+
 One can define a `Vec3` in the following way:
 ```
 Vec3 :: struct {
@@ -8,6 +10,7 @@ Vec3 :: struct {
     z: float;
 }
 ```
+We use `x, y, z` to represent the 3D coordinates.
 
 # Vector Addition
 
@@ -110,7 +113,7 @@ c := dot(a, b);
 print("c = %\n", c); // <- answer should be 'c = 28.0'
 ```
 
-# Matrix
+# Matrix Struct Definition
 There are many possible implementations of a matrix that have many pros and cons. This is one possible implementation of a matrix.
 ```
 Matrix :: struct(M: int, N: int) {
