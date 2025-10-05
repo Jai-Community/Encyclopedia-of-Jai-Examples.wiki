@@ -82,6 +82,32 @@ xor_operation :: (n: int, start: int) -> int {
 }
 ```
 
+# Ugly Number
+**Problem:** An ugly number is a positive integer which does not have a prime factor other than 2, 3, and 5. Given an integer n, return true if n is an ugly number.
+
+## Solution
+If the number is less than or equal to 0, then it cannot have a prime factor other than 2, 3, and 5. A negative number must have a negative number as a factor, so this rules out all negative numbers. We keep dividing the number by 2, 3, 5 as long as the number is divisible by those elements. If the number is 1 at the end, we know it is an ugly number.
+```
+is_ugly :: (n: int) -> bool {
+    if n >= 1 && n <= 3 {
+        return true;
+    }
+    if n <= 0 {
+        return false;
+    }
+    while (n % 5) == 0 {
+        n /= 5;
+    }
+    while (n % 3) == 0 {
+        n /= 3;
+    }
+    while (n % 2) == 0 {
+        n /= 2;
+    }
+    return n == 1;
+}
+```
+
 # Majority Element
 **Problem:** Given an array nums of size `n`, return the majority element. The majority element is the element that appears more than `n / 2` times. You may assume that the majority element always exists in the array.
 
