@@ -166,3 +166,17 @@ operator * :: (a: Matrix($M, $X), b: Matrix(X, $N)) -> Matrix(M, N) {
     return c;
 }
 ```
+
+# Matrix Scalar Multiplication
+One can overload the multiplication operator so that `Matrix` can support scalar multiplication. We can attach the `#symmetric` keyword to the function so that the scalar `float` value is swappable with the `Matrix`; in this way, we do not need to define two different functions to represent scalar multiplication.
+```
+operator * :: (a: Matrix($M, $N), b: float) -> Matrix(M, N) #symmetric {
+    c: Matrix(M, N);
+    for i : 0..(M-1) {
+        for j : 0..(N-1) {
+            c.data[i][j] = a.data[i][j] * b;
+        }
+    }
+    return c;
+}
+```
