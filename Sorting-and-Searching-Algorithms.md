@@ -160,7 +160,7 @@ binary_search :: (array: [] int, value: int) -> found: bool, index: int {
         } else {
             high = mid - 1;
         }
-        found, index := binary_search_helper(array, value, mid + 1, high);
+        found, index := binary_search_helper(array, value, low, high);
         return found, index;
     }
 
