@@ -20,7 +20,7 @@ print_linked_list :: (node: *Node) {
 }
 ```
 
-# Appending a Linked List
+# Appending to the Back
 This is a function to append an element to the end of a linked list. We initialize the element, traverse to the end, and append to the end. 
 ```
 // create a node at the end of the list.
