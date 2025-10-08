@@ -251,6 +251,8 @@ successful_pairs(spells: [] int, potions: [] int, success: int) {
 ```
 
 # Isomorphic Strings
+
+**Problem:**
 Given two strings `s` and `t`, determine if they are isomorphic.
 
 Two strings `s` and `t` are isomorphic if the characters in `s` can be replaced to get `t`.
