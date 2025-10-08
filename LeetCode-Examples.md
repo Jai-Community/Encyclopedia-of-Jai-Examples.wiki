@@ -250,6 +250,39 @@ successful_pairs(spells: [] int, potions: [] int, success: int) {
 }
 ```
 
+# Isomorphic Strings
+Given two strings `s` and `t`, determine if they are isomorphic.
+
+Two strings `s` and `t` are isomorphic if the characters in `s` can be replaced to get `t`.
+
+All occurrences of a character must be replaced with another character while preserving the order of characters. No two characters may map to the same character, but a character may map to itself.
+
+## Solution
+Create two arrays, `array1` and `array2` to store mappings between individual characters from strings `s` to `t` and `t` to `s` respectively. If two characters map to the same character, then `return false`. Else `return true`.
+```
+is_isomorphic :: (s: string, t: string) -> bool {
+    array1: [256] u8;
+    array2: [256] u8;
+    for i : 0..255 {
+        array1[0] = 0;
+        array2[0] = 0;
+    }
+
+    n := s.count - 1;
+    for i : 0..n {
+        if array1[s[i]] && array1[s[i]] != t[i] {
+            return false;
+        }
+        if array2[t[i]] && array2[t[i]] != s[i] {
+            return false;
+        }
+        array1[s[i]] = t[i];
+        array2[t[i]] = s[i];
+    }
+
+    return true;
+}
+```
 # Container With Most Water
 **Problem:** You are given an integer array height of length `n`. There are `n` vertical lines drawn such that the two endpoints of the ith line are `(i, 0)` and `(i, height[i])`.
 
