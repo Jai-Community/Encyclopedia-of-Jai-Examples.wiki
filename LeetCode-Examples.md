@@ -373,3 +373,28 @@ max_area :: (height: [] int) -> int {
 }
 ```
 
+# Permutations
+Given an array nums of distinct integers, return all the possible permutations. You can return the answer in any order.
+
+## Solution
+Utilize recursion to generate all possible permutations.
+```
+permute :: (nums: [] int) -> [][]int {
+    permute_helper :: (values: *[..][] int, nums: [] int, l: int, r: int) {
+        if l == r {
+            array_add(values, array_copy(nums));
+            return;
+        }
+
+        for i : l..r {
+            nums[i], nums[l] = nums[l], nums[i];
+            permute_helper(values, nums, l+1, r);
+            nums[i], nums[l] = nums[l], nums[i];
+        }
+    }
+
+    values: [..][] int;
+    permute_helper(*values, nums, 0, nums.count-1);
+    return values;
+}
+```
