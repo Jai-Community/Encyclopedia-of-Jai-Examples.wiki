@@ -22,7 +22,7 @@ print_linked_list :: (node: *Node) {
 }
 ```
 
-## Appending to the Front
+## Appending Front
 Unlike adding to the back, appending to the front is a quick four lines of code. 
 ```
 append_front :: (head: **Node, data: int) {
@@ -33,7 +33,7 @@ append_front :: (head: **Node, data: int) {
 }
 ```
 
-## Appending to the Back
+## Appending Back
 This is a function to append an element to the end of a linked list. We initialize the element, traverse to the end, and append to the end. 
 ```
 // create a node at the end of the list.
