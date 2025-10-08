@@ -285,6 +285,30 @@ is_isomorphic :: (s: string, t: string) -> bool {
     return true;
 }
 ```
+
+## Hash Table Solution
+Same solution and functionality as the array version, but with the `Table` instead.
+```
+is_isomorphic :: (s: string, t: string) -> bool {
+    table1: Table(u8, u8);
+    table2: Table(u8, u8);
+    n := s.count - 1;
+    for i : 0..n {
+        value1, success1 := table_find(*table1, s[i]);
+        if success1 && value1 != t[i] {
+            return false;
+        }
+        value2, success2 := table_find(*table2, t[i]);
+        if success2 && value2 != s[i] {
+            return false;
+        }
+
+        table_set(*table1, s[i], t[i]);
+        table_set(*table2, t[i], s[i]);
+    }
+    return true;
+}
+```
 # Container With Most Water
 **Problem:** You are given an integer array height of length `n`. There are `n` vertical lines drawn such that the two endpoints of the ith line are `(i, 0)` and `(i, height[i])`.
 
