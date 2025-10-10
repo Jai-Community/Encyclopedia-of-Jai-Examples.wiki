@@ -196,6 +196,37 @@ majority_element :: (nums: [] int) -> int {
 }
 ```
 
+# Same Tree
+**Problem:** Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not. Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
+
+```
+TreeNode :: struct {
+    val: int;
+    left: *TreeNode;
+    right: *TreeNode;
+}
+```
+
+## Solution
+Traverse the tree and its branches, checking if the values of each of the nodes are equivalent. Traverse the tree using recursion.
+```
+isSameTree :: (p: *TreeNode, q: *TreeNode) -> bool {
+    if !p && !q {
+       return true;
+    }
+    if !p {
+       return false;
+    }
+    if !q {
+        return false;
+    }
+    if p.val != q.val {
+        return false;
+    }
+    return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+}
+```
+
 # Two Sum
 **Problem:** Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
 You may assume that each input would have exactly one solution, and you may not use the same element twice.
