@@ -430,6 +430,66 @@ max_area :: (height: [] int) -> int {
 }
 ```
 
+# Word Search
+**Problem:** Given an `m x n` grid of characters `board` and a string `word`, return true if word exists in the grid. The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
+## Solution
+Recursively traverse the board up, down, left, right using depth first search. Mark the board as being visited by setting the value to zero. If the path does not work out, reset the value back to the original value.
+```
+exist :: (board: [][] u8, word: string) -> bool {
+
+    exist_helper :: (board: [][] u8, i: int, j: int, word: string) -> bool {
+        m := board.count - 1;
+        n := board[0].count - 1;
+        if i < 0 || i >= m {
+            return false;
+        }
+        if j < 0 || j >= n {
+            return false;
+        }
+        if board[i][j] == 0 || board[i][j] != word[0] {
+            return false;
+        }
+
+        if word.count == 1 {
+            return true;
+        }
+
+        value := board[i][j];
+        board[i][j] = 0;
+        advance(*word, 1);
+        if exist_helper(board, i - 1, j, word) {
+            return true;
+        }
+
+        if exist_helper(board, i + 1, j, word) {
+            return true;
+        }
+
+        if exist_helper(board, i, j - 1, word) {
+            return true;
+        }
+        if exist_helper(board, i, j + 1, word) {
+            return true;
+        }
+
+        board[i][j] = value;
+        return false;
+    }
+
+    m := board.count - 1;
+    n := board[0].count - 1;
+    for i : 0..m {
+        for j : 0..n {
+            if exist_helper(board, i, j, word) {
+                return true;
+            }
+        }
+    }
+    
+    return false;
+}
+```
+
 # Permutations
 Given an array nums of distinct integers, return all the possible permutations. You can return the answer in any order.
 
