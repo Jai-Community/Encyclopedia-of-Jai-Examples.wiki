@@ -210,7 +210,7 @@ TreeNode :: struct {
 ## Solution
 Traverse the tree and its branches, checking if the values of each of the nodes are equivalent. Traverse the tree using recursion.
 ```
-isSameTree :: (p: *TreeNode, q: *TreeNode) -> bool {
+is_same_tree :: (p: *TreeNode, q: *TreeNode) -> bool {
     if !p && !q {
        return true;
     }
@@ -223,9 +223,35 @@ isSameTree :: (p: *TreeNode, q: *TreeNode) -> bool {
     if p.val != q.val {
         return false;
     }
-    return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+    return is_same_tree(p.left, q.left) && is_same_tree(p.right, q.right);
 }
 ```
+
+# Linked List Cycle
+**Problem:** Given head, the head of a linked list, determine if the linked list has a cycle in it.
+
+There is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the next pointer. Internally, pos is used to denote the index of the node that tail's next pointer is connected to. Note that pos is not passed as a parameter.
+
+Return true if there is a cycle in the linked list. Otherwise, return false.
+
+
+## Solution
+We can add visited nodes to a hash table. If a newly visited node matches a node found in the hash table, then we found a cycle and return true. Else we return false.
+```
+has_cycle :: (head: *Node) -> bool {
+    table: Table(*Node, void);
+    while head {
+        if table_contains(*table, head) {
+            return true;
+        }
+        nothing: void;
+        table_add(*table, head, nothing);
+        head = head.next;
+    }
+    return false;
+}
+```
+
 
 # Two Sum
 **Problem:** Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
