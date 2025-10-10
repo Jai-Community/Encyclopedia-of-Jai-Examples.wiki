@@ -546,3 +546,49 @@ permute :: (nums: [] int) -> [][]int {
     return values;
 }
 ```
+
+# Coin Change II
+**Problem:** You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the number of combinations that make up that amount. If that amount of money cannot be made up by any combination of the coins, return 0. You may assume that you have an infinite number of each kind of coin. The answer is guaranteed to fit into a signed 32-bit integer.
+
+## Naive Solution Brute Force
+A naive way to solve this problem is using recursion, where we try to take or skip each coin recursively. The time complexity is exponential, since it recalculates the same subproblems multiple times.
+```
+change :: (amount: int, coins: [] int) -> int {
+
+    change_recursive :: (amount: int, coins: [] int, index: int) -> int {
+        if amount < 0 {
+            return 0;
+        }
+        if amount == 0 {
+            return 1;
+        }
+
+        sum := 0;
+        i := index;
+        while i < coins.count {
+            sum += change_recursive(amount - coins[i], coins, i);
+            i += 1;
+        }
+
+        return sum;
+    }
+
+    return change_recursive(amount, coins, 0);
+}
+```
+
+## Solution with Bottom Up Dynamic Programming
+Use a 1 dimensional dynamic programming array to store the values bottom up. Iterate through the coins first, then amount, ensuring correct order of combinations.
+```
+change :: (amount: int, coins: [] int) -> int {
+    //return change_recursive(amount, coins, 0);
+    values := NewArray(int, amount + 1);
+    values[0] = 1;
+    for coin : coins {
+        for j : coin..amount {
+            values[j] += values[j-coin];
+        }
+    }
+    return values[amount];
+}
+```
