@@ -227,6 +227,37 @@ is_same_tree :: (p: *TreeNode, q: *TreeNode) -> bool {
 }
 ```
 
+# Symmetric Tree
+
+**Problem:** Given the root of a binary tree, check whether it is a mirror of itself (i.e., symmetric around its center).
+
+## Solution
+TODO: Add description...
+```
+is_symmetric :: (root: *TreeNode) -> bool {
+    subtrees :: (left: *TreeNode, right: *TreeNode) -> bool {
+        if !left && !right {
+            return true;
+        }
+
+        if !left  {return false;}
+        if !right {return false;}
+
+        if left.val != right.val {
+            return false;
+        }
+
+        return subtrees(left.left, right.right) && subtrees(left.right, right.left);
+    }
+
+    if !root {
+        return true;
+    }
+
+    return subtrees(root.left, root.right);
+}
+```
+
 # Linked List Cycle
 **Problem:** Given head, the head of a linked list, determine if the linked list has a cycle in it.
 
