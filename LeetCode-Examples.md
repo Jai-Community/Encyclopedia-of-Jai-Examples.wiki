@@ -634,6 +634,15 @@ change :: (amount: int, coins: [] int) -> int {
 # Maximum Depth of Binary Tree
 **Problem:** Given the root of a binary tree, return its *maximum* depth. A binary tree's **maximum depth** is the number of nodes along the longest path from the root node down to the farthest leaf node.
 
+Assume the following definition of a tree:
+```
+TreeNode :: struct {
+    val: int;
+    left: *TreeNode;
+    right: *TreeNode;
+}
+```
+
 ## Solution
 Recursive iterate over the left and right subtrees to find the maximum depth of a tree. If the tree is empty, then the depth is 0. 
 ```
