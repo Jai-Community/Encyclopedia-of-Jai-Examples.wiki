@@ -129,7 +129,7 @@ single_number :: (nums:[] int) -> int {
 ## Solution
 TODO:
 ```
-single_number2 :: (nums: [] int) -> int {
+single_number :: (nums: [] int) -> int {
     ones := 0;
     twos := 0;
     for num : nums {
