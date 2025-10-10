@@ -123,6 +123,31 @@ single_number :: (nums:[] int) -> int {
 }
 ```
 
+# Solor Colors
+Given an array nums with n objects colored red, white, or blue, sort them **in-place** so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
+
+We will use the integers 0, 1, and 2 to represent the color red, white, and blue, respectively.
+
+You must solve this problem without using the library's sort function.
+## Solution
+TODO: Give explaination.
+```
+sort_colors :: (nums: [] int) {
+    colors: [3] int = .[0, 0, 0];
+    for n : nums {
+        colors[n] += 1;
+    }
+
+    index := 0;
+    for i : 0..2 {
+        for j : 0..(colors[i] - 1) {
+            nums[index] = i;
+            index += 1;
+        }
+    }
+}
+```
+
 # Majority Element
 **Problem:** Given an array nums of size `n`, return the majority element. The majority element is the element that appears more than `n / 2` times. You may assume that the majority element always exists in the array.
 
