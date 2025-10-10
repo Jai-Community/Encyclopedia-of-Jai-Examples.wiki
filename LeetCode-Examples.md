@@ -109,7 +109,7 @@ is_ugly :: (n: int) -> bool {
 ```
 
 # Single Number
-**Problem:* Given a non-empty array of integers `nums`, every element appears twice except for one. Find that single one. You must implement a solution with a linear runtime complexity and use only constant extra space.
+**Problem:** Given a non-empty array of integers `nums`, every element appears twice except for one. Find that single one. You must implement a solution with a linear runtime complexity and use only constant extra space.
 
 ## Solution
 Using xor on the same number twice resets the value to zero. And using xor with a value and zero will set the answer to the value. By using bit manipulation, one can get the correct answer by looping over all array values and applying xor on all array values.
