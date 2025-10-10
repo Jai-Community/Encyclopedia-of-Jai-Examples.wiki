@@ -547,6 +547,45 @@ permute :: (nums: [] int) -> [][]int {
 }
 ```
 
+# Coin Change
+**Problem:** You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1. You may assume that you have an infinite number of each kind of coin.
+
+## Solution
+TODO: Add description.
+```
+coin_change :: (coins: [] int, amount: int) -> int {
+    array := NewArray(amount+1, int);
+    array[0] = 0;
+    for c : coins {
+        if amount < c {
+            continue;
+        }
+        array[c] = 1;
+    }
+        
+    for i : 1..amount {
+        if array[i] == 1 {
+            continue;
+        }
+        min := 1000000;
+        for c : coins {
+            sub := i - c;
+            if sub <= 0 || array[sub] <= 0 {
+                continue;
+            }
+            value := (1 + array[sub]);
+            min = ifx value < min then value else min;
+        }
+        if min != 1000000 {
+            array[i] = min;
+        } else {
+            array[i] = -1;
+        }
+    }
+    return array[amount];
+}
+```
+
 # Coin Change II
 **Problem:** You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the number of combinations that make up that amount. If that amount of money cannot be made up by any combination of the coins, return 0. You may assume that you have an infinite number of each kind of coin. The answer is guaranteed to fit into a signed 32-bit integer.
 
