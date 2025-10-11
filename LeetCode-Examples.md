@@ -238,6 +238,29 @@ majority_element :: (nums: [] int) -> int {
 }
 ```
 
+# Bitwise AND of Numbers Range
+**Problem:** Given two integers `left` and `right` that represent the range `[left, right]`, return the bitwise AND of all numbers in this range, inclusive.
+
+## Solution
+
+```
+range_bitwise_and :: (left: int, right: int) -> int {
+    added := right & left;
+    bit_mask := 1;
+    for i : 0..31 {
+        if added & bit_mask {
+            right ^= bit_mask;
+            if right >= left {
+                added ^= bit_mask;
+            }
+            right ^= bit_mask;
+        }
+        bit_mask <<= 1;
+    }
+    return added;
+}
+```
+
 # Same Tree
 **Problem:** Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not. Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
 
