@@ -140,6 +140,26 @@ single_number :: (nums: [] int) -> int {
 }
 ```
 
+# Maximum Subarray
+**Problem:** Given an integer array `nums`, find the subarray with the largest sum, and return its sum.
+
+## Solution
+```
+max_sub_array :: (nums: [] int) -> int {
+    array := NewArray(nums.count, int);
+    array[0] = nums[0];
+    for i : 1..nums.count-1 {
+        array[i] = max(nums[i], nums[i] + array[i-1]);
+    }
+
+    answer := array[0];
+    for i : 1..nums.count-1 {
+        answer = max(array[i], answer);
+    }
+    return answer;
+}
+```
+
 # Solor Colors
 **Problem:** Given an array nums with n objects colored red, white, or blue, sort them **in-place** so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
 
