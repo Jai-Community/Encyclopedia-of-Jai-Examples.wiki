@@ -180,6 +180,36 @@ max_sub_array :: (nums: [] int) -> int {
 }
 ```
 
+# Best Time to Buy and Sell Stock II
+You are given an integer array prices where prices[i] is the price of a given stock on the ith day.
+
+On each day, you may decide to buy and/or sell the stock. You can only hold at most one share of the stock at any time. However, you can sell and buy the stock multiple times on the same day, ensuring you never hold more than one share of the stock.
+
+Find and return the maximum profit you can achieve.
+
+## Solution
+```
+max_profit :: (prices: [] int) -> int {
+    profit := 0;
+    min := prices[0];
+    for i : 1..prices.count-1 {
+        if prices[i] < min || prices[i] < prices[i-1] {
+            profit += (prices[i-1] - min);
+            min = prices[i];
+        }
+    }
+
+    l := prices.count - 1;
+    p := prices[l] - min;
+    if p > 0 {
+        profit += p;
+    }
+
+    return profit;
+}
+
+```
+
 # Solor Colors
 **Problem:** Given an array nums with n objects colored red, white, or blue, sort them **in-place** so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
 
