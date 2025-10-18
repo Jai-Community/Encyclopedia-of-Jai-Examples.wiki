@@ -281,6 +281,34 @@ range_bitwise_and :: (left: int, right: int) -> int {
 }
 ```
 
+# Unique Paths
+There is a robot on an `m x n` grid. The robot is initially located at the top-left corner (i.e., `grid[0][0]`). The robot tries to move to the bottom-right corner (i.e., `grid[m - 1][n - 1]`). The robot can only move either down or right at any point in time.
+
+Given the two integers `m` and `n`, return the number of possible unique paths that the robot can take to reach the bottom-right corner.
+
+## Solution
+
+```
+unique_paths :: ($M: int, $N: int) {
+    a: [M][N] int;
+
+    for i : 0..M-1 {
+        a[i][0] = 1;
+    }
+    for i : 0..N-1 {
+        a[0][i] = 1;
+    }
+
+    for i : 1..M-1 {
+        for j : 1..N-1 {
+            a[i][j] = a[i-1][j] + a[i][j-1];
+        }
+    }
+
+    return a[M-1][N-1];
+}
+```
+
 # Same Tree
 **Problem:** Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not. Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
 
