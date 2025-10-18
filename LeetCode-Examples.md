@@ -612,6 +612,49 @@ permute :: (nums: [] int) -> [][]int {
 }
 ```
 
+# String to Integer (atoi)
+Implement the `my_atoi(s: string)` function, which converts a string to an integer.
+
+The algorithm for `my_atoi(s: string)` is as follows:
+
+1.) **Whitespace:** Ignore any leading whitespace (" ").
+
+2.) **Signedness:** Determine the sign by checking if the next character is '-' or '+', assuming positivity if neither present.
+
+3.) **Conversion:** Read the integer by skipping leading zeros until a non-digit character is encountered or the end of the string is reached. If no digits were read, then the result is 0.
+
+Return the integer as the final result.
+## Solution
+In this solution, we skip leading whitespace, handle the optional sign, and convert digits.
+```
+my_atoi :: (s: string) -> int {
+
+    i := 0;
+    n := s.count;
+    result := 0; // use long to detect overflow
+    sign := 1;
+
+
+    // 1. Skip leading whitespaces
+    while i < n && is_space(s[i]) i += 1;
+
+    // 2. Handle optional sign
+    if i < n && (s[i] == #char "+" || s[i] == #char "-") {
+        sign = ifx s[i] == #char "-" then -1 else 1;
+        i += 1;
+    }
+
+    // 3. Convert digits
+    while i < n && is_digit(s[i]) {
+        digit := s[i] - #char "0";
+        result = result * 10 + digit;
+        i += 1;
+    }
+
+    return (sign * result);
+}
+```
+
 # Coin Change
 **Problem:** You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1. You may assume that you have an infinite number of each kind of coin.
 
