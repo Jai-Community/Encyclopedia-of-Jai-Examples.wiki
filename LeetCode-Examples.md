@@ -140,6 +140,37 @@ single_number :: (nums: [] int) -> int {
 }
 ```
 
+# Jump Game II
+**Problem:** You are given a 0-indexed array of integers `nums` of length `n`. You are initially positioned at index 0.
+
+Each element `nums[i]` represents the maximum length of a forward jump from index `i`. In other words, if you are at index `i`, you can jump to any index `(i + j)` where:
+
+* `0 <= j <= nums[i]` and
+* `i + j < n`
+Return the minimum number of jumps to reach index n - 1. The test cases are generated such that you can reach index n - 1.
+
+## Solution
+```
+jump :: (nums: [] int) -> int {
+    res := 0;
+    l := 0;
+    r := 0;
+    furthest := 0;
+
+    while r < nums.count - 1 {
+        for i : l..r {
+            furthest = max(furthest, i + nums[i]);
+        }
+
+        l = r + 1;
+        r = furthest;
+        res += 1;
+    }
+
+    return res;
+}
+```
+
 # Valid Parentheses
 **Problem:** Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
 
