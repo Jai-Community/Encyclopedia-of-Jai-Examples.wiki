@@ -82,6 +82,31 @@ xor_operation :: (n: int, start: int) -> int {
 }
 ```
 
+# Remove Duplicates from Sorted Array
+Given an integer array `nums` sorted in non-decreasing order, remove the duplicates in-place such that each unique element appears only once. The relative order of the elements should be kept the same.
+
+Consider the number of unique elements in nums to be `k​​​​​​​​​​​​​​`. After removing duplicates, return the number of unique elements `k`.
+
+The first k elements of nums should contain the unique numbers in sorted order. The remaining elements beyond index `k - 1` can be ignored.
+## Solution
+TODO.
+```
+remove_duplicates :: (nums: [] int) -> int {
+    unique := 1;
+    number := nums[0];
+    i := 1;
+    while i < nums.count {
+        if nums[i] != number {
+            number = nums[i];
+            nums[unique] = number;
+            unique += 1;
+        }
+        i += 1;
+    }
+    return unique;
+}
+```
+
 # Ugly Number
 **Problem:** An ugly number is a positive integer which does not have a prime factor other than 2, 3, and 5. Given an integer n, return true if n is an ugly number.
 
