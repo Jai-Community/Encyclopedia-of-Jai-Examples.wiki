@@ -331,6 +331,32 @@ range_bitwise_and :: (left: int, right: int) -> int {
 }
 ```
 
+# Final Value of Variable After Performing Operations
+
+**Problem:** There is a programming language with only four operations and one variable X:
+
+* ++X and X++ increments the value of the variable X by 1.
+* --X and X-- decrements the value of the variable X by 1.
+Initially, the value of X is 0.
+
+Given an array of strings operations containing a list of operations, return the final value of X after performing all the operations.
+
+## Solution
+Loop through all operations and increment and decrement `x` based on the operation.
+```
+finalValueAfterOperations :: (operations: [] string) -> int {
+    x := 0;
+    for op : operations {
+        if compare(op, "--X") == 0 || compare(op, "X--") == 0 {
+            x -= 1;
+        } else if compare(op, "++X") == 0 || compare(op, "X++") == 0 {
+            x += 1;
+        }
+    }
+    return x;
+}
+```
+
 # Unique Paths
 There is a robot on an `m x n` grid. The robot is initially located at the top-left corner (i.e., `grid[0][0]`). The robot tries to move to the bottom-right corner (i.e., `grid[m - 1][n - 1]`). The robot can only move either down or right at any point in time.
 
