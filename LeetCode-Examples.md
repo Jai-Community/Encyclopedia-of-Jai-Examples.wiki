@@ -140,6 +140,42 @@ single_number :: (nums: [] int) -> int {
 }
 ```
 
+# Valid Parentheses
+**Problem:** Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
+
+An input string is valid if:
+* Open brackets must be closed by the same type of brackets.
+* Open brackets must be closed in the correct order.
+* Every close bracket has a corresponding open bracket of the same type.
+## Solution
+Push the character into the stack if it is a '(', '{' or '['. Pop if it is not. Pop the character and check that there is a matching character.
+```
+is_valid :: (s: string) -> bool {
+    braces: [..] u8;
+    i := 0;
+    while i < s.count {
+        ch := s[i];
+        if ch == #char ")" || ch == #char "}" || ch == #char "]" {
+            if !braces return false;
+            top := peek(braces);
+            if ch == #char ")" && top == #char "(" {
+                pop(*braces);
+            } else if ch == #char "}" && top == #char "{" {
+                pop(*braces);
+            } else if ch == #char "]" && top == #char "[" {
+                pop(*braces);
+            } else {
+                return false;
+            }
+        } else {
+            array_add(*braces, ch);
+        }
+        i += 1;
+    }
+    return braces.count == 0;
+}
+```
+
 # Integer to Roman
 Roman numerals are formed by appending the conversions of decimal place values from highest to lowest. Converting a decimal place value into a Roman numeral has the following rules:
 
