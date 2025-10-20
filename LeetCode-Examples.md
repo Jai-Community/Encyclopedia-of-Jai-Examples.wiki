@@ -165,6 +165,18 @@ single_number :: (nums: [] int) -> int {
 }
 ```
 
+# Power of Two
+**Problem:** Given an integer `n`, return true if it is a power of two. Otherwise, return false.
+## Solution
+A negative number cannot be a power of two, since two is a positive number and negative powers cannot be derived from positive numbers. A number that is a power of two has only a singular bit set and the rest of the bits of the number is zero. Therefore using `n &= n - 1;` is sufficient for figuring out whether a number is a power of two.
+```
+is_power_of_two :: (n: int) -> bool {
+    if n <= 0 return false;
+    n &= n-1;
+    return n == 0;
+}
+```
+
 # Jump Game II
 **Problem:** You are given a 0-indexed array of integers `nums` of length `n`. You are initially positioned at index 0.
 
