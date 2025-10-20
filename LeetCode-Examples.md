@@ -397,6 +397,42 @@ sort_colors :: (nums: [] int) {
 }
 ```
 
+# Contains Duplicate II
+Given an integer array `nums` and an integer `k`, return `true` if there are two distinct indices `i` and `j` in the array such that `nums[i] == nums[j]` and `abs(i - j) <= k`.
+## Naive Solution
+One can write a naive polynomial time solution to the problem using nested two nested for loops. This is the brute force approach.
+```
+contains_nearby_duplicate :: (nums: [] int, k: int) -> bool {
+    N := nums.count - 1;
+    for i : 0..N {
+        for j : i + 1 .. N {
+            if nums[i] == nums[j] && (j - i) <= k {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+```
+
+## Optimized Hash Table Implementation
+One can write an optimized hash table implementation. Store duplicate values in a hash table, and if a hash table hit occurs, compare if the index is such that `abs(j - i) <= k`.
+```
+contains_nearby_duplicate :: (nums: [] int, k: int) -> bool {
+    values: Table(int, int);
+    i := 0;
+    while i < nums.count {
+        j, success := table_find(*values, nums[i]);
+        if success && abs(j - i) <= k {
+            return true;
+        }
+        table_add(*values, nums[i], i);
+        i += 1;
+    }
+    return false;
+}
+```
+
 # Majority Element
 **Problem:** Given an array nums of size `n`, return the majority element. The majority element is the element that appears more than `n / 2` times. You may assume that the majority element always exists in the array.
 
