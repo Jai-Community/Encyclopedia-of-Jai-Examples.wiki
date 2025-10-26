@@ -177,6 +177,38 @@ is_power_of_two :: (n: int) -> bool {
 }
 ```
 
+# Count Primes
+**Problem:** Given an integer n, return the number of prime numbers that are strictly less than n.
+
+## Solution
+We can use the Sieve of Eratosthenes to calculate the number of prime numbers.
+
+```
+count_primes :: (n: int) -> int {
+    numbers := NewArray(n, bool);
+    for i : 0..n-1 {
+        numbers[i] = false;
+    }
+    count := 0;
+    for i : 2..n-1 {
+        if numbers[i] {
+            continue;
+        }
+            
+        count += 1;
+        numbers[i] = true;
+
+        y := i;
+        while  y < n {
+            numbers[y] = true;
+            y += i;
+        }
+    }
+
+    return count;
+}
+```
+
 # Jump Game II
 **Problem:** You are given a 0-indexed array of integers `nums` of length `n`. You are initially positioned at index 0.
 
