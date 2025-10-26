@@ -416,6 +416,35 @@ max_profit :: (prices: [] int) -> int {
 
 ```
 
+# House Robber
+**Problem:** You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and it will automatically contact the police if two adjacent houses were broken into on the same night.
+
+Given an integer array `nums` representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.
+
+## Solution
+We can use dynamic programming to solve this problem.
+```
+rob :: (nums: [] int) -> int {
+    if nums.count == 1 {
+        return nums[0];
+    }
+
+    if(nums.count == 2) {
+        return max(nums[0], nums[1]);
+    }
+
+    arr := NewArray(nums.count, int);
+    arr[0] = nums[0];
+    arr[1] = max(nums[1], nums[0]);
+    for i : 2..nums.count-1 {
+        value := nums[i] + arr[i-2];
+        arr[i] = max(value, arr[i-1]);
+    }
+    answer := arr[arr.count-1];
+    return answer;
+}
+```
+
 # Sort Colors
 **Problem:** Given an array nums with n objects colored red, white, or blue, sort them **in-place** so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
 
