@@ -470,6 +470,27 @@ sort_colors :: (nums: [] int) {
 }
 ```
 
+# Length of Last Word
+Given a string s consisting of words and spaces, return the length of the **last** word in the string.
+
+## Solution
+Start with the last character of the string and decrement backwards until one gets the first non-space string. That is the ending point of the last word. Then keep decrementing an integer while the characters are not spaces. When there is a space, stop and that marks the beginning of the last word. The time complexity of this solution is linear time O(n).
+```
+length_of_last_word :: (s: string) -> int {
+    endWordIndex := s.count - 1;
+    while endWordIndex >= 0 && is_space(s[endWordIndex]) {
+        endWordIndex -= 1;
+    }
+
+    beginWordIndex := endWordIndex;
+    while(beginWordIndex >= 0 && !is_space(s[beginWordIndex])) {
+        beginWordIndex -= 1;
+    }
+
+    return endWordIndex - beginWordIndex;
+}
+```
+
 # Contains Duplicate II
 Given an integer array `nums` and an integer `k`, return `true` if there are two distinct indices `i` and `j` in the array such that `nums[i] == nums[j]` and `abs(i - j) <= k`.
 ## Naive Solution
