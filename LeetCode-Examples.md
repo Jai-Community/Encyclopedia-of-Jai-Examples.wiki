@@ -240,6 +240,35 @@ jump :: (nums: [] int) -> int {
 }
 ```
 
+# Pascal's Triangle
+Given an integer `num_rows`, return the first `num_rows` of Pascal's triangle. In Pascal's triangle, each number is the sum of the two numbers directly above it. Assume `1 <= num_rows <= 300`.
+## Solution
+The base case is that the top of the triangle has an array with a singular element `1`. For the rest of the triangle, set the beginning and end of the triangle arrays to 1, and calculate each value as the sum of two numbers from the previous row. Append the completed array to the triangle.
+```
+generate :: (num_rows: int) -> [][] int {
+    pascal_triangle: [][] int = NewArray(num_rows, ([] int));
+    first := NewArray(1, int);
+    first[0] = 1;
+    pascal_triangle[0] = first;
+
+    previous := 0;
+    numbers := 2;
+    for i : 1..num_rows - 1 {
+        next_row := NewArray(numbers, int);
+        next_row[0] = 1;
+        next_row[numbers - 1] = 1;
+        for j : 1..numbers - 2 {
+            next_row[j] = pascal_triangle[previous][j-1] + pascal_triangle[previous][j];
+        }
+        pascal_triangle[i] = next_row;
+        previous += 1;
+        numbers += 1;
+    }
+
+    return pascal_triangle;
+}
+```
+
 # Valid Parentheses
 **Problem:** Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
 
