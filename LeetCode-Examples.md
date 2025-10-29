@@ -423,6 +423,22 @@ roman_to_int :: (s: string) -> int {
 }
 ```
 
+# Smallest Number with All Set Bits
+**Problem:** You are given a positive number `n`. Return the smallest number `x` greater than or equal to `n`, such that the binary representation of `x` contains only set bits.
+
+## Solution
+Start with the smallest possible number with all set bits 1, and keep adding bits to the number in a loop until the number is greater or equal to `n`. When the number is `<= n`, return the value.
+```
+smallest_number :: (n: int) -> int {
+    sum := 1;
+    while sum < n {
+        sum <<= 1;
+        sum |= 1;
+    }
+    return sum;
+}
+```
+
 # Maximum Subarray
 **Problem:** Given an integer array `nums`, find the subarray with the largest sum, and return its sum.
 
