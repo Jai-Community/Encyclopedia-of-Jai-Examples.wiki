@@ -193,6 +193,26 @@ single_number :: (nums: [] int) -> int {
 }
 ```
 
+# Hamming Distance
+The **Hamming distance** between two integers is the number of positions at which the corresponding bits are different.
+ Given two integers `x` and `y`, return the Hamming distance between them.
+
+## Solution
+
+We can obtain the bits which are different by doing `x ^ y`. After using xor to find the bit differences between x and y, we can do a popcount on the bits to count the number of bits which are different.
+
+```
+hamming_distance :: (x: int, y: int) -> int {
+    bits := x ^ y;
+    count := 0;
+    while bits {
+        count += 1;
+        bits &= bits - 1;
+    }
+    return count;
+}
+```
+
 # Power of Two
 **Problem:** Given an integer `n`, return true if it is a power of two. Otherwise, return false.
 ## Solution
