@@ -443,6 +443,24 @@ roman_to_int :: (s: string) -> int {
 }
 ```
 
+# Path Sum
+**Problem:** Given the root of a binary tree and an integer `target_sum`, return `true` if the tree has a root-to-leaf path such that adding up all the values along the path equals `target_sum`. A leaf is a node with no children.
+## Solution
+
+```
+has_path_sum :: (root: *TreeNode, target_sum: int) -> bool {
+    if !root {
+        return false;
+    }
+
+    if hasPathSum(root.left, targetSum - root.val) || hasPathSum(root.right, targetSum - root.val) {
+        return true;
+    }
+
+    return !root.left && !root.right && root.val == targetSum;
+}
+```
+
 # Smallest Number with All Set Bits
 **Problem:** You are given a positive number `n`. Return the smallest number `x` greater than or equal to `n`, such that the binary representation of `x` contains only set bits.
 
