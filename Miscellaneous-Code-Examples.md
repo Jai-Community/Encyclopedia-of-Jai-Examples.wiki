@@ -27,3 +27,27 @@ main :: () {
     }
 }
 ```
+
+# XOR Swap
+
+The XOR swap is an algorithm that uses the XOR bitwise operation to swap the values of two variables without using the temporary variable which is normally required.
+
+```
+#import "Basic";
+
+main :: () {
+    a := 5;
+    b := 9;
+
+    print("Before swap: a = %, b = %\n", a, b);
+
+    // XOR swap
+    a = a ^ b;
+    b = a ^ b;
+    a = a ^ b;
+
+    print("After swap:  a = %, b = %\n", a, b);
+}
+```
+
+#
