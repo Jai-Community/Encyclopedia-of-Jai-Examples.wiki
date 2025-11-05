@@ -50,4 +50,33 @@ main :: () {
 }
 ```
 
-#
+# Palindrome
+A palindrome is a word, number, phrase, or other sequence of symbols that reads the same backwards as forwards. This is a function to compute whether a string is a palindrome.
+```
+#import "Basic";
+#import "String";
+
+is_palindrome :: (s: string) -> bool {
+    left := 0;
+    right := s.count - 1;
+
+    while left < right {
+        if s[left] != s[right] return false;
+        left += 1;
+        right -= 1;
+    }
+
+    return true;
+}
+
+main :: () {
+    words := string.[ "racecar", "hello", "level", "banana", "madam" ];
+
+    for word: words {
+        if is_palindrome(word)
+            print("\"%\" is a palindrome.\n", word);
+        else
+            print("\"%\" is not a palindrome.\n", word);
+    }
+}
+```
