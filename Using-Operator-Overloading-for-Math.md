@@ -113,6 +113,40 @@ c := dot(a, b);
 print("c = %\n", c); // <- answer should be 'c = 28.0'
 ```
 
+# Vector4 Dot Product
+We can write a dot product using assembly language for a `Vector4` in the following way.
+```
+#import "Basic";
+Vector4 :: struct {
+    x: float;
+    y: float;
+    z: float;
+    w: float;
+}
+
+dot_asm :: (a: *Vector4, b: *Vector4) -> float {
+    result : float;
+    #asm {
+        xmm0: vec;
+        xmm1: vec;
+        movaps.x xmm0, [a];
+        movaps.x xmm1, [b];
+        mulps.x  xmm0, xmm1;
+        haddps.x xmm0, xmm0;
+        haddps.x xmm0, xmm0;
+        movd  result, xmm0;
+    }
+
+    return result;
+}
+
+main :: () {
+    v1 := Vector4.{1, 2, 3, 4} #align 16;
+    v2 := Vector4.{5, 6, 7, 8} #align 16;
+    print("dot_asm(v1,v2) = %\n", dot_asm(*v1, *v2)); // 70
+}
+```
+
 # Matrix Struct Definition
 There are many possible implementations of a matrix that have many pros and cons. This is one possible implementation of a matrix.
 ```
