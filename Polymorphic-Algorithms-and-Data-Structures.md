@@ -30,22 +30,22 @@ main :: () {
     array_integers := int.[1, 3, 2, 5, 4, 6, 9, 8, 7];
 
     // sort ascending
-    bubble_sort(array_integers, (a,b) => a > b);
+    bubble_sort(array_integers, (a,b) => a < b);
     print("%\n", array);
 
     // sort descending
-    bubble_sort(array_integers, (a,b) => a < b);
+    bubble_sort(array_integers, (a,b) => a > b);
     print("%\n", array);
 
     // array of floats
     array_floats := float.[1.5, 3.2, 2.1, 0.75, 4.8, 9.6, 10.9, 8.3, 7.2];
 
     // sort ascending
-    bubble_sort(array_floats, (a,b) => a > b);
+    bubble_sort(array_floats, (a,b) => a < b);
     print("%\n", array_floats);
 
     // sort descending
-    bubble_sort(array_floats, (a,b) => a < b);
+    bubble_sort(array_floats, (a,b) => a > b);
     print("%\n", array_floats);
 }
 ```
