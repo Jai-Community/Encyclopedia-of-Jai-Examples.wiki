@@ -193,6 +193,24 @@ single_number :: (nums: [] int) -> int {
 }
 ```
 
+# Array Partition
+
+**Problem:** Given an integer array nums of `2n` integers, group these integers into `n` pairs (a1, b1), (a2, b2), ..., (an, bn) such that the sum of min(ai, bi) for all i is maximized. Return the maximized sum.
+
+## Solution
+```
+array_pair_sum :: (nums: [] int) -> int {
+    sort(nums);
+    sum := 0;
+    i := nums.count - 2;
+    while i >= 0 {
+        sum += nums[i];
+        i -= 2;
+    }
+    return sum;
+}
+```
+
 # Hamming Distance
 The **Hamming distance** between two integers is the number of positions at which the corresponding bits are different.
  Given two integers `x` and `y`, return the Hamming distance between them.
