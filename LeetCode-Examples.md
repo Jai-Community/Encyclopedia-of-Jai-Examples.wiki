@@ -898,6 +898,50 @@ two_sum :: (nums: [] int, value: int) -> int, int {
 }
 ```
 
+## Validate Binary Search Tree
+**Problem:** Given the root of a binary tree, determine if it is a valid binary search tree (BST).
+
+A valid BST is defined as follows:
+
+* The left subtree of a node contains only nodes with keys strictly less than the node's key.
+* The right subtree of a node contains only nodes with keys strictly greater than the node's key.
+* Both the left and right subtrees must also be binary search trees.
+
+```
+TreeNode :: struct {
+    val: int;
+    left: *TreeNode;
+    right: *TreeNode;
+}
+
+isValidBSTHelper :: (root: *TreeNode, minimum: int, maximum: int) -> bool {
+    if !root {
+        return true;
+    }
+
+    val := root.val;
+    if val <= minimum || val >= maximum {
+        return false;
+    }
+
+    if !isValidBSTHelper(root.left, minimum, min(maximum, val)) {
+        return false;
+    }
+
+    if(!isValidBSTHelper(root.right, max(minimum, val), maximum)) {
+        return false;
+    }
+
+    return true;
+
+}
+
+
+isValidBST :: (root: *TreeNode) -> bool {
+    return isValidBSTHelper(root, S64_MIN, S64_MAX);
+}
+```
+
 ## Hash Table Solution
 This is a much more optimized two sum solution using a hash table to store input. This solution runs in linear time.
 ```
