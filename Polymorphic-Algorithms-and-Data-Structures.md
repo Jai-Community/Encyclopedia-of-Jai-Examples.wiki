@@ -31,11 +31,11 @@ main :: () {
 
     // sort ascending
     bubble_sort(array_integers, (a,b) => a < b);
-    print("%\n", array);
+    print("%\n", array_integers);
 
     // sort descending
     bubble_sort(array_integers, (a,b) => a > b);
-    print("%\n", array);
+    print("%\n", array_integers);
 
     // array of floats
     array_floats := float.[1.5, 3.2, 2.1, 0.75, 4.8, 9.6, 10.9, 8.3, 7.2];
