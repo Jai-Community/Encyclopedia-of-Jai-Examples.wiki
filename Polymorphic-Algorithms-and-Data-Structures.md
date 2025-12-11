@@ -49,4 +49,36 @@ main :: () {
     print("%\n", array_floats);
 }
 ```
+# Polymorphic Insertion Sort
 
+We can use the `$T` to indicate that a type is polymorphic. We can transform an insertion sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
+
+```
+insertion_sort :: (array: [] $T, $compare: (T, T) -> bool) {
+    i := 1;
+    while i < array.count {
+        key := array[i];
+        j := i - 1;
+        while j >= 0 && compare(key, array[j]) {
+            array[j + 1] = array[j];
+            j -= 1;
+        }
+        array[j + 1] = key;
+        i += 1;
+    }
+}
+```
+
+We call the same insertion sort for both integer and float types.
+
+```
+main :: () {
+    array_integers := int.[5,3,6,7,1,2];
+    insertion_sort(array_integers, (a,b) => a < b);
+    print("%\n", array_integers);
+
+    array_floats := float.[3.14, 97.3, 60.3, 4.5, 1.2];
+    insertion_sort(array_floats, (a,b) => a < b);
+    print("%\n", array_floats);
+}
+```
