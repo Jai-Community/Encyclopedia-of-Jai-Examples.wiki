@@ -3,7 +3,7 @@
 We can use the `$T` to indicate that a type is polymorphic. We can transform a bubble sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 
 ```
-bubble_sort :: (array:[] $T, $comparison: (T, T) -> bool) #dump {
+bubble_sort :: (array:[] $T, $comparison: (T, T) -> bool) {
 
     sorted := false;
 
