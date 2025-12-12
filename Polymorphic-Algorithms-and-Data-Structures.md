@@ -82,3 +82,35 @@ main :: () {
     print("%\n", array_floats);
 }
 ```
+# Polymorphic Selection Sort
+
+We can use the `$T` to indicate that a type is polymorphic. We can transform a selection sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
+```
+selection_sort :: (array: [] $T, $compare: (T, T) -> bool) {
+    N := array.count - 1;
+    for i : 0..N {
+        ele := i;
+        for j : (i+1)..N {
+            if compare(array[j], array[ele]) {
+                ele = j;
+            }
+        }
+        array[ele], array[i] = array[i], array[ele];
+    }
+
+}
+```
+We call the same selection sort for both integer and float types.
+```
+main :: () {
+    array_integers := int.[5,3,6,7,1,2];
+    selection_sort(array_integers, (a,b) => a < b);
+    print("%\n", array_integers);
+
+    array_floats := float.[3.14, 97.3, 60.3, 4.5, 1.2];
+    selection_sort(array_floats, (a,b) => a < b);
+    print("%\n", array_floats);
+}
+```
+
+
