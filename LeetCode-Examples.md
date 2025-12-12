@@ -371,6 +371,32 @@ is_valid :: (s: string) -> bool {
 }
 ```
 
+# Missing Number
+
+**Problem:** Given an array nums containing n distinct numbers in the range [0, n], return the only number in the range that is missing from the array.
+
+## Dynamic Programming Solution
+
+We can create an array of bools where each bool corresponds to whether a number is within the range [0, n]. If a boolean value of a particular index is not within the range, then return that index.
+
+```
+missing_number :: (nums: [] int) -> int {
+    array := NewArray(nums.count + 1, bool);
+    for * value : array {
+        value.* = false;
+    }
+    for n : nums {
+        array[n] = true;
+    }
+    for value, i : array {
+        if(!value) {
+            return i;
+        }
+    }
+    return -1;
+}
+```
+
 # Integer to Roman
 Roman numerals are formed by appending the conversions of decimal place values from highest to lowest. Converting a decimal place value into a Roman numeral has the following rules:
 
