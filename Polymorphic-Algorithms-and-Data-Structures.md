@@ -16,6 +16,20 @@ min :: (a: $T, b: $T) -> $T {
 }
 ```
 
+# Polymorphic Linear Search
+
+A linear search that iterates across an array to find a value that is equivalent to the provided given parameter.
+```
+linear_search :: (array: [] $T, value: T) -> int {
+    for ele, i : array {
+        if ele == value {
+            return i;
+        }
+    }
+    return -1;
+}
+```
+
 # Polymorphic Bubble Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform a bubble sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
