@@ -1,3 +1,21 @@
+# Polymorphic Max
+A polymorphic max returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
+```
+max :: (a: $T, b: $T) -> $T {
+    if a > b return a;
+    return b;
+}
+```
+
+# Polymorphic Min
+A polymorphic min returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
+```
+min :: (a: $T, b: $T) -> $T {
+    if a < b return a;
+    return b;
+}
+```
+
 # Polymorphic Bubble Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform a bubble sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
