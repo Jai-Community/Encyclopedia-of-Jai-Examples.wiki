@@ -102,4 +102,24 @@ bit_scan_forward :: (value: u64) -> int {
     return index64[ (value * DEBRUIJN64) >> 58];
 }
 ```
+# Map
+Map is a higher-order function that applies a given function to each element of a data structure. One can write a basic map in the following way. 
 
+```
+map :: (array: [] $T, $function: (T) -> T) -> [] T {
+    answer := NewArray(array.count, T);
+    N := array.count - 1;
+    for i : 0..N {
+        answer[i] = function(array[i]);
+    }
+    return answer;
+}
+
+main :: () {
+    array := map(int.[1,2,3,4,5], (x) => (x + 1));
+    print("%\n", array);
+
+    array = map(int.[1,2,3,4,5], (x) => (x * 2));
+    print("%\n", array);
+}
+```
