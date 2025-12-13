@@ -123,3 +123,30 @@ main :: () {
     print("%\n", array);
 }
 ```
+
+# Filter
+
+Filter is a higher-order function that iterates through a data structure and produces a new data structure containing only the elements that satisfies the given function conditional as `true`.
+
+```
+filter :: (array: [] $T, $function: (T) -> bool) -> [] T {
+    answer: [..] T;
+    for ele : array {
+        if function(ele) {
+            array_add(*answer, ele);
+        }
+    }
+    return answer;
+}
+
+
+main :: () {
+    // filter to get only odd numbers
+    array := filter(int.[1,2,3,4,5,6,7,8,9,10], (x) => (x % 2) != 0);
+    print("%\n", array);
+
+    // filter to get only even numbers
+    array = filter(int.[1,2,3,4,5,6,7,8,9,10], (x) => (x % 2) == 0);
+    print("%\n", array);
+}
+```
