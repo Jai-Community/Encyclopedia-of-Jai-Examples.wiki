@@ -159,3 +159,52 @@ main :: () {
     print("%\n", array_floats);
 }
 ```
+
+# Map
+Map is a higher-order function that applies a given function to each element of a data structure. One can write a basic map in the following way. 
+
+```
+map :: (array: [] $T, $function: (T) -> T) -> [] T {
+    answer := NewArray(array.count, T);
+    N := array.count - 1;
+    for i : 0..N {
+        answer[i] = function(array[i]);
+    }
+    return answer;
+}
+
+main :: () {
+    array := map(int.[1,2,3,4,5], (x) => (x + 1));
+    print("%\n", array);
+
+    array = map(int.[1,2,3,4,5], (x) => (x * 2));
+    print("%\n", array);
+}
+```
+
+# Filter
+
+Filter is a higher-order function that iterates through a data structure and produces a new data structure containing only the elements that satisfies the given function conditional as `true`.
+
+```
+filter :: (array: [] $T, $function: (T) -> bool) -> [] T {
+    answer: [..] T;
+    for ele : array {
+        if function(ele) {
+            array_add(*answer, ele);
+        }
+    }
+    return answer;
+}
+
+
+main :: () {
+    // filter to get only odd numbers
+    array := filter(int.[1,2,3,4,5,6,7,8,9,10], (x) => (x % 2) != 0);
+    print("%\n", array);
+
+    // filter to get only even numbers
+    array = filter(int.[1,2,3,4,5,6,7,8,9,10], (x) => (x % 2) == 0);
+    print("%\n", array);
+}
+```
