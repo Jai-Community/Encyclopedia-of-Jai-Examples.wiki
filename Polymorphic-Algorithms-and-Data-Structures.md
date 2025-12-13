@@ -178,7 +178,7 @@ main :: () {
 }
 ```
 
-# Map
+# Polymorphic Map Higher Order Function
 Map is a higher-order function that applies a given function to each element of a data structure. One can write a basic map in the following way. 
 
 ```
@@ -200,7 +200,7 @@ main :: () {
 }
 ```
 
-# Filter
+# Polymorphic Filter Higher Order Function
 
 Filter is a higher-order function that iterates through a data structure and produces a new data structure containing only the elements that satisfies the given function conditional as `true`.
 
