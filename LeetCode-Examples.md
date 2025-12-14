@@ -1380,3 +1380,33 @@ max_depth :: (root: *TreeNode) -> int {
     return 1 + maximum;
 }
 ```
+
+# Trapping Rain Water
+**Problem:** Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.
+
+## Solution
+
+```
+trap :: (height: [] int) -> int {
+    if !height return 0;
+
+    l := 0;
+    r := height.count - 1;
+    left_max := height[l];
+    right_max := height[r];
+    answer := 0;
+    while l < r {
+        if left_max < right_max {
+            l += 1;
+            left_max = max(left_max, height[l]);
+            answer += left_max - height[l];
+        } else {
+            r -= 1;
+            right_max = max(right_max, height[r]);
+            answer += right_max - height[r];
+        }
+    }
+
+    return answer;
+}
+```
