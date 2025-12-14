@@ -1,7 +1,7 @@
 # Polymorphic Max
 A polymorphic max returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```
-max :: (a: $T, b: $T) -> $T {
+max :: (a: $T, b: T) -> T {
     if a > b return a;
     return b;
 }
@@ -10,7 +10,7 @@ max :: (a: $T, b: $T) -> $T {
 # Polymorphic Min
 A polymorphic min returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```
-min :: (a: $T, b: $T) -> $T {
+min :: (a: $T, b: T) -> T {
     if a < b return a;
     return b;
 }
