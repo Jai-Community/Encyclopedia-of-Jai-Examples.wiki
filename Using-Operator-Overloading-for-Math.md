@@ -214,3 +214,50 @@ operator * :: (a: Matrix($M, $N), b: float) -> Matrix(M, N) #symmetric {
     return c;
 }
 ```
+
+# Complex Numbers
+
+A complex number is a number that combines a real part and an imaginary part. It is expressed in the form: `a + bi` where:
+* a is the real part
+* b is the imaginary part
+* i is the imaginary unit, defined as the square root of -1
+
+We can define complex numbers using the following struct:
+```
+Complex :: struct {
+    real: float;
+    imaginary: float;
+}
+```
+
+## Complex Number Addition
+We can define complex number addition using operator overloading. Add the corresponding real and imaginary member fields together.
+```
+operator + :: (a: Complex, b: Complex) -> Complex {
+    c: Complex;
+    c.real = a.real + b.real;
+    c.imaginary = a.imaginary + b.imaginary;
+    return c;
+}
+```
+## Complex Number Subtraction
+We can define complex number subtraction using operator overloading. Subtract the corresponding real and imaginary member fields together.
+```
+operator - :: (a: Complex, b: Complex) -> Complex {
+    c: Complex;
+    c.real = a.real - b.real;
+    c.imaginary = a.imaginary - b.imaginary;
+    return c;
+}
+```
+
+## Complex Number Multiplication
+We can define complex number multiplication using operator overloading. Calculate the multiplication of the square roots of -1 and the multiplication of real and imaginary values when multiplying.
+```
+operator * :: (a: Complex, b: Complex) -> Complex {
+    c: Complex;
+    c.real = (a.real * b.real) - (a.imaginary * b.imaginary);
+    c.imaginary = (a.real * b.imaginary) + (a.imaginary * b.real);
+    return c;
+}
+```
