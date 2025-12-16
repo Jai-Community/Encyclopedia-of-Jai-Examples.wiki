@@ -118,3 +118,64 @@ bit_scan_forward :: (value: u64) -> int {
     return index64[ (value * DEBRUIJN64) >> 58];
 }
 ```
+
+# Euclidean Algorithm to find Greatest Common Denominator
+
+## GCD using Subtraction
+This code performs GCD using recursion. This is a subtraction-based method to find the GCD and will help you find the GCD of two numbers, a and b.
+```
+gcd :: (a: int, b: int) -> int {
+    // Everything divides 0
+    if a == 0 {
+        return b;
+    }
+
+    if b == 0 {
+        return a;
+    }
+
+    // base case
+    if a == b {
+        return a;
+    }
+
+    // a is greater
+    if a > b {
+        return gcd(a - b, b);
+    }
+
+    return gcd(a, b - a);
+}
+```
+
+## GCD using Modulo
+A more efficient version uses modulo instead of subtraction as it reduces the steps to a fewer number of steps.
+
+```
+gcd :: (a: int, b: int) -> int {
+    // Base case, if the second number becomes 0, the first number is the GCD
+    if b == 0 {
+        return a;
+    }
+
+    // Recursive step to call gcd with the smaller pair
+    return gcd(b, a % b);
+}
+```
+
+## GCD using Iterative Method
+
+We can perform the same recursive function using iterative methods.
+```
+gcd :: (a: int, b: int) -> int {
+  r := 0;
+  while ((a % b) > 0)  {
+    r = a % b;
+    a = b;
+    b = r;
+  }
+
+  return b;
+
+}
+```
