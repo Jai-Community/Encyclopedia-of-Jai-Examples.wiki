@@ -1,3 +1,19 @@
+# Swap
+
+You can swap two numbers using `a, b = b, a;` 
+```
+#import "Basic";
+
+main :: () {
+    a := 5;
+    b := 9;
+
+    print("Before swap: a = %, b = %\n", a, b);
+    a, b = b, a;
+    print("After swap:  a = %, b = %\n", a, b);
+}
+```
+
 # Perfect Numbers
 
 A perfect number is an integer that is equal to the sum of its positive proper divisors, that is, divisors excluding the number itself. For instance, 6 has proper divisors 1, 2, and 3, and 1 + 2 + 3 = 6, so 6 is a perfect number. The next perfect number is 28, because 1 + 2 + 4 + 7 + 14 = 28.
