@@ -12,7 +12,7 @@ Vec3 :: struct {
 ```
 We use `x, y, z` to represent the 3D coordinates.
 
-# Vector Addition
+## Vector Addition
 
 Given the above definition, one can overload the addition operator as follows:
 ```
@@ -33,7 +33,7 @@ c := a + b;
 print("c = %\n", c);
 ```
 
-# Vector Subtraction
+## Vector Subtraction
 
 Here is how one can overload the subtraction operator for `Vec3`.
 ```
@@ -54,7 +54,7 @@ c := a - b;
 print("c = %\n", c);
 ```
 
-# Vector Negation
+## Vector Negation
 Here is how one can overload the negation operator for `Vec3`.
 ```
 operator - :: (a: Vec3) -> Vec3 {
@@ -72,7 +72,7 @@ b := -a;
 print("b = %\n", b);
 ```
 
-# Vector Scalar Multiplication
+## Vector Scalar Multiplication
 
 One can overload the multiplication operator so that `Vec3` can support scalar multiplication. We can attach the `#symmetric` keyword to the function so that the scalar `float` value is swappable with the `Vec3`; in this way, we do not need to define two different functions to represent scalar multiplication.
 
@@ -96,7 +96,7 @@ print("c = %\n", c);
 print("d = %\n", d);
 ```
 
-# Vector Dot Product
+## Vector Dot Product
 
 Dot Product for `Vec3` can be written as follows:
 ```
@@ -113,7 +113,7 @@ c := dot(a, b);
 print("c = %\n", c); // <- answer should be 'c = 28.0'
 ```
 
-# Vector4 Dot Product
+## Vector4 Dot Product
 We can write a dot product using assembly language for a `Vector4` in the following way.
 ```
 #import "Basic";
@@ -156,7 +156,7 @@ Matrix :: struct(M: int, N: int) {
 ```
 In this definition, a matrix is a 2D array of data, which takes M and N as a parameter for the struct for the rows and columns of the matrix, respectively.
 
-# Matrix Addition
+## Matrix Addition
 Given the definition, one can implement matrix addition by adding up the corresponding elements between matrix `A` and matrix `B` to get matrix `C`.
 ```
 operator + :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
@@ -169,7 +169,7 @@ operator + :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
     return c;
 }
 ```
-# Matrix Subtraction
+## Matrix Subtraction
 Given the definition, one can implement matrix subtraction by subtracting the corresponding elements between matrix `A` and matrix `B` to get matrix `C`.
 ```
 operator - :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
@@ -183,7 +183,7 @@ operator - :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
 }
 ```
 
-# Matrix Multiplication
+## Matrix Multiplication
 Given the definition, one can implement matrix multiplication of two matrices in the following way.
 ```
 operator * :: (a: Matrix($M, $X), b: Matrix(X, $N)) -> Matrix(M, N) {
@@ -201,7 +201,7 @@ operator * :: (a: Matrix($M, $X), b: Matrix(X, $N)) -> Matrix(M, N) {
 }
 ```
 
-# Matrix Scalar Multiplication
+## Matrix Scalar Multiplication
 One can overload the multiplication operator so that `Matrix` can support scalar multiplication. We can attach the `#symmetric` keyword to the function so that the scalar `float` value is swappable with the `Matrix`; in this way, we do not need to define two different functions to represent scalar multiplication.
 ```
 operator * :: (a: Matrix($M, $N), b: float) -> Matrix(M, N) #symmetric {
