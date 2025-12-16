@@ -260,7 +260,7 @@ main :: () {
     print("%\n", answer1);
 
     array_string := string.["The", "lazy", "fox"];
-    answer2 := reduce(array_string, (a,b) => join(a, " ", b));
+    answer2 := reduce(array_string, (a,b) => join(a, b, " "));
     print("%\n", answer2);
 }
 ```
