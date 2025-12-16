@@ -79,6 +79,13 @@ main :: () {
     // sort descending
     bubble_sort(array_floats, (a,b) => a > b);
     print("%\n", array_floats);
+
+    // array of strings
+    array_strings := string.["zoo", "apple", "boy", "mummy", "king", "camel"];
+
+    // sort strings in alphabetical order.
+    bubble_sort(array_strings, (a,b) => compare(a,b) == -1);
+    print("%\n", array_strings);
 }
 ```
 # Polymorphic Insertion Sort
