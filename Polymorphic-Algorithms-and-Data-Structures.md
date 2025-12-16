@@ -240,3 +240,27 @@ main :: () {
     print("%\n", array);
 }
 ```
+
+# Polymorphic Reduce Higher Order Function
+
+Reduce is a higher-order function that iterates through a data structure and produces a value based the interaction of the elements of the array and the element being computed.
+
+```
+reduce :: (array: [] $T, $function: (T,T) -> T) -> T {
+    answer: T;
+    for ele : array {
+        answer = function(answer, ele);
+    }
+    return answer;
+}
+
+main :: () {
+    array_integer := int.[1,2,3,4,5];
+    answer1 := reduce(array_integer, (a,b) => (a + b));
+    print("%\n", answer1);
+
+    array_string := string.["The", "lazy", "fox"];
+    answer2 := reduce(array_string, (a,b) => join(a, " ", b));
+    print("%\n", answer2);
+}
+```
