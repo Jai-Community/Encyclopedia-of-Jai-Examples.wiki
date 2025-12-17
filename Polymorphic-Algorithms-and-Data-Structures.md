@@ -30,6 +30,21 @@ linear_search :: (array: [] $T, value: T) -> int {
 }
 ```
 
+# Polymorphic Reverse
+
+A function to reverse all elements in the array such that the first element is the last element and vice versa.
+```
+reverse :: (array: [] $T) {
+    begin := 0;
+    end := array.count - 1;
+    while begin < end {
+        array[begin], array[end] = array[end], array[begin];
+        begin += 1;
+        end -= 1;
+    }
+}
+```
+
 # Polymorphic Bubble Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform a bubble sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
