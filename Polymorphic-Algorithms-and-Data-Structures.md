@@ -16,6 +16,18 @@ min :: (a: $T, b: T) -> T {
 }
 ```
 
+# Polymorphic Absolute Value Function
+A polymorphic absolute value function that transforms a negative value into a positive value and leaves the positive value alone. This function generalizes across all sorts of different number types such as `s64`, `s32`, `s8`, `float32`, and `float64`.
+```
+abs :: (x: $T) -> T {
+    if x < 0 {
+        x = -x;
+    }
+
+    return x;
+}
+```
+
 # Polymorphic Linear Search
 
 A linear search that iterates across an array to find a value that is equivalent to the provided given parameter.
