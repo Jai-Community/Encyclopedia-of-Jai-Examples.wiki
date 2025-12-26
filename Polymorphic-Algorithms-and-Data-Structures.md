@@ -16,7 +16,7 @@ min :: (a: $T, b: T) -> T {
 }
 ```
 
-# Polymorphic Absolute Value Function
+# Polymorphic Absolute Value
 A polymorphic absolute value function that transforms a negative value into a positive value and leaves the positive value alone. This function generalizes across all sorts of different number types such as `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```
 abs :: (x: $T) -> T {
