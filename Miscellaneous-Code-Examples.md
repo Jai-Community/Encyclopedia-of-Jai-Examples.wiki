@@ -198,3 +198,25 @@ compute_pi :: () -> float {
   return pi*4.0;
 }
 ```
+
+# Newton Square Root Calculation
+Newton's method (also known as the Newton-Raphson method) is an efficient way to calculate square roots iteratively.
+
+```
+newton_sqrt :: (number: float, epsilon: float) -> float {
+    assert(number >= 0.0);
+    if (number == 0) {
+        return 0.0;
+    }
+
+    x := number; // Initial guess
+    previous: float;
+
+    while abs(x - previous) > epsilon {
+        previous = x;
+        x = 0.5 * (x + number / x); // Newton's method formula
+    }
+
+    return x;
+}
+```
