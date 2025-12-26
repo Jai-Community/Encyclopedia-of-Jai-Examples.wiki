@@ -179,3 +179,22 @@ gcd :: (a: int, b: int) -> int {
 
 }
 ```
+
+# Pi Calculation
+
+This piece of code computes the value of Pi using the Leibniz Formula.
+```
+compute_pi :: () -> float {
+  // calculate pi using the leibniz formula.
+  n := 1.0;
+  s := 1.0;
+  pi := 0.0;
+
+  for 0..10000 {
+    pi +=  1.0 / (s*n);
+    n += 2.0;
+    s = -s;
+  }
+  return pi*4.0;
+}
+```
