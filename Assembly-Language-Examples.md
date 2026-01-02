@@ -6,9 +6,6 @@ This code example makes use of the `cmovle` assembly instruction to compare two 
 min :: (a: int, b: int) -> int {
     ret: int;
     #asm {
-        a === di;
-        b === si;
-        ret === a;
         cmp.64     a, b;
         mov.64     ret, b;
         cmovle.64  ret, a;
@@ -25,9 +22,6 @@ This code example makes use of the `cmovge` assembly instruction to compare two 
 max :: (a: int, b: int) -> int {
     ret: int;
     #asm {
-        a === di;
-        b === si;
-        ret === a;
         cmp.64     a, b;
         mov.64     ret, b;
         cmovge.64  ret, a;
