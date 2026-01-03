@@ -236,7 +236,7 @@ random_s64 :: () -> s64 {
     return cast(s64)r;
 }
 
-shuffle :: (array: [] int) {
+shuffle :: (array: [] $T) {
     N := array.count - 1;
     for < i : 1..N {
         r := random_s64() % i;
@@ -247,7 +247,7 @@ shuffle :: (array: [] int) {
 
 Here is a while loop version of the code:
 ```
-shuffle :: (array: [] int) {
+shuffle :: (array: [] $T) {
     i := array.count - 1;
     while i >= 1 {
         r := random_s64() % i;
