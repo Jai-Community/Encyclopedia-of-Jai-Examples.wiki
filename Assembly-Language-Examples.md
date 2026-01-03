@@ -46,6 +46,10 @@ abs :: (a: int) -> int {
 
 # Popcount
 
+One can use the CPU builtin assembly language instruction `popcount` to speedup the computation of bits.
+
+## Popcount u8
+
 This code example utilizes the x86-64 assembly language to do a popcount on a `u8`.
 
 ```
@@ -54,7 +58,48 @@ popcount_u8 :: (value: u8) -> int {
     #asm {
         bytes: gpr;                // declare a register
         movzxbw    bytes,  value;  // bytes = value
-        popcnt.16  result, bytes;  // bytes = popcount(result);
+        popcnt.16  result, bytes;  // result = popcount(bytes);
+    }
+    return result;
+}
+```
+
+## Popcount u16
+
+This code example utilizes the x86-64 assembly language to do a popcount on a `u16`.
+```
+popcount_u16 :: (value: u16) -> int {
+    result: int;
+    #asm {
+        popcnt.16  result, value;  // result = popcount(value);
+    }
+    return result;
+}
+```
+
+## Popcount u32
+
+This code example utilizes the x86-64 assembly language to do a popcount on a `u32`.
+
+```
+popcount_u32 :: (value: u32) -> int {
+    result: int;
+    #asm {
+        popcnt.32  result, value;  // result = popcount(value);
+    }
+    return result;
+}
+```
+
+## Popcount u64
+
+This code example utilizes the x86-64 assembly language to do a popcount on a `u64`.
+
+```
+popcount_u64 :: (value: u64) -> int {
+    result: int;
+    #asm {
+        popcnt.64  result, value;  // result = popcount(result);
     }
     return result;
 }
