@@ -43,3 +43,19 @@ abs :: (a: int) -> int {
     return ret;
 }
 ```
+
+# Popcount
+
+This code example utilizes the x86-64 assembly language to do a popcount on a `u8`.
+
+```
+popcount_u8 :: (value: u8) -> int {
+    result: int;
+    #asm {
+        bytes: gpr;                // declare a register
+        movzxbw    bytes,  value;  // bytes = value
+        popcnt.16  result, bytes;  // bytes = popcount(result);
+    }
+    return result;
+}
+```
