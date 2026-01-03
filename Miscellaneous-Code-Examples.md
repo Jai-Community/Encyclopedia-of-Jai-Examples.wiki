@@ -66,6 +66,37 @@ main :: () {
 }
 ```
 
+# Shuffle an Array
+
+This is some code to shuffle an array using the Fischer-Yates shuffle algorithm. One can define a `random_s64` function to make the casting to make the code more aesthetically pleasing to read.
+
+```
+random_s64 :: () -> s64 {
+    r := (random_get() & 0x7FFF_FFFF);
+    return cast(s64)r;
+}
+
+shuffle :: (array: [] int) {
+    N := array.count - 1;
+    for < i : 1..N {
+        r := random_s64() % i;
+        array[i], array[r] = array[r], array[i];
+    }
+}
+```
+
+Here is a while loop version of the code:
+```
+shuffle :: (array: [] int) {
+    i := array.count - 1;
+    while i >= 1 {
+        r := random_s64() % i;
+        array[i], array[r] = array[r], array[i];
+        i -= 1;
+    }
+}
+```
+
 # Palindrome
 A palindrome is a word, number, phrase, or other sequence of symbols that reads the same backwards as forwards. This is a function to compute whether a string is a palindrome.
 ```
