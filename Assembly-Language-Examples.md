@@ -104,3 +104,28 @@ popcount_u64 :: (value: u64) -> int {
     return result;
 }
 ```
+
+## Polymorphic Popcount
+
+One can combine `popcount_u8`, `popcount_u16`, `popcount_u32`, and `popcount_u64` together into one single polymorphic `popcount` function which handles all cases in one polymorphic function. This reduces redundant code across all integer data types.
+
+```
+popcount :: (value: $T) -> int {
+    BYTES :: size_of(T);
+    result: int;
+    assert(CPU == .X64);
+    #if BYTES == 1 {
+        #asm {
+            // There is no popcnt.8, so we need to move into 16 bits.
+            movzxbw    two_bytes:, value;
+            popcnt.16  result, two_bytes;
+        }
+    } else {
+        #asm {
+            popcnt?T   result, value;
+        }
+    }
+
+    return result;
+}
+```
