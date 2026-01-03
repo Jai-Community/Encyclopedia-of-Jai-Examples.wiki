@@ -184,3 +184,27 @@ bit_scan_forward_u64 :: (number: u64) -> int {
     return result;
 }
 ```
+
+## Polymorphic Bit Scan Forward
+
+One can combine `bit_scan_forward_u8`, `bit_scan_forward_u8`, `bit_scan_forward_u8`, and `bit_scan_forward_u8` together into one single polymorphic `bit_scan_forward` function which handles all cases in one polymorphic function. This reduces redundant code across all integer data types.
+
+```
+bit_scan_forward :: (input: $T) -> int {
+    BITS :: size_of(T);
+    assert(CPU == .X64);
+    result: int = -1;
+    #if BITS == 1 {  // There's no bsf for 8 bits. Sad.
+        #asm {
+            movzxbw   temp:, input;
+            bsf.16    result, temp;
+        }
+    } else {
+        #asm {
+            bsf?T     result, input;
+        }
+    }
+
+    return result;
+}
+```
