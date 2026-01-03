@@ -129,3 +129,58 @@ popcount :: (value: $T) -> int {
     return result;
 }
 ```
+
+# Bit Scan Forward
+
+One can use the CPU builtin assembly language instruction `bsf` to speedup the computation of bit scan forward on a CPU.
+
+## Bit Scan Forward u8
+This code example utilizes the x86-64 assembly language to do a bit scan forward on a `u8`.
+```
+bit_scan_forward_u8 :: (number: u8) -> int {
+    result: int;
+    #asm {
+        temp: gpr;
+        movzxbw   temp, number;
+        bsf.16    result, temp;
+    }
+    return result;
+}
+```
+
+## Bit Scan Forward u16
+This code example utilizes the x86-64 assembly language to do a bit scan forward on a `u16`.
+```
+bit_scan_forward_u16 :: (number: u16) -> int {
+    result: int;
+    #asm {
+        bsf.16    result, number;
+    }
+    return result;
+}
+```
+
+## Bit Scan Forward u32
+This code example utilizes the x86-64 assembly language to do a bit scan forward on a `u32`.
+```
+bit_scan_forward_u32 :: (number: u32) -> int {
+    result: int;
+    #asm {
+        bsf.32    result, number;
+    }
+    return result;
+}
+```
+
+
+## Bit Scan Forward u64
+This code example utilizes the x86-64 assembly language to do a bit scan forward on a `u64`.
+```
+bit_scan_forward_u64 :: (number: u64) -> int {
+    result: int;
+    #asm {
+        bsf.64    result, number;
+    }
+    return result;
+}
+```
