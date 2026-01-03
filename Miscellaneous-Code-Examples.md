@@ -66,6 +66,39 @@ main :: () {
 }
 ```
 
+# Recursive Factorial
+
+A recursive factorial function to demonstrate Jai's ability to handle recursion. 
+
+```
+factorial :: (n: int) -> int {
+    if n <= 1 {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}
+```
+
+# Recursive Fibonacci
+
+A recursive Fibonacci function to demonstrate Jai's ability to handle recursion. In this function, we calculate the nth Fibonacci number in the Fibonacci sequence. The nth Fibonacci is defined as the sum of the previous two numbers in the Fibonacci sequence.
+
+```
+fibonacci :: (n: int) -> int {
+    if n <= 0 {
+        return 0;
+    }
+
+    if n <= 1 {
+        return 1;
+    }
+
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+```
+
+
 # Shuffle an Array
 
 This is some code to shuffle an array using the Fischer-Yates shuffle algorithm. One can define a `random_s64` function to make the casting to make the code more aesthetically pleasing to read.
