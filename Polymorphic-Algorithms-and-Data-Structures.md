@@ -1,3 +1,24 @@
+# Polymorphic Add
+A polymorphic add returns the sum of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
+```
+add :: (a: $T, b: T) -> T {
+    return a + b;
+}
+```
+# Polymorphic Sub
+A polymorphic sub returns the difference of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
+```
+sub :: (a: $T, b: T) -> T {
+    return a + b;
+}
+```
+# Polymorphic Multiply
+A polymorphic multiply returns the product of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
+```
+multiply :: (a: $T, b: T) -> T {
+    return a * b;
+}
+```
 # Polymorphic Max
 A polymorphic max returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```
