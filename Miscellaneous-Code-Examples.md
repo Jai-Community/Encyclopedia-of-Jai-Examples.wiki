@@ -97,6 +97,19 @@ shuffle :: (array: [] int) {
 }
 ```
 
+# Popcount
+This algorithm performs a popcount based off of Brian Kernighan's algorithm. One only considers the set bits of an integer. One turns off the rightmost set bit after counting it, and we iterate until no more bits are left. The expression `n-1` flips all the bits after the rightmost set bit of `n`, including the rightmost set bit itself.
+
+```
+popcount :: (number: u64) -> int {
+    result := 0;
+    while number != 0 {
+        result += 1;
+        number &= (number - 1);
+    }
+}
+```
+
 # Palindrome
 A palindrome is a word, number, phrase, or other sequence of symbols that reads the same backwards as forwards. This is a function to compute whether a string is a palindrome.
 ```
