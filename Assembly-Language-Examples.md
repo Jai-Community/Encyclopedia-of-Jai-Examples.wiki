@@ -1,3 +1,26 @@
+# Basic Add Function
+This basic add function demonstrates how to add using assembly language. This add function is a didactic example meant to demonstrate how to use assembly at a basic level.
+```
+add :: (a: int, b: int) -> int {
+    #asm {
+       add a, b;
+    }
+    return a;
+}
+```
+
+# Basic Sub Function
+This basic add function demonstrates how to subtract using assembly language. This sub function is a didactic example meant to demonstrate how to use assembly at a basic level.
+
+```
+sub :: (a: int, b: int) -> int {
+    #asm {
+       sub a, b;
+    }
+    return a;
+}
+```
+
 # Min using cmovle
 
 This code example makes use of the `cmovle` assembly instruction to compare two 64-bit integer values and return the minimum between integer variables `a` and `b`. This code such as this can be useful to reduce branch prediction misses.
