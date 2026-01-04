@@ -111,10 +111,9 @@ One can combine `popcount_u8`, `popcount_u16`, `popcount_u32`, and `popcount_u64
 
 ```
 popcount :: (value: $T) -> int {
-    BYTES :: size_of(T);
     result: int;
     assert(CPU == .X64);
-    #if BYTES == 1 {
+    #if T == u8 {
         #asm {
             // There is no popcnt.8, so we need to move into 16 bits.
             movzxbw    two_bytes:, value;
@@ -191,10 +190,9 @@ One can combine `bit_scan_forward_u8`, `bit_scan_forward_u8`, `bit_scan_forward_
 
 ```
 bit_scan_forward :: (input: $T) -> int {
-    BITS :: size_of(T);
     assert(CPU == .X64);
     result: int = -1;
-    #if BITS == 1 {  // There's no bsf for 8 bits. Sad.
+    #if T == u8 {  // There's no bsf for 8 bits. Sad.
         #asm {
             movzxbw   temp:, input;
             bsf.16    result, temp;
