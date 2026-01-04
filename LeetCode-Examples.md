@@ -1520,3 +1520,39 @@ next_permutation :: (nums: [] int) {
     }
 }
 ```
+
+# Number of Digit One
+**Problem:** Given an integer n, count the total number of digit 1 appearing in all non-negative integers less than or equal to n.
+
+## Solution
+```
+count_digit_one :: (n: int) -> int {
+    if n <= 0 {
+        return 0;
+    }
+
+    count := 0;
+    i := 1;  // Use long long to avoid overflow
+
+    while i <= n {
+        // Calculate the count of 1's at current digit position
+        divider   := i * 10;
+        quotient  := n / divider;
+        remainder := n % divider;
+
+        // Count complete groups of 1's
+        count += quotient * i;
+
+        // Count additional 1's in the current digit
+        if remainder >= i * 2 - 1 {
+            count += i;
+        } else if remainder >= i {
+            count += remainder - i + 1;
+        }
+
+        i *= 10;
+    }
+
+    return count;
+}
+```
