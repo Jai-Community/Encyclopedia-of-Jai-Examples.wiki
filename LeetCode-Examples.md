@@ -942,6 +942,47 @@ two_sum :: (nums: [] int, value: int) -> int, int {
 }
 ```
 
+# Four Divisors
+**Problem:** Given an integer array nums, return the sum of divisors of the integers in that array that have exactly four divisors. If there is no such integer in the array, return 0.
+
+## Solution
+Create a helper function to determine the number of factors and to sum up the factors. Filter out the numbers that do not have exactly four divisors and compute the sum.
+```
+has_four_divisors :: (num: int) -> bool, int {
+    max := num;
+    count := 2;
+    i := count;
+    sum := 1 + num;
+    while i < max && count <= 4 {
+        if (num % i) == 0 {
+            max = num / i;
+            sum += i;
+            sum += max;
+            if max == i {
+                count += 1;
+            } else {
+                count += 2;
+            }
+        }
+        i += 1;
+    }
+
+    return count == 4, sum;
+}
+
+
+sum_four_divisors :: (nums: [] int) -> int {
+    count := 0;
+    for num : nums {
+        success, sum := has_four_divisors(num);
+        if success == true {
+            count += sum;
+        }
+    }
+    return count;
+}
+```
+
 ## Validate Binary Search Tree
 **Problem:** Given the root of a binary tree, determine if it is a valid binary search tree (BST).
 
