@@ -297,3 +297,106 @@ newton_sqrt :: (number: float, epsilon: float) -> float {
     return x;
 }
 ```
+
+#Conversion of Numbers to English 
+
+This function converts integer numerical values into its respective English word representation. For example, the integer value 99 becomes the string "ninty nine" and the integer value 1689 becomes the string "one thousand six hundred and eighty nine".
+
+```
+number_to_english :: (number: int) -> string {
+    builder: String_Builder;
+    assert(number >= 0 && number <= 1_000_000_000);
+
+    place :: (builder: *String_Builder, number: int) {
+        if number >= 100 {
+            digit := number / 100;
+            append(builder, English_Ones[digit]);
+            append(builder, " hundred");
+            number %= 100;
+            if number > 0 {
+                append(builder, " and ");
+            } else {
+                return;
+            }
+        }
+
+        if number <= 19 {
+            append(builder, English_Ones[number]);
+            return;
+        }
+
+        digit := number / 10;
+        append(builder, English_Tens[digit]);
+        number %= 10;
+        if number > 0 {
+            append(builder, " ");
+            append(builder, English_Ones[number]);
+        }
+    }
+
+    if number >= 1_000_000 {
+        place(*builder, (number / 1_000_000) % 1000);
+        append(*builder, " million ");
+        number %= 1_000_000;
+    }
+
+    if number >= 1_000 {
+        place(*builder, (number / 1_000) % 1000);
+        append(*builder, " thousand ");
+        number %= 1_000;
+    }
+
+    place(*builder, number % 1000);
+    return builder_to_string(*builder);
+}
+
+
+
+English_Ones :: string.[
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+];
+
+English_Tens :: string.[
+    "",
+    "ten",
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty",
+    "sixty",
+    "seventy",
+    "eighty",
+    "ninty",
+];
+```
+The following is the output result of inputting the respective numbers into the function:
+```
+78 => seventy eight
+313 => three hundred and thirteen
+621 => six hundred and twenty one
+755 => seven hundred and fifty five
+751 => seven hundred and fifty one
+926 => nine hundred and twenty six
+281 => two hundred and eighty one
+873 => eight hundred and seventy three
+62 => sixty two
+```
