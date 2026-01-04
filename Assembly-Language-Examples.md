@@ -21,6 +21,21 @@ sub :: (a: int, b: int) -> int {
 }
 ```
 
+# Basic Multiply Function
+
+Multiplying two numbers using the `imul` is more complex. `imul` places the product of the two integers in either the `RAX` or `RDX` registers depending on how it is called. To specify which variable name represents a particular register, we can take advantage of 'pinning'. We pin variables `a` and `b` to the registers `RAX` and `RDX` respectively.
+
+```
+mul :: (a: int, b: int) -> int {
+    #asm {
+        a === a; // a = RAX register
+        b === d; // b = RDX register
+        imul.64 a, b;
+    }
+    return a;
+}
+```
+
 # Min using cmovle
 
 This code example makes use of the `cmovle` assembly instruction to compare two 64-bit integer values and return the minimum between integer variables `a` and `b`. This code such as this can be useful to reduce branch prediction misses.
