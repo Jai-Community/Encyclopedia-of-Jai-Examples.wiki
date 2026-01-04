@@ -23,7 +23,7 @@ sub :: (a: int, b: int) -> int {
 
 # Basic Multiply Function
 
-Multiplying two numbers using the `imul` is more complex. `imul` places the product of the two integers in either the `RAX` or `RDX` registers depending on how it is called. To specify which variable name represents a particular register, we can take advantage of 'pinning'. We pin variables `a` and `b` to the registers `RAX` and `RDX` respectively.
+Multiplying two numbers using the `imul` is more complex compared with the basic add. `imul` places the product of the two integers in either the `RAX` or `RDX` registers depending on how it is called. To specify which variable name represents a particular register, we can take advantage of 'pinning'. We pin variables `a` and `b` to the registers `RAX` and `RDX` respectively.
 
 ```
 mul :: (a: int, b: int) -> int {
@@ -31,6 +31,22 @@ mul :: (a: int, b: int) -> int {
         a === a; // a = RAX register
         b === d; // b = RDX register
         imul.64 a, b;
+    }
+    return a;
+}
+```
+
+# Basic Divide Function
+
+Dividing two numbers using the `idiv` is more complex compared with the basic add. `idiv` places the division of the two integers in either the `RAX` or `RDX` registers depending on how it is called. To specify which variable name represents a particular register, we can take advantage of 'pinning'. We pin variable `a` to the registers `RAX` and declare a dummy `rdx` set to zero and pin it to `RDX`. We perform the division and return the return in `a`, in accordance with the `idiv` x86-64 assembly instruction behavior.
+
+```
+div :: (a: int, b: int) -> int {
+    #asm {
+        rdx: gpr === d;
+        a === a;
+        xor.64  rdx, rdx;
+        idiv.64 rdx, a, b;
     }
     return a;
 }
