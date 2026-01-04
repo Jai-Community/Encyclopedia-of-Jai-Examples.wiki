@@ -832,6 +832,33 @@ unique_paths :: ($M: int, $N: int) {
 }
 ```
 
+# Count Complete Tree Nodes
+**Problem:** Given the root of a complete binary tree, return the number of the nodes in the tree. Design an algorithm that runs in O(n) time complexity.
+
+The `TreeNode` data structure is defined as follows:
+```
+TreeNode :: struct {
+    data: int;
+    left:  *TreeNode;
+    right: *TreeNode;
+}
+```
+
+## Solution
+At the base case, if the root is empty, we return 0. Else we count 1 node and recursively search the left and right branches of the tree node.
+```
+count_nodes :: (root: *TreeNode) -> int {
+    if !root {
+        return 0;
+    }
+
+    return 1 + count_nodes(root.left) + count_nodes(root.right);
+}
+```
+
+
+
+
 # Same Tree
 **Problem:** Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not. Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
 
