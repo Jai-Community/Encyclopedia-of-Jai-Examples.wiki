@@ -300,7 +300,7 @@ newton_sqrt :: (number: float, epsilon: float) -> float {
 
 # Conversion of Numbers to English 
 
-This function converts integer numerical values into its respective English word representation. For example, the integer value 99 becomes the string "ninty nine" and the integer value 1689 becomes the string "one thousand six hundred and eighty nine".
+This function converts integer numerical values into its respective English word representation. For example, the integer value 99 becomes the string "ninty nine" and the integer value 1689 becomes the string "one thousand six hundred and eighty nine". This function handles numbers from 0 to 999,999,999. It does not handle billions, but billions can be easily added if one knows what to do.
 
 ```
 number_to_english :: (number: int) -> string {
