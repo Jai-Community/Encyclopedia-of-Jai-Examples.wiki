@@ -277,6 +277,28 @@ gcd :: (a: int, b: int) -> int {
 }
 ```
 
+# Least Common Multiple
+
+Compute the least common multiple of two integers `m` and `n`. 
+
+```
+gcd :: (m: int, n: int) -> int
+{
+    while m {
+        tmp := m;
+        m = n % m;
+        n = tmp;
+    }
+
+    return n;
+}
+
+lcm :: (m: int, n: int) -> int
+{
+    return m / gcd(m, n) * n;
+}
+```
+
 # Pi Calculation
 
 This piece of code computes the value of Pi using the Leibniz Formula.
