@@ -296,6 +296,28 @@ compute_pi :: () -> float {
 }
 ```
 
+# Towers of Hanoi
+
+The Tower of Hanoi is a game where the objective is to move the entire stack to one of the other rods, obeying the following rules:
+
+* Only one disk may be moved at a time.
+* Each move consists of taking the upper disk from one of the stacks and placing it on top of another stack or on an empty rod.
+* No disk may be placed on top of a disk that is smaller than it.
+
+This is a solver for the Towers of Hanoi written in Jai:
+
+```
+move :: (n: int, from: int, via: int, to: int) {
+    if n > 1 {
+        move(n - 1, from, to, via);
+        print("Move disk from pole % to pole %\n", from, to);
+        move(n - 1, via, from, to);
+    } else {
+        print("Move disk from pole % to pole %\n", from, to);
+    }
+}
+```
+
 # Newton Square Root Calculation
 Newton's method (also known as the Newton-Raphson method) is an efficient way to calculate square roots iteratively.
 
