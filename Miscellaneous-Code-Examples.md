@@ -174,6 +174,26 @@ main :: () {
 }
 ```
 
+# Ackermann Function
+
+The Ackermann function is a classic example of a recursive function. It grows very quickly in value, as does the size of its call tree. Its arguments are never negative and it always terminates. 
+
+This is a straightforward implementation based off the definition of the Ackermann function.
+
+```
+ackermann :: (m: int, n: int) -> int {
+    if !m {
+        return n + 1;
+    }
+
+    if !n {
+        return ackermann(m - 1, 1);
+    }
+
+    return ackermann(m - 1, ackermann(m, n - 1));
+}
+```
+
 # Bit Scan Forward
 
 A bit scan forward implementation using De Bruijn Multiplication based off of [this implementation](https://www.chessprogramming.org/BitScan#DeBruijnMultiplation).
