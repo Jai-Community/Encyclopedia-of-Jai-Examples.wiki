@@ -194,6 +194,24 @@ ackermann :: (m: int, n: int) -> int {
 }
 ```
 
+# Sudan Function
+
+In the theory of computation, the Sudan function is an example of a function that is recursive, but not primitive recursive. This is also true of the better-known Ackermann function.
+
+```
+sudan_function :: (n: int, x: int, y: int) -> int {
+    if n == 0 {
+        return x + y;
+    }
+
+    else if y == 0 {
+        return x;
+    }
+
+    return sudan_function(n - 1, sudan_function(n, x, y - 1), sudan_function(n, x, y - 1) + y);
+}
+```
+
 # Bit Scan Forward
 
 A bit scan forward implementation using De Bruijn Multiplication based off of [this implementation](https://www.chessprogramming.org/BitScan#DeBruijnMultiplation).
