@@ -52,6 +52,19 @@ div :: (a: int, b: int) -> int {
 }
 ```
 
+# Addps
+This code uses `addps` assembly instruction to add 4 element float arrays in parallel.
+
+```
+addps :: (a: [4] float, b: [4] float) -> [4] float {
+    c := a;
+    #asm {
+        addps c, b;
+    }
+    return c;
+}
+```
+
 # Min using cmovle
 
 This code example makes use of the `cmovle` assembly instruction to compare two 64-bit integer values and return the minimum between integer variables `a` and `b`. This code can be useful to reduce branch prediction misses.
