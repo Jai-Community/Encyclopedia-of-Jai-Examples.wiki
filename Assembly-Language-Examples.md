@@ -56,6 +56,29 @@ div :: (a: int, b: int) -> int {
 This code uses `addps` assembly instruction to add 4 element float arrays in parallel.
 
 ```
+movps :: (a: [4] float, b: [4] float) -> [4] float {
+    c: [4] float;
+    pointer_a := a.data;
+    pointer_b := a.data;
+    pointer_c := c.data;
+
+    #asm {
+        xmm0: vec;
+        xmm1: vec;
+        movups.128 xmm0, [pointer_a];
+        movups.128 xmm1, [pointer_b];
+        addps.128  xmm0, xmm1;
+        movups.128 [pointer_c], xmm0;
+    }
+
+    return c;
+
+}
+```
+
+Here is another way to write the same function. The inline assembly has a by-reference / by-value distinction (like high level code) as well as allowing by-value moves of structs into and out of vector registers. The goal here is to let the compiler manage some moves such that they can be avoided during code gen. This let's you drop single `#asm` instructions in small composable functions that will be properly collapsed by LLVM (release mode).
+
+```
 addps :: (a: [4] float, b: [4] float) -> [4] float {
     c := a;
     #asm {
