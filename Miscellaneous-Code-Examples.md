@@ -98,6 +98,24 @@ fibonacci :: (n: int) -> int {
 }
 ```
 
+# Reverse Integer Bits
+This code reverses the bits of a `u64` integer.
+
+```
+reverse_u64 :: (bits: u64) -> u64 {
+    result: u64 = 0;
+    bit: u64 = 1;
+    rbit: u64 = 0x8000_0000_0000_0000;
+    for i : 0..63 {
+        if bits & bit {
+            result |= rbit;
+        }
+        bit <<= 1;
+        rbit >>= 1;
+    }
+    return result;
+}
+```
 
 # Shuffle an Array
 
