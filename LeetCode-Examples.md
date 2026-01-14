@@ -135,6 +135,29 @@ remove_duplicates :: (nums: [] int) -> int {
 }
 ```
 
+# Gray Code
+**Problem:** An n-bit gray code sequence is a sequence of 2n integers where:
+* Every integer is in the inclusive range [0, 2n - 1],
+* The first integer is 0,
+* An integer appears no more than once in the sequence,
+* The binary representation of every pair of adjacent integers differs by exactly one bit
+* The binary representation of the first and last integers differs by exactly one bit.
+
+Given an integer n, return any valid n-bit gray code sequence.
+
+```
+gray_code :: (n: int) -> [..] int {
+    result: [..] int;
+    totalCodes := (1 << n) - 1;
+    for i: 0..totalCodes {
+        grayValue := i ^ (i >> 1);
+        array_add(*result, grayValue);
+    }
+
+    return result;
+}
+```
+
 # Ugly Number
 **Problem:** An ugly number is a positive integer which does not have a prime factor other than 2, 3, and 5. Given an integer n, return true if n is an ugly number.
 
