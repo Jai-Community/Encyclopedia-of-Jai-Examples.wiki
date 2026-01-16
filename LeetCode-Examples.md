@@ -145,7 +145,7 @@ remove_duplicates :: (nums: [] int) -> int {
 
 Given an integer n, return any valid n-bit gray code sequence.
 
-# Solution
+## Solution
 
 ```
 gray_code :: (n: int) -> [..] int {
