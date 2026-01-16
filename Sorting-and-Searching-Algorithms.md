@@ -64,6 +64,73 @@ selection_sort :: (array: [] int) {
 }
 ```
 
+# Mergesort
+
+Mergesort is an efficient and general purpose sorting algorithm. The algorithm time complexity of mergesort is O(n log n).
+
+A merge sort works as follows:
+* Divide the unsorted list into n sub-lists, each containing one element.
+* Repeatedly merge sublists to produce new sorted sublists until there is only one sublist remaining. This will be the sorted list.
+
+```
+merge_sort :: (arr: [] int) {
+    // Merge two subarrays L and M into arr
+    merge :: (arr: [] int, p: int, q: int, r: int) {
+        n1 := q - p + 1;
+        n2 := r - q;
+        L := NewArray(n1, int);
+        M := NewArray(n2, int);
+
+        for i : 0..(n1-1) {
+            L[i] = arr[p + i];
+        }
+
+        for j : 0..(n2-1) {
+            M[j] = arr[q + 1 + j];
+        }
+
+        // Maintain current index of sub-arrays and main array
+        i := 0;
+        j := 0;
+        k := p;
+        while i < n1 && j < n2 {
+            if L[i] <= M[j] {
+                arr[k] = L[i];
+                i += 1;
+            } else {
+                arr[k] = M[j];
+                j += 1;
+            }
+            k += 1;
+        }
+
+        while i < n1 {
+            arr[k] = L[i];
+            i += 1;
+            k += 1;
+        }
+
+        while (j < n2) {
+            arr[k] = M[j];
+            j += 1;
+            k += 1;
+        }
+    }
+
+    merge_sort_helper :: (arr: [] int, l: int, r: int) {
+        if l < r {
+            m := l + (r - l) / 2;
+            merge_sort_helper(arr, l, m);
+            merge_sort_helper(arr, m + 1, r);
+            merge(arr, l, m, r);
+        }
+    }
+
+    merge_sort_helper(arr, 0, arr.count - 1);
+}
+```
+
+
 # Quicksort
 Quicksort is an efficient, general-purpose sorting algorithm with a time complexity of O(n log n). It is one of the most commonly used algorithms for sorting.
 
