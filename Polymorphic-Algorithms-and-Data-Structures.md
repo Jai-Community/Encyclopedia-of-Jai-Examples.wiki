@@ -214,6 +214,77 @@ main :: () {
 }
 ```
 
+# Polymorphic Mergesort
+We can use the `$T` to indicate that a type is polymorphic. We can transform a mergesort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
+```
+merge_sort :: (arr: [] $T, $compare: (T,T) -> bool) {
+    // Merge two subarrays L and M into arr
+    merge :: (arr: [] $T, p: int, q: int, r: int, $compare: (T,T) -> bool) {
+        n1 := q - p + 1;
+        n2 := r - q;
+        L := NewArray(n1, int);
+        M := NewArray(n2, int);
+
+        for i : 0..(n1-1) {
+            L[i] = arr[p + i];
+        }
+
+        for j : 0..(n2-1) {
+            M[j] = arr[q + 1 + j];
+        }
+
+        // Maintain current index of sub-arrays and main array
+        i := 0;
+        j := 0;
+        k := p;
+        while i < n1 && j < n2 {
+            if compare(L[i], M[j]) {
+                arr[k] = L[i];
+                i += 1;
+            } else {
+                arr[k] = M[j];
+                j += 1;
+            }
+            k += 1;
+        }
+
+        while i < n1 {
+            arr[k] = L[i];
+            i += 1;
+            k += 1;
+        }
+
+        while (j < n2) {
+            arr[k] = M[j];
+            j += 1;
+            k += 1;
+        }
+    }
+
+    merge_sort_helper :: (arr: [] $T, l: int, r: int, $compare: (T,T) -> bool) {
+        if l < r {
+            m := l + (r - l) / 2;
+            merge_sort_helper(arr, l, m, compare);
+            merge_sort_helper(arr, m + 1, r, compare);
+            merge(arr, l, m, r, compare);
+        }
+    }
+
+    merge_sort_helper(arr, 0, arr.count - 1, compare);
+}
+```
+We call the same polymorphic merge sort code for both ascending and descending arrays. This mergesort generalizes across many different types and avoids code duplication.
+```
+main :: () {
+  arr := int.[6, 5, 12, 10, 9, 1];
+  merge_sort(arr, (a,b) => a < b);
+  print("Sort Ascending: %\n", arr);
+
+  merge_sort(arr, (a,b) => a > b);
+  print("Sort Descending: %\n", arr);
+}
+```
+
 # Polymorphic Quicksort
 We can use the `$T` to indicate that a type is polymorphic. We can transform a quicksort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 ```
