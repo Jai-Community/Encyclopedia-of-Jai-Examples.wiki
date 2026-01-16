@@ -134,6 +134,45 @@ abs :: (a: int) -> int {
 }
 ```
 
+# Read and Write to an Array
+
+In the following example below, we have a high level language code. We translate it into a low level assembly language code in order to elaborate on how to read/write from address in assembly language.
+
+This is the high level language example. The piece of code adds 10 to each individual element of the array.
+```
+high_level_code :: () {
+
+    array := int.[1,2,3,4];
+
+    for i: 0..3 {
+        array[i] = array[i] + 10;
+    }
+
+    print("%\n", array);
+}
+```
+This is the low level assembly language example. The piece of code adds 10 to each individual element of the array, producing the same exact output as the previous example. However, this assembly language example makes use of read/write memory from addresses and uses assembly language directly as opposed to compiling high level language into assembly.
+```
+assembly_language_code :: () {
+
+    array := int.[1,2,3,4];
+
+    array_data := array.data;
+    for 0..3 {
+        #asm {
+            register: gpr;
+            mov.64 register, [array_data];
+            add.64 register, 10;
+            mov.64 [array_data], register;
+            add.64 array_data, 8;
+        }
+    }
+
+    print("%\n", array);
+}
+```
+
+
 # Popcount
 
 One can use the CPU builtin assembly language instruction `popcount` to speedup the computation of bits.
