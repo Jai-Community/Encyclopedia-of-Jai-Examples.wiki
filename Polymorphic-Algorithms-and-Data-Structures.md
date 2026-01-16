@@ -63,6 +63,20 @@ linear_search :: (array: [] $T, value: T) -> int {
 }
 ```
 
+# Polymorphic Clamp
+Clamping is the process of limiting a value to a range between a minimum and a maximum value. As a polymorphic procedure, this function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
+```
+clamp :: (a: $T, min: T, max: T) -> T {
+    if a < min {
+        return min;
+    }
+    if a > max {
+        return max;
+    }
+    return a;
+}
+```
+
 # Polymorphic Reverse
 
 A function to reverse all elements in the array such that the first element is the last element and vice versa.
