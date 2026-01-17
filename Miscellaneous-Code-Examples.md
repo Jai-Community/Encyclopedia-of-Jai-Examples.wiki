@@ -65,6 +65,26 @@ main :: () {
     print("After swap:  a = %, b = %\n", a, b);
 }
 ```
+# Set a Bit
+
+To set a specific bit in a number, perform the Bitwise OR operation on the given number with a bit mask in which only the bit you want to set is set to 1, and all other bits are set to 0.
+
+```
+set_bit :: (number: int, k: int) -> int {
+    bit := 1 << k;
+    return number | bit;
+}
+```
+
+# Unset a Bit
+To clear a specific bit in a number to 0, perform the Bitwise AND operation on the given number with a bit mask in which only the bit you want to clear is set to 0, and all other bits are set to 1.
+
+```
+unset_bit :: (number: int, k: int) -> int {
+    bit := ~(1 << k);
+    return number & bit;
+}
+```
 
 # Recursive Factorial
 
