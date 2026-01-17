@@ -19,6 +19,15 @@ multiply :: (a: $T, b: T) -> T {
     return a * b;
 }
 ```
+
+# Polymorphic Divide
+A polymorphic divide returns the division of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
+```
+divide :: (a: $T, b: T) -> T {
+    return a / b;
+}
+```
+
 # Polymorphic Max
 A polymorphic max returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```
