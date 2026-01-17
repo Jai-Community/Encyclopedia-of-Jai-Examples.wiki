@@ -86,6 +86,16 @@ unset_bit :: (number: int, k: int) -> int {
 }
 ```
 
+# Toggle a Bit
+To toggle a specific bit in a number, perform the Bitwise XOR operation on the given number with a bit mask in which only the bit you want to toggle is set to 1, and all other bits are set to 0.
+
+```
+toggle_bit :: (number: int, k: int) -> int {
+    bit := 1 << k;
+    return number ^ bit;
+}
+```
+
 # Recursive Factorial
 
 A recursive factorial function to demonstrate Jai's ability to handle recursion. 
