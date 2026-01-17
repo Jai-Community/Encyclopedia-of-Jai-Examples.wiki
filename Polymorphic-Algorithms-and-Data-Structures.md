@@ -214,6 +214,70 @@ main :: () {
 }
 ```
 
+# Polymorphic Heapsort
+We can use the `$T` to indicate that a type is polymorphic. We can transform a heapsort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
+```
+heapsort :: (array: [] $T, $compare: (T,T)->bool) {
+    heapify(array, compare);
+    end := array.count;
+    while end > 1 {
+        end -= 1;
+        array[end], array[0] = array[0], array[end];
+        sift_down(array, 0, end, compare);
+    }
+}
+
+heapify :: (array: [] $T, $compare: (T,T)->bool) {
+    start := parent(array.count - 1) + 1;
+    while start > 0 {
+        start -= 1;
+        sift_down(array, start, array.count, compare);
+    }
+}
+
+sift_down :: (array: [] $T, root: int, end: int, $compare: (T,T)->bool) {
+    while left_child(root) < end {
+        child := left_child(root);
+        if (child + 1) < end && compare(array[child], array[child + 1]) {
+             child += 1;
+        }
+
+        if compare(array[root], array[child]) {
+            array[root], array[child] = array[child], array[root];
+            root = child;
+        } else {
+            return;
+        }
+    }
+}
+
+left_child :: (i: int) -> int {
+    return (2 * i) + 1;
+}
+
+right_child :: (i: int) -> int {
+    return (2 * i) + 2;
+}
+
+parent :: (i: int) -> int {
+    return (i - 1) / 2;
+}
+```
+We call the same polymorphic merge sort code for both floats and integers. This mergesort generalizes across many different types and avoids code duplication across different data types.
+```
+main :: () {
+    array_integers := int.[5, 1, 7, 2, 4, 3, 6, 8, 9];
+    heapsort(array_integers, (a,b) => a < b);
+    print("array_integers = %\n", array_integers);
+
+    array_floats := float.[5.9, 1.23, 7.3, 2.4, 4.8, 6.99, 9.3, 21.1, 3.3];
+    heapsort(array_floats, (a,b) => a < b);
+    print("array_floats = %\n", array_floats);
+
+}
+```
+
+
 # Polymorphic Mergesort
 We can use the `$T` to indicate that a type is polymorphic. We can transform a mergesort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 ```
