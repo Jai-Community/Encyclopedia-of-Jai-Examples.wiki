@@ -64,6 +64,58 @@ selection_sort :: (array: [] int) {
 }
 ```
 
+# Heapsort
+
+Heapsort is an efficient sorting algorithm that transforms an input array into a heap data structure. In a heap, each node is greater than its children. The largest node is repeatedly removed from that heap, and placed at the end of the array.
+
+```
+heapsort :: (array: [] int) {
+    heapify(array);
+    end := array.count;
+    while end > 1 {
+        end -= 1;
+        array[end], array[0] = array[0], array[end];
+        sift_down(array, 0, end);
+    }
+}
+
+heapify :: (array: [] int) {
+    start := parent(array.count - 1) + 1;
+    while start > 0 {
+        start -= 1;
+        sift_down(array, start, array.count);
+    }
+}
+
+sift_down :: (array: [] int, root: int, end: int) {
+    while left_child(root) < end {
+        child := left_child(root);
+        if (child + 1) < end && array[child] < array[child + 1] {
+             child += 1;
+        }
+
+        if array[root] < array[child] {
+            array[root], array[child] = array[child], array[root];
+            root = child;
+        } else {
+            return;
+        }
+    }
+}
+
+left_child :: (i: int) -> int {
+    return (2 * i) + 1;
+}
+
+right_child :: (i: int) -> int {
+    return (2 * i) + 2;
+}
+
+parent :: (i: int) -> int {
+    return (i - 1) / 2;
+}
+```
+
 # Mergesort
 
 Mergesort is an efficient and general purpose sorting algorithm. The algorithm time complexity of mergesort is O(n log n).
