@@ -182,6 +182,58 @@ merge_sort :: (arr: [] int) {
 }
 ```
 
+# Radix Sort
+The Radix Sort algorithm sorts the elements by grouping the individual digits of the same place value. Then, sort the elements according to their increasing/decreasing order. The time complexity of radix sort is O(d⋅n), where:
+* n is the number of elements in the array.
+* d is the number of digits in the largest number.
+This makes radix sort efficient for sorting large datasets with a fixed number of digits.
+
+```
+radixsort :: (array: [] int) {
+    // get the largest element from an array
+    max_value := array[0];
+    for ele : array {
+        max_value = max(max_value, ele);
+    }
+
+    place := 1;
+    while max_value / place > 0 {
+        countingSort(array, array.count, place);
+        place *= 10;
+    }
+}
+
+countingSort :: (array: [] int, size: int, place: int) {
+    maximum :: 10;
+    output := NewArray(size, int);
+    count := NewArray(maximum, int);
+
+    for *val : count {
+        val.* = 0;
+    }
+
+    for i : 0..size-1 {
+        count[(array[i] / place) % 10] += 1;
+    }
+
+    for i : 1..maximum - 1 {
+        count[i] += count[i - 1];
+    }
+
+    i := size - 1;
+    while i >= 0 {
+        output[count[(array[i] / place) % 10] - 1] = array[i];
+        count[(array[i] / place) % 10] -= 1;
+        i -= 1;
+    }
+
+    i = 0;
+    while i < size {
+        array[i] = output[i];
+        i += 1;
+    }
+}
+```
 
 # Quicksort
 Quicksort is an efficient, general-purpose sorting algorithm with a time complexity of O(n log n). It is one of the most commonly used algorithms for sorting.
