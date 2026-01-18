@@ -52,6 +52,45 @@ div :: (a: int, b: int) -> int {
 }
 ```
 
+# Paddb
+This code uses `paddb` SSE assembly instruction to add 16 element u8 arrays in parallel.
+
+```
+paddb :: (a: [16] u8, b: [16] u8) -> [16] u8 {
+    c := a;
+    #asm {
+        paddb.128 c, b;
+    }
+    return c;
+}
+```
+
+# Paddw
+This code uses `paddw` SSE assembly instruction to add 8 element u16 arrays in parallel.
+
+```
+paddw :: (a: [8] u16, b: [8] u16) -> [8] u16 {
+    c := a;
+    #asm {
+        paddw.128 c, b;
+    }
+    return c;
+}
+```
+
+# Paddd
+This code uses `paddd` SSE assembly instruction to add 4 element u32 arrays in parallel.
+```
+paddd :: (a: [4] u32, b: [4] u32) -> [4] u32 {
+    c := a;
+    #asm {
+        paddd.128 c, b;
+    }
+    return c;
+}
+```
+
+
 # Addps
 This code uses `addps` assembly instruction to add 4 element float arrays in parallel.
 
