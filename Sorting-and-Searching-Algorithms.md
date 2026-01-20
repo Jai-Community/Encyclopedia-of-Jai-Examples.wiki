@@ -278,7 +278,10 @@ quicksort :: (array: [] int) {
 ```
 
 # Linear Search
-A linear search is a basic search algorithm that examines each element of an array one by one until it finds the correct value. 
+A linear search is a basic search algorithm that examines each element of an array one by one until it finds the correct value. This is a O(n) algorithm.
+
+## While Loop Linear Search
+An example of a linear search with a while loop.
 ```
 linear_search :: (array: [] int, value: int) -> found: bool, index: int {
     index := -1;
@@ -291,6 +294,20 @@ linear_search :: (array: [] int, value: int) -> found: bool, index: int {
     }
     return false, -1;
 }
+```
+
+## For Loop Linear Search
+An example of a linear search with a for loop.
+```
+linear_search :: (array: [] int, value: int) -> found: bool, index: int {
+    for element, i : array {
+        if element == value {
+            return true, i;
+        }
+    }
+    return false, -1;
+}
+
 ```
 
 # Binary Search
