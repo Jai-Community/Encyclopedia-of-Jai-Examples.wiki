@@ -215,6 +215,20 @@ operator * :: (a: Matrix($M, $N), b: float) -> Matrix(M, N) #symmetric {
 }
 ```
 
+## Matrix Transpose
+The transpose of a matrix is obtained by flipping it over its diagonal, which means switching its rows with its columns.
+```
+transpose :: (matrix: Matrix($M, $N)) -> Matrix(N, M) {
+    answer: Matrix(N, M);
+    for i : 0..M-1 {
+        for j : 0..N-1 {
+            answer.data[j][i] = matrix.data[i][j];
+        }
+    }
+    return answer;
+}
+```
+
 # Complex Numbers
 
 A complex number is a number that combines a real part and an imaginary part. It is expressed in the form: `a + bi` where:
