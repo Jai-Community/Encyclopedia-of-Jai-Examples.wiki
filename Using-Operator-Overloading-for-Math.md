@@ -353,3 +353,36 @@ operator - :: (a: U128, b: u64) -> U128 {
     return c;
 }
 ```
+
+## 128 Bit Integer AND
+We can define a bitwise AND overload by applying AND on each values' respectively low and high integer data members.
+```
+operator & :: (a: U128, b: U128) -> U128 {
+    c: U128;
+    c.low = a.low & b.low;
+    c.high = a.high & b.high;
+    return c;
+}
+```
+
+## 128 Bit Integer OR
+We can define a bitwise OR overload by applying OR on each values' respectively low and high integer data members.
+```
+operator | :: (a: U128, b: U128) -> U128 {
+    c: U128;
+    c.low = a.low | b.low;
+    c.high = a.high | b.high;
+    return c;
+}
+```
+
+## 128 Bit Integer XOR
+We can define a bitwise OR overload by applying OR on each values' respectively low and high integer data members.
+```
+operator ^ :: (a: U128, b: U128) -> U128 {
+    c: U128;
+    c.low = a.low ^ b.low;
+    c.high = a.high ^ b.high;
+    return c;
+}
+```
