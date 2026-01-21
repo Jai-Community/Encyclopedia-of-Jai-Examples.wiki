@@ -147,6 +147,20 @@ reverse_u64 :: (bits: u64) -> u64 {
 }
 ```
 
+# Reverse an Array
+This code reverses all the elements in an array.
+```
+reverse :: (array: [] int) {
+    begin := 0;
+    end := array.count - 1;
+    while begin < end {
+        array[begin], array[end] = array[end], array[begin];
+        begin += 1;
+        end -= 1;
+    }
+}
+```
+
 # Shuffle an Array
 
 This is some code to shuffle an array using the Fischer-Yates shuffle algorithm. One can define a `random_s64` function to make the casting to make the code more aesthetically pleasing to read.
