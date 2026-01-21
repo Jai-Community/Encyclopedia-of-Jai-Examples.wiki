@@ -161,6 +161,48 @@ reverse :: (array: [] int) {
 }
 ```
 
+# Integer to String Conversion
+This algorithm repeatedly taking the last digit of the number, converting that digit to its ASCII character representation, and building the string in reverse order. If the number is negative, we negate the negative number such that the number becomes positive.
+```
+int_to_string :: (n: int) -> string {
+    builder: String_Builder;
+    if n == 0 {
+        append(*builder, cast(u8)(#char "0"));
+        return builder_to_string(*builder);
+    }
+
+    is_negative := false;
+    if n < 0 {
+        is_negative = true;
+        n = -n;
+    }
+
+    while (n > 0) {
+        digit := n % 10;
+        digit_char: u8 = cast(u8)(#char "0" + digit);
+        append(*builder, digit_char);
+        n /= 10; // Remove the last digit from the number
+    }
+
+    if is_negative {
+        append(*builder, cast(u8)(#char "-")); //Append the negative sign
+    }
+
+    result := builder_to_string(*builder);
+
+    // reverse string
+    begin := 0;
+    end := result.count - 1;
+    while begin < end {
+        result[begin], result[end] = result[end], result[begin];
+        begin += 1;
+        end -= 1;
+    }
+
+    return result;
+}
+```
+
 # Shuffle an Array
 
 This is some code to shuffle an array using the Fischer-Yates shuffle algorithm. One can define a `random_s64` function to make the casting to make the code more aesthetically pleasing to read.
