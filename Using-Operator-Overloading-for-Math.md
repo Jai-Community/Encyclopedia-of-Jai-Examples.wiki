@@ -229,7 +229,7 @@ transpose :: (matrix: Matrix($M, $N)) -> Matrix(N, M) {
 }
 ```
 
-# Optimized Matrix SIMD Add and Subtract
+# Matrix SIMD
 
 We can write an optimized SIMD matrix addition and subtraction given the following `Matrix4` struct definition:
 ```
