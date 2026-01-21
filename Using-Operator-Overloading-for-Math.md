@@ -386,3 +386,20 @@ operator ^ :: (a: U128, b: U128) -> U128 {
     return c;
 }
 ```
+
+## 128 Bit Integer Equals
+We can define a equality operator `==` overload by checking if both values' respective low and high integer data members are equivalent.
+
+```
+operator == :: inline (a: U128, b: U128) -> bool {
+    return (a.low == b.low) && (a.high == b.high);
+}
+```
+
+## 128 Bit Integer Not
+We can define a Not operator `!` overload by checking if low and high integer data members are both zero. If both are zero, return true, else return false.
+```
+operator ! :: inline (a: S128) -> bool {
+    return a.low == 0 && a.high == 0;
+}
+```
