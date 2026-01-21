@@ -229,6 +229,143 @@ transpose :: (matrix: Matrix($M, $N)) -> Matrix(N, M) {
 }
 ```
 
+# Optimized Matrix SIMD Add and Subtract
+
+We can write an optimized SIMD matrix addition and subtraction given the following `Matrix4` struct definition:
+```
+Matrix4 :: struct {
+    data: [4][4] float #align 16;
+}
+```
+
+## Matrix SIMD Addition
+
+We use SSE 128 bit SIMD operations to add matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. 
+```
+// SIMD-optimized addition for 4x4 matrices
+operator + :: (a: Matrix4, b: Matrix4) -> Matrix4 {
+    result: Matrix4 #align 16;
+
+    a_ptr := *a.data[0][0];
+    b_ptr := *b.data[0][0];
+    r_ptr := *result.data[0][0];
+
+    #asm SSE, SSE2 {
+        // Process all 4 rows (16 floats) using SIMD
+        row0_b: vec;
+        row0_r: vec;
+
+        // Row 0
+        movaps.x row0_r, [a_ptr];
+        movaps.x row0_b, [b_ptr];
+        addps.x  row0_r, row0_b;
+        movaps.x [r_ptr], row0_r;
+
+        // Row 1
+        movaps.x row0_r, [a_ptr + 16];
+        movaps.x row0_b, [b_ptr + 16];
+        addps.x  row0_r, row0_b;
+        movaps.x [r_ptr + 16], row0_r;
+
+        // Row 2
+        movaps.x row0_r, [a_ptr + 32];
+        movaps.x row0_b, [b_ptr + 32];
+        addps.x  row0_r, row0_b;
+        movaps.x [r_ptr + 32], row0_r;
+
+        // Row 3
+        movaps.x row0_r, [a_ptr + 48];
+        movaps.x row0_b, [b_ptr + 48];
+        addps.x  row0_r, row0_b;
+        movaps.x [r_ptr + 48], row0_r;
+    }
+
+    return result;
+}
+```
+## Matrix SIMD Subtraction
+We use SSE 128 bit SIMD operations to subtract matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. 
+```
+operator - :: (a: Matrix4, b: Matrix4) -> Matrix4 {
+    result: Matrix4 #align 16;
+
+    a_ptr := *a.data[0][0];
+    b_ptr := *b.data[0][0];
+    r_ptr := *result.data[0][0];
+
+    #asm SSE, SSE2 {
+        row_b: vec;
+        row_r: vec;
+
+        // Row 0
+        movaps.x row_r, [a_ptr];
+        movaps.x row_b, [b_ptr];
+        subps.x  row_r, row_b;
+        movaps.x [r_ptr], row_r;
+
+        // Row 1
+        movaps.x row_r, [a_ptr + 16];
+        movaps.x row_b, [b_ptr + 16];
+        subps.x  row_r, row_b;
+        movaps.x [r_ptr + 16], row_r;
+
+        // Row 2
+        movaps.x row_r, [a_ptr + 32];
+        movaps.x row_b, [b_ptr + 32];
+        subps.x  row_r, row_b;
+        movaps.x [r_ptr + 32], row_r;
+
+        // Row 3
+        movaps.x row_r, [a_ptr + 48];
+        movaps.x row_b, [b_ptr + 48];
+        subps.x  row_r, row_b;
+        movaps.x [r_ptr + 48], row_r;
+    }
+
+    return result;
+}
+```
+
+## Calling SIMD Matrix Operations
+```
+main :: () {
+    a: Matrix4 #align 16;
+    b: Matrix4 #align 16;
+
+    // Initialize matrices
+    for i: 0..3 {
+        for j: 0..3 {
+            a.data[i][j] = cast(float)(i * 4 + j + 1);
+            b.data[i][j] = cast(float)((i * 4 + j + 1) * 2);
+        }
+    }
+
+    print("Matrix A:\n");
+    print_matrix4(*a);
+
+    print("\nMatrix B:\n");
+    print_matrix4(*b);
+
+    // SIMD-optimized operations
+    c := a + b;
+    print("\nA + B (SIMD):\n");
+    print_matrix4(*c);
+
+    d := a - b;
+    print("\nA - B (SIMD):\n");
+    print_matrix4(*d);
+}
+
+print_matrix4 :: (m: *Matrix4) {
+    for i: 0..3 {
+        for j: 0..3 {
+            print("% ", formatFloat(m.data[i][j], width=8, trailing_width=1));
+        }
+        print("\n");
+    }
+}
+```
+
 # Complex Numbers
 
 A complex number is a number that combines a real part and an imaginary part. It is expressed in the form: `a + bi` where:
