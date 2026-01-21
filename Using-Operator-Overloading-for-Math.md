@@ -275,3 +275,81 @@ operator * :: (a: Complex, b: Complex) -> Complex {
     return c;
 }
 ```
+
+# Integer 128
+For most cases, 64 bit integer values are enough to represent a number range. However, some programs need to represent integer values that go beyond the normal 64 bit range.
+
+We can define a unsigned 128 bit integer as a struct of two 64 bit integers.
+```
+U128 :: struct {
+    low: u64;
+    high: u64;
+}
+```
+
+## 128 Bit Integer Addition
+We can use the `adc` x86-64 assembly instruction and utilize the carry flag to carry over any significant bits that were dropped by the integer overflow of the low portion of `U128`.
+```
+operator + :: (a: U128, b: U128) -> U128 {
+    c_low  := a.low;
+    c_high := a.high;
+    b_low  := b.low;
+    b_high := b.high;
+    #asm {
+         add c_low, b_low;
+         adc c_high, b_high;
+    }
+    c: U128;
+    c.low = c_low;
+    c.high = c_high;
+    return c;
+}
+```
+We can use the `adc` x86-64 assembly instruction and utilize the carry flag to carry over any significant bits that were dropped by the integer overflow of adding a `U128` and `U64`.
+```
+operator + :: (a: U128, b: u64) -> U128 {
+    c_low  := a.low;
+    c_high := a.high;
+    #asm {
+         add c_low, b;
+         adc c_high, 0;
+    }
+    c: U128;
+    c.low = c_low;
+    c.high = c_high;
+    return c;
+}
+```
+## 128 Bit Integer Subtraction
+We can use the `sbb` x86-64 assembly instruction and utilize the carry flag to carry over any significant bits that were dropped by the integer underflow of the low portion of `U128`.
+```
+operator - :: (a: U128, b: U128) -> U128 {
+    c_low  := a.low;
+    c_high := a.high;
+    b_low  := b.low;
+    b_high := b.high;
+    #asm {
+         sub c_low, b_low;
+         sbb c_high, b_high;
+    }
+    c: U128;
+    c.low = c_low;
+    c.high = c_high;
+    return c;
+}
+```
+We can use the `sbb` x86-64 assembly instruction and utilize the carry flag to carry over any significant bits that were dropped by the integer underflow of subtracting a `U128` and `U64`.
+```
+operator - :: (a: U128, b: u64) -> U128 {
+    c_low  := a.low;
+    c_high := a.high;
+    #asm {
+         sub c_low, b;
+         sbb c_high, 0;
+    }
+    c: U128;
+    c.low = c_low;
+    c.high = c_high;
+    return c;
+}
+```
