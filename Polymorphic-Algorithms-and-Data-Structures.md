@@ -159,6 +159,45 @@ main :: () {
     print("%\n", array_strings);
 }
 ```
+
+We can apply our sort on custom structs such as the follow `Person` struct and use bubble sort to sort the `Person` arrays by age or arrange the `Person` array in alphabetical order.
+```
+Person :: struct {
+    name: string;
+    age: int;
+}
+
+main :: () {
+    people: [5] Person;
+    people[0] = .{"Alice", 30};
+    people[1] = .{"Bob", 25};
+    people[2] = .{"Charlie", 35};
+    people[3] = .{"Diana", 28};
+    people[4] = .{"Eve", 22};
+
+    // Sort by age
+    print("Original:\n");
+    for people {
+        print("  % (age %)\n", it.name, it.age);
+    }
+
+    bubble_sort(people, (a, b) => a.age < b.age);
+    print("\nSorted by age:\n");
+    for people {
+        print("  % (age %)\n", it.name, it.age);
+    }
+
+    // Sort by name
+    bubble_sort(people, (a, b) => compare(a.name, b.name) == -1);
+    print("\nSorted by name:\n");
+    for people {
+        print("  % (age %)\n", it.name, it.age);
+    }
+}
+
+```
+
+
 # Polymorphic Insertion Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform an insertion sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
