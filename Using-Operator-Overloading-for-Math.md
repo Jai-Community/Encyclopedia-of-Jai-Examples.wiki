@@ -147,8 +147,8 @@ main :: () {
 }
 ```
 
-## Vector4 Dot Product
-Here is another way we can write a dot product using assembly language for a `Vector4`.
+## Vector4 Dot Product Version 2
+Here is another way we can write the same dot product using assembly language for a `Vector4`. This version is more succinct.
 ```
 dot_asm :: (a: Vector4, b: Vector4) -> float {
     c := a;
