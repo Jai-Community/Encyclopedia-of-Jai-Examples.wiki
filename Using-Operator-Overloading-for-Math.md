@@ -147,6 +147,23 @@ main :: () {
 }
 ```
 
+## Vector4 Dot Product
+Here is another way we can write a dot product using assembly language for a `Vector4`.
+```
+dot_asm :: (a: Vector4, b: Vector4) -> float {
+    c := a;
+    result : float;
+    #asm {
+        mulps.128  c, b;
+        haddps.128 c, c;
+        haddps.128 c, c;
+        movd  result, c;
+    }
+
+    return result;
+}
+```
+
 # Matrix Struct Definition
 There are many possible implementations of a matrix that have many pros and cons. This is one possible implementation of a matrix.
 ```
