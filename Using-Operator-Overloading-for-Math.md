@@ -300,6 +300,32 @@ operator + :: (a: Matrix4, b: Matrix4) -> Matrix4 {
     return result;
 }
 ```
+
+## Matrix SIMD Addition Concise
+
+We use SSE 128 bit SIMD operations to add matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. This is a more concise version compared to the previous Matrix SIMD Addition.
+```
+// SIMD-optimized addition for 4x4 matrices
+operator + :: (a: Matrix4, b: Matrix4) -> Matrix4 {
+    add_row :: inline (a: [4] float, b: [4] float) -> [4] float #expand {
+        c := a;
+        #asm {
+             addps.128 c, b;
+        }
+        return c;
+    }
+
+    result: Matrix4 #align 16;
+    result.data[0] = add_row(a.data[0], b.data[0]);
+    result.data[1] = add_row(a.data[1], b.data[1]);
+    result.data[2] = add_row(a.data[2], b.data[2]);
+    result.data[3] = add_row(a.data[3], b.data[3]);
+    return result;
+}
+```
+
+
+
 ## Matrix SIMD Subtraction
 We use SSE 128 bit SIMD operations to subtract matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. 
 ```
@@ -342,6 +368,32 @@ operator - :: (a: Matrix4, b: Matrix4) -> Matrix4 {
     return result;
 }
 ```
+
+
+## Matrix SIMD Subtraction Concise
+
+We use SSE 128 bit SIMD operations to subtract matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. This is a more concise version compared to the previous Matrix SIMD Addition.
+
+```
+// SIMD-optimized addition for 4x4 matrices
+operator - :: (a: Matrix4, b: Matrix4) -> Matrix4 {
+    sub_row :: inline (a: [4] float, b: [4] float) -> [4] float #expand {
+        c := a;
+        #asm {
+             subps.128 c, b;
+        }
+        return c;
+    }
+
+    result: Matrix4 #align 16;
+    result.data[0] = sub_row(a.data[0], b.data[0]);
+    result.data[1] = sub_row(a.data[1], b.data[1]);
+    result.data[2] = sub_row(a.data[2], b.data[2]);
+    result.data[3] = sub_row(a.data[3], b.data[3]);
+    return result;
+}
+```
+
 
 ## Calling SIMD Matrix Operations
 ```
