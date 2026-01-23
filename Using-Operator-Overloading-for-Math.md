@@ -435,6 +435,84 @@ print_matrix4 :: (m: *Matrix4) {
 }
 ```
 
+# Matrix Transpose SIMD
+Matrix transpose is an operation that flips a matrix over its diagonal, converting rows into columns and vice versa. Using SIMD (Single Instruction, Multiple Data) instructions, we can perform this operation more efficiently by processing multiple elements simultaneously.
+
+Here's a straightforward implementation using SSE instructions to transpose a 4x4 matrix of floats.
+
+How It Works
+The SIMD transpose works in two stages:
+
+First Stage: We use unpcklps and unpckhps to interleave elements from pairs of rows:
+
+`unpcklps` interleaves the lower halves
+`unpckhps` interleaves the upper halves
+
+
+Second Stage: We use movlhps and movhlps to complete the transpose:
+
+`movlhps` moves the low part of one register to the high part of another
+`movhlps` moves the high part of one register to the low part of another
+
+```
+transpose_4x4 :: (matrix: *Matrix4) {
+    // Load the 4 rows into SIMD registers
+    ptr := *matrix.data[0][0];
+
+    #asm {
+        // Load all 4 rows
+        row0: vec;
+        row1: vec;
+        row2: vec;
+        row3: vec;
+
+        movups.x row0, [ptr];
+        add ptr, 16;
+        movups.x row1, [ptr];
+        add ptr, 16;
+        movups.x row2, [ptr];
+        add ptr, 16;
+        movups.x row3, [ptr];
+
+        // Transpose using shuffle operations
+        tmp0: vec;
+        tmp1: vec;
+        tmp2: vec;
+        tmp3: vec;
+
+        // First stage: interleave low and high elements
+        // unpcklps interleaves the low parts
+        // unpckhps interleaves the high parts
+        movaps.x tmp0, row0;
+        movaps.x tmp2, row2;
+        unpcklps.x tmp0, row1;  // tmp0 = [a0 b0 a1 b1]
+        unpckhps.x row0, row1;  // row0 = [a2 b2 a3 b3]
+        unpcklps.x tmp2, row3;  // tmp2 = [c0 d0 c1 d1]
+        unpckhps.x row2, row3;  // row2 = [c2 d2 c3 d3]
+
+        // Second stage: complete the transpose
+        movaps.x tmp1, tmp0;
+        movaps.x tmp3, row0;
+
+        movlhps tmp0, tmp2;   // Final row 0
+        movhlps tmp2, tmp1;   // Final row 1
+        movlhps row0, row2;   // Final row 2
+        movhlps row2, tmp3;   // Final row 3
+
+        // Store results back
+        sub ptr, 48;  // Reset pointer to start
+        movups.x [ptr], tmp0;
+        add ptr, 16;
+        movups.x [ptr], tmp2;
+        add ptr, 16;
+        movups.x [ptr], row0;
+        add ptr, 16;
+        movups.x [ptr], row2;
+    }
+}
+```
+
+
 # Complex Numbers
 
 A complex number is a number that combines a real part and an imaginary part. It is expressed in the form: `a + bi` where:
