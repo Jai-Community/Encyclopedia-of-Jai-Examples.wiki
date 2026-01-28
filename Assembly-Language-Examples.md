@@ -374,3 +374,332 @@ bit_scan_forward :: (input: $T) -> int {
     return result;
 }
 ```
+
+# Efficiently Updatable Neural Network SIMD Calculation
+
+The following code snippets show a serious usage of Jai assembly language to do a complex low level calculation of neural network sparse matrix multiplication. This is a highly specialized task perfect to demonstrate the power of the Jai assembly language to do SIMD.
+
+
+## Efficiently Updatable Neural Network Sparse Matrix Multiplication AVX2
+
+This code snippet shows how to perform a NNUE Sparse Matrix Multiplication AVX2 for the first quantized linear layer. The output is 128 16-bit quantized integers that represent the neurons. We transfer the entire 128 16-bit integers into 8 YMM registers, manipulate the YMM registers through parallel add and subtract, then write back to the data structure.
+
+```
+Features :: struct {
+  values: [32] *s16;
+  count: int;
+}
+
+append_feature :: inline (f: *Features, value: *s16) {
+  f.values[f.count] = value;
+  f.count += 1;
+}
+
+for_expansion :: (features: *Features, body: Code, f: For_Flags) #expand {
+  `it_index := 0;
+  while it_index < features.count {
+    `it := features.values[it_index];
+    #insert body;
+    it_index += 1;
+  }
+}
+
+compute_features :: (accum: *s16, biases: *s16, added_features: Features, subtracted_features: Features) {
+  // load the values.
+  #asm AVX, AVX2 {
+    movdqa.y ymm0:  vec, [biases + 0x00];
+    movdqa.y ymm1:  vec, [biases + 0x20];
+    movdqa.y ymm2:  vec, [biases + 0x40];
+    movdqa.y ymm3:  vec, [biases + 0x60];
+    movdqa.y ymm4:  vec, [biases + 0x80];
+    movdqa.y ymm5:  vec, [biases + 0xa0];
+    movdqa.y ymm6:  vec, [biases + 0xc0];
+    movdqa.y ymm7:  vec, [biases + 0xe0];
+  }
+
+  for feature : subtracted_features {
+    #asm AVX, AVX2 {
+      psubw.y ymm0, ymm0, [feature + 0x00];
+      psubw.y ymm1, ymm1, [feature + 0x20];
+      psubw.y ymm2, ymm2, [feature + 0x40];
+      psubw.y ymm3, ymm3, [feature + 0x60];
+      psubw.y ymm4, ymm4, [feature + 0x80];
+      psubw.y ymm5, ymm5, [feature + 0xa0];
+      psubw.y ymm6, ymm6, [feature + 0xc0];
+      psubw.y ymm7, ymm7, [feature + 0xe0];
+    }
+  }
+
+  // add the values up.
+  for feature : added_features {
+    #asm AVX, AVX2 {
+      paddw.y ymm0, ymm0, [feature + 0x00];
+      paddw.y ymm1, ymm1, [feature + 0x20];
+      paddw.y ymm2, ymm2, [feature + 0x40];
+      paddw.y ymm3, ymm3, [feature + 0x60];
+      paddw.y ymm4, ymm4, [feature + 0x80];
+      paddw.y ymm5, ymm5, [feature + 0xa0];
+      paddw.y ymm6, ymm6, [feature + 0xc0];
+      paddw.y ymm7, ymm7, [feature + 0xe0];
+    }
+  }
+
+  // store back the values in the accumulator.
+  #asm AVX, AVX2 {
+    movdqa.y [accum + 0x00], ymm0;
+    movdqa.y [accum + 0x20], ymm1;
+    movdqa.y [accum + 0x40], ymm2;
+    movdqa.y [accum + 0x60], ymm3;
+    movdqa.y [accum + 0x80], ymm4;
+    movdqa.y [accum + 0xa0], ymm5;
+    movdqa.y [accum + 0xc0], ymm6;
+    movdqa.y [accum + 0xe0], ymm7;
+  }
+}
+```
+
+## Efficiently Updatable Neural Network Sparse Matrix Multiplication SSE
+This code snippet shows how to perform a NNUE Sparse Matrix Multiplication AVX2 for the first quantized linear layer. The output is 128 16-bit quantized integers that represent the neurons. We transfer the entire 128 16-bit integers into 16 XMM registers, manipulate the XMM registers through parallel add and subtract, then write back to the data structure.
+```
+Features :: struct {
+  values: [32] *s16;
+  count: int;
+}
+
+append_feature :: inline (f: *Features, value: *s16) {
+  f.values[f.count] = value;
+  f.count += 1;
+}
+
+for_expansion :: (features: *Features, body: Code, f: For_Flags) #expand {
+  `it_index := 0;
+  while it_index < features.count {
+    `it := features.values[it_index];
+    #insert body;
+    it_index += 1;
+  }
+}
+
+compute_features :: (accum: *s16, biases: *s16, added_features: Features, subtracted_features: Features) {
+  // load the values.
+  #asm SSE {
+    movdqa.x xmm0:  vec, [biases + 0x00];
+    movdqa.x xmm1:  vec, [biases + 0x10];
+    movdqa.x xmm2:  vec, [biases + 0x20];
+    movdqa.x xmm3:  vec, [biases + 0x30];
+    movdqa.x xmm4:  vec, [biases + 0x40];
+    movdqa.x xmm5:  vec, [biases + 0x50];
+    movdqa.x xmm6:  vec, [biases + 0x60];
+    movdqa.x xmm7:  vec, [biases + 0x70];
+    movdqa.x xmm8:  vec, [biases + 0x80];
+    movdqa.x xmm9:  vec, [biases + 0x90];
+    movdqa.x xmm10: vec, [biases + 0xa0];
+    movdqa.x xmm11: vec, [biases + 0xb0];
+    movdqa.x xmm12: vec, [biases + 0xc0];
+    movdqa.x xmm13: vec, [biases + 0xd0];
+    movdqa.x xmm14: vec, [biases + 0xe0];
+    movdqa.x xmm15: vec, [biases + 0xf0];
+  }
+
+  for feature : subtracted_features {
+    #asm SSE {
+      psubw.x xmm0,  [feature + 0x00];
+      psubw.x xmm1,  [feature + 0x10];
+      psubw.x xmm2,  [feature + 0x20];
+      psubw.x xmm3,  [feature + 0x30];
+      psubw.x xmm4,  [feature + 0x40];
+      psubw.x xmm5,  [feature + 0x50];
+      psubw.x xmm6,  [feature + 0x60];
+      psubw.x xmm7,  [feature + 0x70];
+      psubw.x xmm8,  [feature + 0x80];
+      psubw.x xmm9,  [feature + 0x90];
+      psubw.x xmm10, [feature + 0xa0];
+      psubw.x xmm11, [feature + 0xb0];
+      psubw.x xmm12, [feature + 0xc0];
+      psubw.x xmm13, [feature + 0xd0];
+      psubw.x xmm14, [feature + 0xe0];
+      psubw.x xmm15, [feature + 0xf0];
+    }
+  }
+
+  // add the values up.
+  for feature : added_features {
+    #asm SSE {
+      paddw.x xmm0,  [feature + 0x00];
+      paddw.x xmm1,  [feature + 0x10];
+      paddw.x xmm2,  [feature + 0x20];
+      paddw.x xmm3,  [feature + 0x30];
+      paddw.x xmm4,  [feature + 0x40];
+      paddw.x xmm5,  [feature + 0x50];
+      paddw.x xmm6,  [feature + 0x60];
+      paddw.x xmm7,  [feature + 0x70];
+      paddw.x xmm8,  [feature + 0x80];
+      paddw.x xmm9,  [feature + 0x90];
+      paddw.x xmm10, [feature + 0xa0];
+      paddw.x xmm11, [feature + 0xb0];
+      paddw.x xmm12, [feature + 0xc0];
+      paddw.x xmm13, [feature + 0xd0];
+      paddw.x xmm14, [feature + 0xe0];
+      paddw.x xmm15, [feature + 0xf0];
+    }
+  }
+
+  // store back the values in the accumulator.
+  #asm SSE {
+    movdqa.x [accum + 0x00], xmm0;
+    movdqa.x [accum + 0x10], xmm1;
+    movdqa.x [accum + 0x20], xmm2;
+    movdqa.x [accum + 0x30], xmm3;
+    movdqa.x [accum + 0x40], xmm4;
+    movdqa.x [accum + 0x50], xmm5;
+    movdqa.x [accum + 0x60], xmm6;
+    movdqa.x [accum + 0x70], xmm7;
+    movdqa.x [accum + 0x80], xmm8;
+    movdqa.x [accum + 0x90], xmm9;
+    movdqa.x [accum + 0xa0], xmm10;
+    movdqa.x [accum + 0xb0], xmm11;
+    movdqa.x [accum + 0xc0], xmm12;
+    movdqa.x [accum + 0xd0], xmm13;
+    movdqa.x [accum + 0xe0], xmm14;
+    movdqa.x [accum + 0xf0], xmm15;
+  }
+}
+```
+
+## Efficiently Updatable Neural Networks RELU and MADD AVX2
+
+To compute the output layer, we utilize `pmaxsw` to clamp the values to 0 in parallel. We use a mixture of `pmaddwd` and `paddd` to multiply and accumulate the neural network weights with the hidden layer inputs to obtain the final evaluation score.
+
+```
+NNUE :: struct {
+  feature_weights: [2][9][90][HIDDEN] s16;
+  feature_biases:  [HIDDEN] s16;
+  output_weights:  [2][HIDDEN] s16;
+  output_bias:     s32;
+}
+
+nnue: NNUE #align 64;
+
+compute_output_layer :: (turn: int, accum: [2][128] s16) -> int {
+  biases := nnue.output_bias;
+  oppo := turn ^ 1;
+  acc0 := *accum[turn][0];
+  acc1 := *accum[oppo][0];
+  weights0 := *nnue.output_weights[0][0];
+  weights1 := *nnue.output_weights[1][0];
+  eax: s32 = 0x0001_0001;
+
+  #asm AVX, AVX2 {
+    // Zero out the accumulator using AVX2
+    pxor.y   zeroes:, zeroes, zeroes;
+    pxor.y   sum:,    sum,    sum;
+  }
+
+  // Process 8 iterations instead of 16 (since we're using 256-bit registers)
+  for 0..7 {
+    #asm AVX, AVX2 {
+      // Load 16x s16 values (256 bits) from each accumulator
+      movdqa.y     ymm0:, [acc0];
+      movdqa.y     ymm1:, [acc1];
+
+      // Clamp to zero (ReLU activation): max(0, value)
+      pmaxsw.y     ymm0,  ymm0, zeroes;
+      pmaxsw.y     ymm1,  ymm1, zeroes;
+
+      // Multiply and add adjacent pairs of s16 values to produce s32 results
+      // This produces 8x s32 values from 16x s16 values
+      pmaddwd.y    ymm0,  ymm0, [weights0];
+      pmaddwd.y    ymm1,  ymm1, [weights1];
+
+      // Accumulate the results
+      paddd.y      sum,   sum,  ymm0;
+      paddd.y      sum,   sum,  ymm1;
+
+      // Advance pointers by 32 bytes (16 s16 values)
+      add           acc0,      0x20;
+      add           acc1,      0x20;
+      add           weights0,  0x20;
+      add           weights1,  0x20;
+    }
+  }
+
+  // Horizontal addition to sum all 8 s32 values in the YMM register
+  #asm AVX, AVX2 {
+    // Extract high 128 bits and add to low 128 bits
+    extracti128 xmm0:, sum, 1;
+    extracti128 xmm1:, sum, 0;
+    paddd.x       xmm0,  xmm0, xmm1;
+
+    // Now we have 4 s32 values in xmm0
+    // Shuffle and add to reduce to 2 values
+    pshufd.x      xmm1,  xmm0, 0x1b;
+    paddd.x       xmm0,  xmm0, xmm1;
+
+    // Extract the two s32 values and add them
+    movd          eax,   xmm0;
+    pextrd        val: gpr, xmm0, 1;
+    add            eax,   val;
+    add            eax,   biases;
+  }
+
+  return eax / 32 / 128;
+}
+```
+
+## Efficiently Updatable Neural Networks RELU and MADD SSE
+
+To compute the output layer, we utilize `pmaxsw` to clamp the values to 0 in parallel. We use a mixture of `pmaddwd` and `paddd` to multiply and accumulate the neural network weights with the hidden layer inputs to obtain the final evaluation score.
+
+```
+NNUE :: struct {
+  feature_weights: [2][9][90][HIDDEN] s16;
+  feature_biases:  [HIDDEN] s16;
+  output_weights:  [2][HIDDEN] s16;
+  output_bias:     s32;
+}
+
+nnue: NNUE #align 64;
+
+compute_output_layer :: (turn: int, accum: [2][128] s16) -> int {
+  biases := nnue.output_bias;
+  oppo := turn ^ 1;
+  acc0 := *accum[turn][0];
+  acc1 := *accum[oppo][0];
+  weights0 := *nnue.output_weights[0][0];
+  weights1 := *nnue.output_weights[1][0];
+  eax: s32 = 0x0001_0001;
+  #asm SSE {
+    pxor.x   zeroes:, zeroes;
+    movdqa.x sum:, zeroes;
+  }
+
+  for 0..15 {
+    #asm SSE {
+      movdqa.x     xmm0:, [acc0];
+      movdqa.x     xmm1:, [acc1];
+      pmaxsw.x     xmm0,  zeroes;
+      pmaxsw.x     xmm1,  zeroes;
+      pmaddwd.x    xmm0,  [weights0];
+      pmaddwd.x    xmm1,  [weights1];
+      paddd.x      sum,   xmm0;
+      paddd.x      sum,   xmm1;
+      add          acc0,  0x10;
+      add          acc1,  0x10;
+      add          weights0, 0x10;
+      add          weights1, 0x10;
+    }
+  }
+
+  #asm SSE {
+    pshufd  xmm0:, sum, 0x1b;
+    paddd.x sum, xmm0;
+    movd eax, sum;
+    pextrd val: gpr, sum, 1;
+    add         eax, val;
+    add         eax, biases;
+  }
+
+  return eax / 32 / 128;
+}
+```
+
