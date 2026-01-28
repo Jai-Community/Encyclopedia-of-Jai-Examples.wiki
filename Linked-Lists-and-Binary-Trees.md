@@ -71,3 +71,192 @@ remove_value :: (head: *Node, value: int) {
     }
 }
 ```
+
+# Binary Search Tree
+A binary tree is a hierarchical data structure where each node has at most two children: a left child and a right child. In Jai, we can implement this elegantly using structs and pointers.
+
+```
+Tree :: struct {
+    data: int;
+    left:  *Tree;
+    right: *Tree;
+}
+```
+
+## Creating a New Node
+This function allocates a new tree node on the heap and initializes it with the given value.
+```
+create_node :: (value: int) -> *Tree {
+    node := New(Tree);
+    node.data = value;
+    node.left = null;
+    node.right = null;
+    return node;
+}
+```
+
+## Inserting into a Binary Search Tree
+For a binary search tree (BST), we maintain the property that all values in the left subtree are less than the node's value, and all values in the right subtree are greater.
+```
+insert :: (root: **Tree, value: int) {
+    // If tree is empty, create the root
+    if !root.* {
+        root.* = create_node(value);
+        return;
+    }
+    
+    // Recursively find the correct position
+    if value < root.*.data {
+        insert(*root.*.left, value);
+    } else if value > root.*.data {
+        insert(*root.*.right, value);
+    }
+    // If value equals data, we don't insert duplicates
+}
+```
+
+## In Order Traversal
+
+This traversal visits nodes in sorted order for a BST.
+
+```
+traverse_inorder :: (root: *Tree) {
+    if !root return;
+    
+    traverse_inorder(root.left);
+    print("% ", root.data);
+    traverse_inorder(root.right);
+}
+```
+
+## Pre-Order Traversal
+This traversal visits nodes starting from the root, doing the left side, and then the right side of the Binary Search Tree.
+```
+traverse_preorder :: (root: *Tree) {
+    if !root return;
+    
+    print("% ", root.data);
+    traverse_preorder(root.left);
+    traverse_preorder(root.right);
+}
+```
+
+## Post-Order Traversal
+This traversal visits nodes starting from the left side, the right side, and then the root of the Binary Search Tree.
+```
+traverse_postorder :: (root: *Tree) {
+    if !root return;
+    
+    traverse_postorder(root.left);
+    traverse_postorder(root.right);
+    print("% ", root.data);
+}
+```
+
+## Find a Value in the Binary Search Tree
+This function searches for whether a node with a particular value appears in the binary search tree. It returns `null` if a value is not found. This performs a search in logarithmic time O(log n).
+
+```
+search :: (root: *Tree, value: int) -> *Tree {
+    // Base cases: empty tree or value found
+    if !root || root.data == value {
+        return root;
+    }
+    
+    // Value is smaller, search left subtree
+    if value < root.data {
+        return search(root.left, value);
+    }
+    
+    // Value is larger, search right subtree
+    return search(root.right, value);
+}
+```
+
+## Finding the Minimum of the Binary Search Tree
+
+This function finds the tree node with the smallest value of a binary search tree.
+```
+find_minimum :: (root: *Tree) -> *Tree {
+    if !root return null;
+    
+    // Keep going left until we can't anymore
+    while root.left {
+        root = root.left;
+    }
+    return root;
+}
+```
+
+## Finding the Maximum of the Binary Search Tree
+This function finds the tree node with the largest value of a binary search tree.
+
+```
+find_maximum :: (root: *Tree) -> *Tree {
+    if !root return null;
+    
+    // Keep going right until we can't anymore
+    while root.right {
+        root = root.right;
+    }
+    return root;
+}
+```
+
+## Remove element from Binary Search Tree
+Deletion is the most complex operation. We need to handle three cases:
+* Node has no children (leaf node)
+* Node has one child
+* Node has two children
+```
+delete :: (root: **Tree, value: int) {
+    if !root.* return;
+    
+    // Find the node to delete
+    if value < root.*.data {
+        delete(*root.*.left, value);
+    } else if value > root.*.data {
+        delete(*root.*.right, value);
+    } else {
+        // Found the node to delete
+        node := root.*;
+        
+        // Case 1: No children (leaf node)
+        if !node.left && !node.right {
+            free(node);
+            root.* = null;
+        }
+        // Case 2: Only right child
+        else if !node.left {
+            root.* = node.right;
+            free(node);
+        }
+        // Case 2: Only left child
+        else if !node.right {
+            root.* = node.left;
+            free(node);
+        }
+        // Case 3: Two children
+        else {
+            // Find the minimum value in right subtree (in-order successor)
+            successor := find_minimum(node.right);
+            
+            // Copy the successor's value to this node
+            node.data = successor.data;
+            
+            // Delete the successor
+            delete(*node.right, successor.data);
+        }
+    }
+}
+```
+
+## Counting Binary Search Tree Nodes
+
+This function traverses the tree, recursively counting the number of nodes in the left and right sub-trees.
+```
+count_nodes :: (root: *Tree) -> int {
+    if !root return 0;
+    return 1 + count_nodes(root.left) + count_nodes(root.right);
+}
+``
