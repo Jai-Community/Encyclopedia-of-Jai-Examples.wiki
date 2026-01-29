@@ -260,3 +260,40 @@ count_nodes :: (root: *Tree) -> int {
     return 1 + count_nodes(root.left) + count_nodes(root.right);
 }
 ``
+
+## Finding Binary Search Tree Height
+
+This function finds the height of a tree. The height of a tree is the length of the path from the root to the deepest node in the tree.
+
+```
+height :: (root: *Tree) -> int {
+    if !root return 0;
+    
+    left_height := height(root.left);
+    right_height := height(root.right);
+    
+    return 1 + max(left_height, right_height);
+}
+
+max :: (a: int, b: int) -> int {
+    if a > b return a;
+    return b;
+}
+```
+
+## Free the Tree
+
+This function frees up the entire binary search tree. We recursively traverse the left and right subtrees of the root, freeing up the subtrees. At the end, we free up the root. It is best to set a fixed lifetime for the tree, allocate the tree in a temporary storage arena allocator, and free up the entire tree using `reset_temporary_storage();`. This function could be useful if the program logic is such that lifetimes of pointers is hard to track.
+
+```
+free_tree :: (root: *Tree) {
+    if !root return;
+    
+    // Free children first (post-order)
+    free_tree(root.left);
+    free_tree(root.right);
+    
+    // Then free this node
+    free(root);
+}
+```
