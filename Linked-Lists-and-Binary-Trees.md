@@ -259,7 +259,7 @@ count_nodes :: (root: *Tree) -> int {
     if !root return 0;
     return 1 + count_nodes(root.left) + count_nodes(root.right);
 }
-``
+```
 
 ## Finding Binary Search Tree Height
 
