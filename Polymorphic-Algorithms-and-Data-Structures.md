@@ -527,7 +527,7 @@ shuffle :: (array: [] $T) {
 }
 ```
 
-# Polymorphic Higher Order Functions
+# Higher Order Functions
 
 ## Map
 Map is a higher-order function that applies a given function to each element of a data structure. One can write a basic map in the following way. 
