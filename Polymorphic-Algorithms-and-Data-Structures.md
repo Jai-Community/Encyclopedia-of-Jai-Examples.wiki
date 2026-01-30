@@ -101,6 +101,56 @@ reverse :: (array: [] $T) {
 }
 ```
 
+# Polymorphic Fill
+This function fills an entire array with a specified value.
+```
+fill :: (array: [] $T, value: T) {
+    for *element: array {
+        element.* = value;
+    }
+}
+```
+
+# Count Occurances
+This function counts how many times a value appears in an array.
+```
+count_occurrences :: (array: []$T, value: T) -> int {
+    count := 0;
+    for element: array {
+        if element == value {
+            count += 1;
+        }
+    }
+    return count;
+}
+```
+
+# Sum of Array Elements
+This function calculates the sum of all elements in an array.
+```
+sum :: (array: []$T) -> T {
+    total: T = 0;
+    for element: array {
+        total += element;
+    }
+    return total;
+}
+```
+
+# Average of Array Elements
+This function calculates the average value of array elements.
+```
+average :: (array: []$T) -> T {
+    if array.count == 0 return 0;
+    
+    total: T = 0;
+    for element: array {
+        total += element;
+    }
+    return total / cast(T)array.count;
+}
+```
+
 # Polymorphic Bubble Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform a bubble sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
