@@ -151,7 +151,9 @@ average :: (array: []$T) -> T {
 }
 ```
 
-# Polymorphic Bubble Sort
+# Polymorphic Sorting Algorithms
+
+## Bubble Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform a bubble sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 
@@ -248,7 +250,7 @@ main :: () {
 ```
 
 
-# Polymorphic Insertion Sort
+## Insertion Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform an insertion sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 
@@ -281,7 +283,7 @@ main :: () {
     print("%\n", array_floats);
 }
 ```
-# Polymorphic Selection Sort
+## Selection Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform a selection sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 ```
@@ -312,7 +314,7 @@ main :: () {
 }
 ```
 
-# Polymorphic Heapsort
+## Heapsort
 We can use the `$T` to indicate that a type is polymorphic. We can transform a heapsort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 ```
 heapsort :: (array: [] $T, $compare: (T,T)->bool) {
@@ -376,7 +378,7 @@ main :: () {
 ```
 
 
-# Polymorphic Mergesort
+## Mergesort
 We can use the `$T` to indicate that a type is polymorphic. We can transform a mergesort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 ```
 merge_sort :: (arr: [] $T, $compare: (T,T) -> bool) {
@@ -447,7 +449,7 @@ main :: () {
 }
 ```
 
-# Polymorphic Quicksort
+## Quicksort
 We can use the `$T` to indicate that a type is polymorphic. We can transform a quicksort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 ```
 quicksort :: (array: [] $T, $compare: (T,T) -> bool) {
@@ -525,7 +527,9 @@ shuffle :: (array: [] $T) {
 }
 ```
 
-# Polymorphic Map Higher Order Function
+# Polymorphic Higher Order Functions
+
+## Map
 Map is a higher-order function that applies a given function to each element of a data structure. One can write a basic map in the following way. 
 
 ```
@@ -547,7 +551,7 @@ main :: () {
 }
 ```
 
-# Polymorphic Filter Higher Order Function
+## Filter
 
 Filter is a higher-order function that iterates through a data structure and produces a new data structure containing only the elements that satisfies the given function conditional as `true`.
 
@@ -574,7 +578,7 @@ main :: () {
 }
 ```
 
-# Polymorphic Reduce Higher Order Function
+## Reduce
 
 Reduce is a higher-order function that iterates through a data structure and produces a value based the interaction of the elements of the array and the element being computed.
 
