@@ -354,7 +354,7 @@ bit_scan_forward_u64 :: (number: u64) -> int {
 
 ## Polymorphic Bit Scan Forward
 
-One can combine `bit_scan_forward_u8`, `bit_scan_forward_u8`, `bit_scan_forward_u8`, and `bit_scan_forward_u8` together into one single polymorphic `bit_scan_forward` function which handles all cases in one polymorphic function. This reduces redundant code across all integer data types.
+One can combine `bit_scan_forward_u8`, `bit_scan_forward_u16`, `bit_scan_forward_u32`, and `bit_scan_forward_u64` together into one single polymorphic `bit_scan_forward` function which handles all cases in one polymorphic function. This reduces redundant code across all integer data types.
 
 ```
 bit_scan_forward :: (input: $T) -> int {
@@ -372,6 +372,106 @@ bit_scan_forward :: (input: $T) -> int {
     }
 
     return result;
+}
+```
+
+# Count Leading Zeros
+One can use the CPU builtin assembly language instruction `lzcnt` to count leading zeros on a CPU.
+
+## Count Leading Zeros u16
+This code example utilizes the x86-64 assembly language to count leading zeros on a `u16`.
+```
+count_leading_zeros_u16 :: (value: u16) -> int {
+    result: int;
+    #asm {
+        lzcnt.16 result, value;
+    }
+    return result;
+}
+```
+
+## Count Leading Zeros u32
+This code example utilizes the x86-64 assembly language to count leading zeros on a `u32`.
+```
+count_leading_zeros_u32 :: (value: u32) -> int {
+    result: int;
+    #asm {
+        lzcnt.32 result, value;
+    }
+    return result;
+}
+```
+
+## Count Leading Zeros u64
+This code example utilizes the x86-64 assembly language to count leading zeros on a `u64`.
+```
+count_leading_zeros_u64 :: (value: u64) -> int {
+    result: int;
+    #asm {
+        lzcnt.64 result, value;
+    }
+    return result;
+}
+```
+## Count Leading Zeros Polymorphic
+
+One can generalize `count_leading_zeros_u16`, `count_leading_zeros_u32`, and `count_leading_zeros_u64` together into one single polymorphic `count_leading_zeros` function which handles all cases in one polymorphic function. This reduces redundant code across all integer data types.
+```
+count_leading_zeros :: (value: $T) -> int {
+    result: int;
+    #asm {
+        lzcnt?T result, value;
+    }
+    return result;
+}
+```
+
+# Newton's Method Fast Square Root
+
+This algorithm uses assembly for the core arithmetic while keeping the loop structure in high-level code.
+
+```
+sqrt_fast :: (n: u64) -> u64 {
+    if n == 0 return 0;
+    if n == 1 return 1;
+
+    // Initial guess
+    x := n;
+    y: u64 = (x + 1) >> 1;
+
+    while y < x {
+        x = y;
+        // y = (x + n/x) / 2  using assembly
+        #asm {
+            mov.q   rax: gpr === a, n;
+            xor.q   rdx: gpr === d, rdx;
+            div.q   rdx, rax, x;   // rax = n / x
+            add.q   rax, x;        // rax = x + n/x
+            shr.q   rax, 1;        // rax = (x + n/x) / 2
+            mov.q   y, rax;
+        }
+    }
+
+    return x;
+}
+```
+# SIMD Parallel Byte Comparison
+
+This function compares 16 bytes in parallel using SIMD SSE instructions.
+
+```
+compare_16_bytes :: (a: [16] u8, b: [16] u8) -> bool {
+    result: u32;
+    #asm {
+        // Compare all bytes
+        pcmpeqb.128 a, b;
+
+        // Create mask from comparison
+        pmovmskb result, a;
+    }
+
+    // If all bytes matched, result will be 0xFFFF
+    return result == 0xFFFF;
 }
 ```
 
