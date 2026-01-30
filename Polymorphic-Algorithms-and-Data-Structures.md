@@ -111,7 +111,7 @@ fill :: (array: [] $T, value: T) {
 }
 ```
 
-# Count Occurances
+# Polymorphic Count Occurances
 This function counts how many times a value appears in an array.
 ```
 count_occurrences :: (array: []$T, value: T) -> int {
@@ -125,7 +125,7 @@ count_occurrences :: (array: []$T, value: T) -> int {
 }
 ```
 
-# Sum of Array Elements
+# Polymorphic Sum of Array Elements
 This function calculates the sum of all elements in an array.
 ```
 sum :: (array: []$T) -> T {
@@ -137,7 +137,7 @@ sum :: (array: []$T) -> T {
 }
 ```
 
-# Average of Array Elements
+# Polymorphic Average of Array Elements
 This function calculates the average value of array elements.
 ```
 average :: (array: []$T) -> T {
