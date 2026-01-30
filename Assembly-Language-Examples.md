@@ -297,6 +297,31 @@ popcount :: (value: $T) -> int {
 }
 ```
 
+# Byte Swap
+One can use `bwap` assembly instruction to swap the bytes of an integer.
+
+## Byte Swap 32
+This code example utilizes the x86-64 assembly language to do a `bswap` on a `u32`.
+```
+byte_swap_u32 :: (value: u32) -> u32 {
+    #asm {
+        bswap.32 value;
+    }
+    return value;
+}
+```
+
+## Byte Swap 64
+This code example utilizes the x86-64 assembly language to do a `bswap` on a `u64`.
+```
+byte_swap_u64 :: (value: u64) -> u64 {
+    #asm {
+        bswap.64 value;
+    }
+    return value;
+}
+```
+
 # Bit Scan Forward
 
 One can use the CPU builtin assembly language instruction `bsf` to speedup the computation of bit scan forward on a CPU.
