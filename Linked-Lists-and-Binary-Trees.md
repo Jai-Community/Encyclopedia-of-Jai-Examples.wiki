@@ -22,6 +22,17 @@ print_linked_list :: (node: *Node) {
 }
 ```
 
+## Create a Node
+This function instantiates a node using the allocator.
+```
+create_node :: (value: int) -> *Node {
+    node := New(Node);
+    node.data = value;
+    node.next = null;
+    return node;
+}
+```
+
 ## Appending Front
 Unlike adding to the back, appending to the front is a quick four lines of code. 
 ```
@@ -54,6 +65,66 @@ append :: (head: *Node, data: int) {
 }
 ```
 
+## Insert At Index
+This function inserts a node at the particular nth position. Returns true if successful and returns false if the function fails.
+```
+insert_at :: (head: **Node, value: int, position: int) -> bool {
+    // Insert at beginning
+    if position == 0 {
+        prepend(head, value);
+        return true;
+    }
+
+    // Find the node before insertion point
+    current := head.*;
+    index := 0;
+
+    while current && index < position - 1 {
+        current = current.next;
+        index += 1;
+    }
+
+    // Position out of bounds
+    if !current {
+        return false;
+    }
+
+    // Insert the new node
+    new_node := create_node(value);
+    new_node.next = current.next;
+    current.next = new_node;
+
+    return true;
+}
+```
+
+## Insert Sorted
+
+This function inserts a new element into an already sorted linked list.
+
+```
+insert_sorted :: (head: **Node, value: int) {
+    new_node := create_node(value);
+
+    // Empty list or insert at beginning
+    if !head.* || head.*.data >= value {
+        new_node.next = head.*;
+        head.* = new_node;
+        return;
+    }
+
+    // Find insertion point
+    current := head.*;
+    while current.next && current.next.data < value {
+        current = current.next;
+    }
+
+    // Insert after current
+    new_node.next = current.next;
+    current.next = new_node;
+}
+```
+
 ## Removing Elements
 A function to remove all elements of a particular value from a linked list.
 ```
@@ -69,6 +140,99 @@ remove_value :: (head: *Node, value: int) {
         }
         current = current.next;
     }
+}
+```
+## Search Value
+This function traverses all the linked list nodes and attempts to find the node with the parameter value. Returns the node if it could find it, else return null.
+```
+search :: (head: *Node, value: int) -> *Node {
+    current := head;
+    while current {
+        if current.data == value {
+            return current;
+        }
+        current = current.next;
+    }
+    return null;
+}
+```
+
+## Find Index
+This function finds the index of the linked list node with the value parameter. Returns -1 if no such node exists.
+```
+// Returns position (0-indexed), or -1 if not found
+find_index :: (head: *Node, value: int) -> int {
+    current := head;
+    index := 0;
+
+    while current {
+        if current.data == value {
+            return index;
+        }
+        current = current.next;
+        index += 1;
+    }
+
+    return -1;
+}
+```
+
+## Get Value at Index
+These functions take as input an index position and returns the node and value found at that position.
+```
+get_at :: (head: *Node, position: int) -> *Node {
+    current := head;
+    index := 0;
+
+    while current && index < position {
+        current = current.next;
+        index += 1;
+    }
+
+    return current;
+}
+
+// Get value at position (returns success flag and value)
+get_value_at :: (head: *Node, position: int) -> found: bool, value: int {
+    node := get_at(head, position);
+    if !node return false, 0;
+    return true, node.data;
+}
+```
+
+## Length of Linked List
+
+This function traverses the linked list in linear time O(n) and calculates the number of nodes in the list.
+
+```
+length :: (head: *Node) -> int {
+    count := 0;
+    current := head;
+
+    while current {
+        count += 1;
+        current = current.next;
+    }
+
+    return count;
+}
+```
+
+## Reverse Linked List
+This function reverses the given linked list such that the beginning of the list becomes the end and the end becomes the beginning.
+```
+reverse :: (head: **Node) {
+    previous: *Node = null;
+    current := head.*;
+
+    while current {
+        next := current.next;
+        current.next = previous;
+        previous = current;
+        current = next;
+    }
+
+    head.* = previous;
 }
 ```
 
