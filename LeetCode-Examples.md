@@ -360,6 +360,31 @@ generate :: (num_rows: int) -> [][] int {
 }
 ```
 
+# Count Equal and Divisible Pairs in an Array
+Given a 0-indexed integer array nums of length n and an integer k, return the number of pairs (i, j) where 0 <= i < j < n, such that nums[i] == nums[j] and (i * j) is divisible by k.
+
+## Solution
+Use a nested loop to iterate over all the pairs of numbers and increment the count if (i * j) equals k.
+```
+count_pairs :: (nums: [] int, k: int) -> int {
+    count := 0;
+    i := 0;
+    while i < nums.count {
+        j := i + 1;
+        while j < nums.count {
+            multiply := i * j;
+            if nums[i] == nums[j] && (multiply % k) == 0  {
+                count += 1;
+            }
+            j += 1;
+        }
+        i += 1;
+    }
+
+    return count;
+}
+```
+
 # Valid Parentheses
 **Problem:** Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
 
