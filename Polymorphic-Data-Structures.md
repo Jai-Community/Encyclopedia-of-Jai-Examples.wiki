@@ -91,3 +91,24 @@ append_front :: (head: **$T/Node, data: T.T) {
     head.* = new_node;
 }
 ```
+
+## Append
+Append can be made into a polymorphic function using the following method.
+```
+// create a node at the end of the list.
+append :: (head: *Node($T), data: T) {
+    assert(head != null);
+    // initialize new node to append.
+    new_node := New(Node(T));
+    new_node.data = data;
+    new_node.next = null;
+
+    // traverse to the end of linked list.
+    while(head.next) {
+        head = head.next;
+    }
+
+    // append to the end of linked list.
+    head.next = new_node;
+}
+```
