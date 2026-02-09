@@ -58,3 +58,36 @@ create_node :: (value: $T) -> *Node(T) {
     return node;
 }
 ```
+
+## Append Front 1
+
+```
+append_front :: (head: **Node($T), data: T) {
+    new_node := New(Node(T));
+    new_node.data = data;
+    new_node.next = head.*;
+    head.* = new_node;
+}
+```
+
+## Append Front 2
+
+```
+append_front :: (head: **$T/Node, data: T.T) {
+    new_node := New(Node(T.T));
+    new_node.data = data;
+    new_node.next = head.*;
+    head.* = new_node;
+}
+```
+
+## Append Front 3
+
+```
+append_front :: (head: **Node(T), data: $T) {
+    new_node := New(Node(T));
+    new_node.data = data;
+    new_node.next = head.*;
+    head.* = new_node;
+}
+```
