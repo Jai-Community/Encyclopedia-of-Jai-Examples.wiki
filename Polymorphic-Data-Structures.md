@@ -60,7 +60,7 @@ create_node :: (value: $T) -> *Node(T) {
 ```
 
 ## Append Front 1
-
+Append front can be transformed into a polymorphic function in the following way.
 ```
 append_front :: (head: **Node($T), data: T) {
     new_node := New(Node(T));
@@ -71,10 +71,10 @@ append_front :: (head: **Node($T), data: T) {
 ```
 
 ## Append Front 2
-
+One can switch around the `$T` to the second parameter if one wants to.
 ```
-append_front :: (head: **$T/Node, data: T.T) {
-    new_node := New(Node(T.T));
+append_front :: (head: **Node(T), data: $T) {
+    new_node := New(Node(T));
     new_node.data = data;
     new_node.next = head.*;
     head.* = new_node;
@@ -82,10 +82,10 @@ append_front :: (head: **$T/Node, data: T.T) {
 ```
 
 ## Append Front 3
-
+This is another way of writing a polymorphic append front.
 ```
-append_front :: (head: **Node(T), data: $T) {
-    new_node := New(Node(T));
+append_front :: (head: **$T/Node, data: T.T) {
+    new_node := New(Node(T.T));
     new_node.data = data;
     new_node.next = head.*;
     head.* = new_node;
