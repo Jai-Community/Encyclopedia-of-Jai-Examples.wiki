@@ -92,11 +92,32 @@ append_front :: (head: **$T/Node, data: T.T) {
 }
 ```
 
-## Append
+## Append 1
 Append can be made into a polymorphic function using the following method.
 ```
 // create a node at the end of the list.
 append :: (head: *Node($T), data: T) {
+    assert(head != null);
+    // initialize new node to append.
+    new_node := New(Node(T));
+    new_node.data = data;
+    new_node.next = null;
+
+    // traverse to the end of linked list.
+    while(head.next) {
+        head = head.next;
+    }
+
+    // append to the end of linked list.
+    head.next = new_node;
+}
+```
+
+## Append 2
+Append can be made into a polymorphic function using the following method.
+```
+// create a node at the end of the list.
+append :: (head: *Node, data: head.T) {
     assert(head != null);
     // initialize new node to append.
     new_node := New(Node(T));
@@ -142,6 +163,31 @@ insert_sorted :: (head: **Node($T), value: T) {
 This is another function that inserts an element into a sorted linked list.
 ```
 insert_sorted2 :: (head: **$T/Node, value: T.T) {
+    new_node := create_node(value);
+
+    // Empty list or insert at beginning
+    if !head.* || head.*.data >= value {
+        new_node.next = head.*;
+        head.* = new_node;
+        return;
+    }
+
+    // Find insertion point
+    current := head.*;
+    while current.next && current.next.data < value {
+        current = current.next;
+    }
+
+    // Insert after current
+    new_node.next = current.next;
+    current.next = new_node;
+}
+```
+
+## Insert Sorted 3
+Insert sorted element using implicit polymorphism.
+```
+insert_sorted3 :: (head: **Node, value: head.T) {
     new_node := create_node(value);
 
     // Empty list or insert at beginning
