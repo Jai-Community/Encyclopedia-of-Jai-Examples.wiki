@@ -112,3 +112,54 @@ append :: (head: *Node($T), data: T) {
     head.next = new_node;
 }
 ```
+
+## Insert Sorted 1
+This function inserts an element into a sorted linked list. This polymorphic function applies the `$T` on the Node parameterized struct.
+```
+insert_sorted :: (head: **Node($T), value: T) {
+    new_node := create_node(value);
+
+    // Empty list or insert at beginning
+    if !head.* || head.*.data >= value {
+        new_node.next = head.*;
+        head.* = new_node;
+        return;
+    }
+
+    // Find insertion point
+    current := head.*;
+    while current.next && current.next.data < value {
+        current = current.next;
+    }
+
+    // Insert after current
+    new_node.next = current.next;
+    current.next = new_node;
+}
+```
+
+## Insert Sorted 2
+This is another function that inserts an element into a sorted linked list.
+```
+insert_sorted2 :: (head: **$T/Node, value: T.T) {
+    new_node := create_node(value);
+
+    // Empty list or insert at beginning
+    if !head.* || head.*.data >= value {
+        new_node.next = head.*;
+        head.* = new_node;
+        return;
+    }
+
+    // Find insertion point
+    current := head.*;
+    while current.next && current.next.data < value {
+        current = current.next;
+    }
+
+    // Insert after current
+    new_node.next = current.next;
+    current.next = new_node;
+}
+```
+
