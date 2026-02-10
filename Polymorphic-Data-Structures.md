@@ -120,7 +120,7 @@ Append can be made into a polymorphic function using the following method.
 append :: (head: *Node, data: head.T) {
     assert(head != null);
     // initialize new node to append.
-    new_node := New(Node(T));
+    new_node := New(Node(head.T));
     new_node.data = data;
     new_node.next = null;
 
@@ -181,5 +181,57 @@ insert_sorted2 :: (head: **$T/Node, value: T.T) {
     // Insert after current
     new_node.next = current.next;
     current.next = new_node;
+}
+```
+
+## Remove Value 1
+This function traverses a linked list and removes all occurrences of a value from a linked list. This is a polymorphic function that uses `$T` polymorphism.
+```
+remove_value :: (head: *Node($T), value: T) {
+    if !head return;
+    previous := head;
+    current  := previous.next;
+    while current {
+        if current.data == value {
+            previous.next = current.next;
+        } else {
+            previous = previous.next;
+        }
+        current = current.next;
+    }
+}
+```
+## Remove Value 2
+This function traverses a linked list and removes all occurrences of a value from a linked list. This is another version of the polymorphic function.
+```
+remove_value :: (head: *$T/Node, value: T.T) {
+    if !head return;
+    previous := head;
+    current  := previous.next;
+    while current {
+        if current.data == value {
+            previous.next = current.next;
+        } else {
+            previous = previous.next;
+        }
+        current = current.next;
+    }
+}
+```
+## Remove Value 3
+This function traverses a linked list and removes all occurrences of a value from a linked list. This is function that takes advantage of implicit polymorphism.
+```
+remove_value3 :: (head: *Node, value: head.T) {
+    if !head return;
+    previous := head;
+    current  := previous.next;
+    while current {
+        if current.data == value {
+            previous.next = current.next;
+        } else {
+            previous = previous.next;
+        }
+        current = current.next;
+    }
 }
 ```
