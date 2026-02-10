@@ -183,29 +183,3 @@ insert_sorted2 :: (head: **$T/Node, value: T.T) {
     current.next = new_node;
 }
 ```
-
-## Insert Sorted 3
-Insert sorted element using implicit polymorphism.
-```
-insert_sorted3 :: (head: **Node, value: head.T) {
-    new_node := create_node(value);
-
-    // Empty list or insert at beginning
-    if !head.* || head.*.data >= value {
-        new_node.next = head.*;
-        head.* = new_node;
-        return;
-    }
-
-    // Find insertion point
-    current := head.*;
-    while current.next && current.next.data < value {
-        current = current.next;
-    }
-
-    // Insert after current
-    new_node.next = current.next;
-    current.next = new_node;
-}
-```
-
