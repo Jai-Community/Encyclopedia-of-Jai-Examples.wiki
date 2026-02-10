@@ -65,39 +65,6 @@ append :: (head: *Node, data: int) {
 }
 ```
 
-## Insert At Index
-This function inserts a node at the particular nth position. Returns true if successful and returns false if the function fails.
-```
-insert_at :: (head: **Node, value: int, position: int) -> bool {
-    // Insert at beginning
-    if position == 0 {
-        prepend(head, value);
-        return true;
-    }
-
-    // Find the node before insertion point
-    current := head.*;
-    index := 0;
-
-    while current && index < position - 1 {
-        current = current.next;
-        index += 1;
-    }
-
-    // Position out of bounds
-    if !current {
-        return false;
-    }
-
-    // Insert the new node
-    new_node := create_node(value);
-    new_node.next = current.next;
-    current.next = new_node;
-
-    return true;
-}
-```
-
 ## Insert Sorted
 
 This function inserts a new element into an already sorted linked list.
