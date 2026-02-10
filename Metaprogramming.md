@@ -36,7 +36,7 @@ get_age :: (s: Person) -> type_of(s.age) { return s.age; }
 set_age :: (s: *Person, val: type_of(s.age)) { s.age = val; }
 ```
 
-# Initialize Data Structures with No Reset
+# Initialize Data with No Reset
 Applying `#no_reset` macro allows one to initialize complex data structures at compile time easily without the need of complex assembly language macros like in C++. Here is a simple example of `#no_reset` directive.
 ```
 #no_reset array: [5] int;
