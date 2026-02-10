@@ -35,3 +35,44 @@ set_name :: (s: *Person, val: type_of(s.name)) { s.name = val; }
 get_age :: (s: Person) -> type_of(s.age) { return s.age; }
 set_age :: (s: *Person, val: type_of(s.age)) { s.age = val; }
 ```
+
+# Initialize Data Structures with No Reset
+Applying `#no_reset` macro allows one to initialize complex data structures at compile time easily without the need of complex assembly language macros like in C++. Here is a simple example of `#no_reset` directive.
+```
+#no_reset array: [5] int;
+
+#run {
+    array[0] = 1;
+    array[1] = 10;
+    array[2] = 3;
+    array[3] = 5;
+    array[4] = 700;
+}
+
+```
+
+# Initialize NNUE No Reset
+
+Applying `#no_reset` macro allows one to initialize complex data structures at compile time easily without the need of complex assembly language macros like in C++. In this example, one can load a binary NNUE file into memory and populate the data structures at compile time.
+
+```
+#run load_model("orange7_8_24.nnue");
+
+#no_reset nnue: NNUE #align 64;
+
+NNUE :: struct {
+  feature_weights: [2][9][90][128] s16;
+  feature_biases:  [128] s16;
+  output_weights:  [2][128] s16;
+  output_bias:     s32;
+}
+
+load_model :: (filename: string) {
+  print("loading file %\n", filename);
+  weights, success := read_entire_file(filename);
+  assert(success, "File % not found.", filename);
+  memcpy(*nnue, *weights[0], size_of(NNUE));
+  free(weights);
+}
+```
+
