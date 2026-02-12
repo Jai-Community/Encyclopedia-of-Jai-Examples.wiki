@@ -279,3 +279,46 @@ search :: (head: *Node, value: head.T) -> type_of(head) {
     return null;
 }
 ```
+
+## Length 1
+This is a polymorphic linked list length function where the Node has a polymorphic parameter `$T`.
+```
+length :: (head: *Node($T)) -> int {
+    count := 0;
+    current := head;
+    while current {
+        count += 1;
+        current = current.next;
+    }
+    return count;
+}
+```
+
+## Length 2
+This is a polymorphic linked list length function where `$T` must be a parameterized struct of type `Node`.
+```
+length :: (head: *$T/Node) -> int {
+    count := 0;
+    current := head;
+    while current {
+        count += 1;
+        current = current.next;
+    }
+    return count;
+}
+```
+
+## Length 3
+This is a polymorphic linked list length function using implicit polymorphism.
+```
+length :: (head: *Node) -> int {
+    count := 0;
+    current := head;
+    while current {
+        count += 1;
+        current = current.next;
+    }
+    return count;
+}
+```
+
