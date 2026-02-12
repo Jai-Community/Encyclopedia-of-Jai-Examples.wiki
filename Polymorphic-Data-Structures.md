@@ -235,3 +235,47 @@ remove_value3 :: (head: *Node, value: head.T) {
     }
 }
 ```
+## Search 1
+This is a polymorphic linked list search function where the Node has a polymorphic parameter `$T`.
+```
+search :: (head: *Node($T), value: T) -> *Node(T) {
+    current := head;
+    while current {
+        if current.data == value {
+            return current;
+        }
+        current = current.next;
+    }
+    return null;
+}
+```
+
+## Search 2
+This is a polymorphic linked list search function where `$T` must be a parameterized struct of type `Node`.
+```
+search :: (head: *$T/Node, value: T.T) -> *T {
+    current := head;
+    while current {
+        if current.data == value {
+            return current;
+        }
+        current = current.next;
+    }
+    return null;
+}
+```
+
+## Search 3
+This is a polymorphic linked list search function using implicit polymorphism.
+```
+search :: (head: *Node, value: head.T) -> type_of(head) {
+    current := head;
+    while current {
+        if current.data == value {
+            return current;
+        }
+        current = current.next;
+    }
+    return null;
+}
+```
