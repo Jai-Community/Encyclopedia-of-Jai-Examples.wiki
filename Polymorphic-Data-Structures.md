@@ -768,3 +768,37 @@ height :: (root: *Tree) -> int {
     return 1 + max(left_height, right_height);
 }
 ```
+
+# Polymorphic Vec3
+A polymorphic Vec3 struct that allows for any parameter type for data members `x`, `y`, and `z`.
+```
+Vec3 :: struct(T: Type) {
+    x: T;
+    y: T;
+    z: T;
+}
+```
+
+## Operator Add 1
+This is an operator overloaded `+` for `Vec3`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec3`.
+```
+operator + :: (a: Vec3($T), b: Vec3(T)) -> Vec3(T) {
+    c: Vec3(T);
+    c.x = a.x + b.x;
+    c.y = a.y + b.y;
+    c.z = a.z + b.z;
+    return c;
+}
+```
+
+## Operator Add 2
+This is an operator overloaded `+` for `Vec3`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec`.
+```
+operator + :: (a: $T/Vec3, b: T) -> T {
+    c: Vec3(T.T);
+    c.x = a.x + b.x;
+    c.y = a.y + b.y;
+    c.z = a.z + b.z;
+    return c;
+}
+```
