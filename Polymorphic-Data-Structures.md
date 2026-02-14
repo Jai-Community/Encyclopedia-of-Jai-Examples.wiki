@@ -712,3 +712,28 @@ delete :: (root: **Tree, value: type_of(root.*.data)) {
     }
 }
 ```
+
+## Count Nodes 1
+This function counts the number of nodes in a tree. This is a polymorphic function where the Tree has a polymorphic parameter `$T`.
+```
+count_nodes :: (root: *Tree($T)) -> int {
+    if !root return 0;
+    return 1 + count_nodes(root.left) + count_nodes(root.right);
+}
+```
+## Count Nodes 2
+This function counts the number of nodes in a tree. This is a polymorphic function where `$T` must be a parameterized struct of type `Tree`.
+```
+count_nodes :: (root: *$T/Tree) -> int {
+    if !root return 0;
+    return 1 + count_nodes(root.left) + count_nodes(root.right);
+}
+```
+## Count Nodes 3
+This function counts the number of node in a tree. This is a polymorphic tree search that utilizes implicit polymorphism.
+```
+count_nodes :: (root: *Tree) -> int {
+    if !root return 0;
+    return 1 + count_nodes(root.left) + count_nodes(root.right);
+}
+```
