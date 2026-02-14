@@ -472,7 +472,7 @@ traverse_inorder :: (root: *$T/Tree) {
     traverse_inorder(root.right);
 }
 ```
-## Insert 3
+## Traverse Inorder 3
 This is a polymorphic inorder tree traversal function which uses implicit polymorphism.
 ```
 traverse_inorder :: (root: *Tree) {
