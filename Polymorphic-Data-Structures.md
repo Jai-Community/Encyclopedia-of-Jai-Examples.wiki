@@ -737,3 +737,32 @@ count_nodes :: (root: *Tree) -> int {
     return 1 + count_nodes(root.left) + count_nodes(root.right);
 }
 ```
+## Height 1
+This function computes the height of a tree. This is a polymorphic tree search that utilizes implicit polymorphism.
+```
+height :: (root: *Tree($T)) -> int {
+    if !root return 0;
+    left_height := height(root.left);
+    right_height := height(root.right);
+    return 1 + max(left_height, right_height);
+}
+```
+## Height 2
+This function computes the height of a tree. This is a polymorphic function where `$T` must be a parameterized struct of type `Tree`.
+height :: (root: *$T/Tree) -> int {
+    if !root return 0;
+    left_height := height(root.left);
+    right_height := height(root.right);
+    return 1 + max(left_height, right_height);
+}
+```
+## Height 3
+This function computes the height of a tree. This is a polymorphic tree search that utilizes implicit polymorphism.
+```
+height :: (root: *Tree) -> int {
+    if !root return 0;
+    left_height := height(root.left);
+    right_height := height(root.right);
+    return 1 + max(left_height, right_height);
+}
+```
