@@ -465,41 +465,41 @@ traverse_inorder :: (root: *Tree($T)) {
 ## Traverse Inorder 2
 This is a polymorphic inorder tree traversal where `$T` must be a parameterized struct of type `Tree`.
 ```
-traverse_inorder2 :: (root: *$T/Tree) {
+traverse_inorder :: (root: *$T/Tree) {
     if !root return;
-    traverse_inorder2(root.left);
+    traverse_inorder(root.left);
     print("% ", root.data);
-    traverse_inorder2(root.right);
+    traverse_inorder(root.right);
 }
 ```
 ## Insert 3
 This is a polymorphic inorder tree traversal function which uses implicit polymorphism.
 ```
-traverse_inorder3 :: (root: *Tree) {
+traverse_inorder :: (root: *Tree) {
     if !root return;
-    traverse_inorder3(root.left);
+    traverse_inorder(root.left);
     print("% ", root.data);
-    traverse_inorder3(root.right);
+    traverse_inorder(root.right);
 }
 ```
 ## Traverse Preorder 1
 This is a polymorphic preorder tree traversal where the Tree has a polymorphic parameter `$T`.
 ```
-traverse_preorder1 :: (root: *Tree($T)) {
+traverse_preorder :: (root: *Tree($T)) {
     if !root return;
     print("% ", root.data);
-    traverse_preorder1(root.left);
-    traverse_preorder1(root.right);
+    traverse_preorder(root.left);
+    traverse_preorder(root.right);
 }
 ```
 ## Traverse Preorder 2
 This is a polymorphic preorder tree traversal where `$T` must be a parameterized struct of type `Tree`.
 ```
-traverse_preorder2 :: (root: *$T/Tree) {
+traverse_preorder :: (root: *$T/Tree) {
     if !root return;
     print("% ", root.data);
-    traverse_preorder2(root.left);
-    traverse_preorder2(root.right);
+    traverse_preorder(root.left);
+    traverse_preorder(root.right);
 }
 ```
 ## Traverse Preorder 3
