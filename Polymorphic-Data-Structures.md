@@ -368,3 +368,86 @@ reverse :: (head: **Node) {
     head.* = previous;
 }
 ```
+
+# Tree
+A binary tree is a hierarchical data structure where each node has at most two children: a left child and a right child. In Jai, we can implement this elegantly using structs and pointers.
+
+```
+Tree :: struct(T: Type) {
+    data: T;
+    left:  *Tree(T);
+    right: *Tree(T);
+}
+```
+
+## Create Node
+This function allocates a new tree node on the heap and initializes it with the given value.
+```
+create_node :: (value: $T) -> *Tree(T) {
+    node := New(Tree(T));
+    node.data = value;
+    node.left = null;
+    node.right = null;
+    return node;
+}
+```
+
+## Insert 1
+This is a polymorphic tree insert function where the Node has a polymorphic parameter `$T`.
+```
+insert :: (root: **Tree($T), value: T) {
+    // If tree is empty, create the root
+    if !root.* {
+        root.* = create_node(value);
+        return;
+    }
+
+    // Recursively find the correct position
+    if value < root.*.data {
+        insert(*root.*.left, value);
+    } else if value > root.*.data {
+        insert(*root.*.right, value);
+    }
+    // If value equals data, we don't insert duplicates
+}
+
+
+## Insert 2
+This is a polymorphic insert function where `$T` must be a parameterized struct of type `Tree`.
+```
+insert :: (root: **$T/Tree, value: T.T) {
+    // If tree is empty, create the root
+    if !root.* {
+        root.* = create_node(value);
+        return;
+    }
+
+    // Recursively find the correct position
+    if value < root.*.data {
+        insert(*root.*.left, value);
+    } else if value > root.*.data {
+        insert(*root.*.right, value);
+    }
+    // If value equals data, we don't insert duplicates
+}
+```
+
+## Insert 3
+This is a polymorphic insert function which uses implicit polymorphism.
+```
+insert :: (root: **Tree, value: type_of(root.*.data)) {
+    // If tree is empty, create the root
+    if !root.* {
+        root.* = create_node(value);
+        return;
+    }
+
+    // Recursively find the correct position
+    if value < root.*.data {
+        insert(*root.*.left, value);
+    } else if value > root.*.data {
+        insert(*root.*.right, value);
+    }
+    // If value equals data, we don't insert duplicates
+}
+```
