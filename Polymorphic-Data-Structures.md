@@ -634,3 +634,81 @@ find_minimum :: (root: *Tree) -> type_of(root) {
     return root;
 }
 ```
+
+## Find Maximum 1
+This function finds the tree node with the largest value of a binary search tree. This is a polymorphic function where the Tree has a polymorphic parameter `$T`.
+```
+find_maximum :: (root: *Tree($T)) -> *Tree(T) {
+    if !root return null;
+    // Keep going right until we can't anymore
+    while root.right {
+        root = root.right;
+    }
+    return root;
+}
+```
+## Find Maximum 2
+This function finds the tree node with the largest value of a binary search tree. This is a polymorphic tree search where `$T` must be a parameterized struct of type `Tree`.
+```
+find_maximum :: (root: *$T/Tree) -> *T {
+    if !root return null;
+    // Keep going right until we can't anymore
+    while root.right {
+        root = root.right;
+    }
+    return root;
+}
+```
+## Find Maximum 3
+This function finds the tree node with the largest value of a binary search tree. This is a polymorphic tree search that utilizes implicit polymorphism.
+```
+find_maximum :: (root: *Tree) -> type_of(root) {
+    if !root return null;
+    // Keep going right until we can't anymore
+    while root.right {
+        root = root.right;
+    }
+    return root;
+}
+```
+
+## Delete Node
+Delete a node from the tree while maintaining the binary search tree correctness. This takes advantage of implicit polymorphism to generalize this function across all polymorphic Tree data structures.
+```
+delete :: (root: **Tree, value: type_of(root.*.data)) {
+    if !root.* return;
+    if value < root.*.data {
+        delete(*root.*.left, value);
+    } else if value > root.*.data {
+        delete(*root.*.right, value);
+    } else {
+        node := root.*;
+        // Case 1: No children (leaf node)
+        if !node.left && !node.right {
+            free(node);
+            root.* = null;
+        }
+        // Case 2: Only right child
+        else if !node.left {
+            root.* = node.right;
+            free(node);
+        }
+        // Case 2: Only left child
+        else if !node.right {
+            root.* = node.left;
+            free(node);
+        }
+        // Case 3: Two children
+        else {
+            // Find the minimum value in right subtree (in-order successor)
+            successor := find_minimum(node.right);
+
+            // Copy the successor's value to this node
+            node.data = successor.data;
+
+            // Delete the successor
+            delete(*node.right, successor.data);
+        }
+    }
+}
+```
