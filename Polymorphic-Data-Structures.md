@@ -543,3 +543,58 @@ traverse_postorder :: (root: *Tree) {
 }
 ```
 
+# Search 1
+This is a polymorphic tree search where the Tree has a polymorphic parameter `$T`.
+```
+search :: (root: *Tree($T), value: T) -> *Tree(T) {
+    // Base cases: empty tree or value found
+    if !root || root.data == value {
+        return root;
+    }
+
+    // Value is smaller, search left subtree
+    if value < root.data {
+        return search(root.left, value);
+    }
+
+    // Value is larger, search right subtree
+    return search(root.right, value);
+}
+```
+## Search 2
+This is a polymorphic tree search where `$T` must be a parameterized struct of type `Tree`.
+```
+search :: (root: *$T/Tree, value: T.T) -> *T {
+    // Base cases: empty tree or value found
+    if !root || root.data == value {
+        return root;
+    }
+
+    // Value is smaller, search left subtree
+    if value < root.data {
+        return search(root.left, value);
+    }
+
+    // Value is larger, search right subtree
+    return search(root.right, value);
+}
+```
+## Search 3
+This is a polymorphic tree search function which uses implicit polymorphism.
+```
+search :: (root: *Tree, value: root.T) -> type_of(root) {
+    // Base cases: empty tree or value found
+    if !root || root.data == value {
+        return root;
+    }
+
+    // Value is smaller, search left subtree
+    if value < root.data {
+        return search(root.left, value);
+    }
+
+    // Value is larger, search right subtree
+    return search(root.right, value);
+}
+```
+
