@@ -598,7 +598,7 @@ search :: (root: *Tree, value: root.T) -> type_of(root) {
 }
 ```
 
-## Find Minimum of Binary Search Tree 1
+## Find Minimum 1
 This function finds the tree node with the smallest value of a binary search tree. This is a polymorphic function where the Tree has a polymorphic parameter `$T`.
 ```
 find_minimum :: (root: *Tree($T)) -> *Tree(T) {
@@ -610,7 +610,7 @@ find_minimum :: (root: *Tree($T)) -> *Tree(T) {
     return root;
 }
 ```
-## Find Minimum of Binary Search Tree 2
+## Find Minimum 2
 This function finds the tree node with the smallest value of a binary search tree. This is a polymorphic tree search where `$T` must be a parameterized struct of type `Tree`.
 ```
 find_minimum :: (root: *$T/Tree) -> *T {
@@ -622,7 +622,7 @@ find_minimum :: (root: *$T/Tree) -> *T {
     return root;
 }
 ```
-## Find Minimum of Binary Search Tree 3
+## Find Minimum 3
 This function finds the tree node with the smallest value of a binary search tree. This is a polymorphic tree search that utilizes implicit polymorphism.
 ```
 find_minimum :: (root: *Tree) -> type_of(root) {
