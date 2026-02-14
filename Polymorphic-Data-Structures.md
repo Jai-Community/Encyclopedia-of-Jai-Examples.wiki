@@ -802,3 +802,27 @@ operator + :: (a: $T/Vec3, b: T) -> T {
     return c;
 }
 ```
+
+## Operator Sub 1
+This is an operator overloaded `-` for `Vec3`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec3`.
+```
+operator - :: (a: Vec3($T), b: Vec3(T)) -> Vec3(T) {
+    c: Vec3(T);
+    c.x = a.x - b.x;
+    c.y = a.y - b.y;
+    c.z = a.z - b.z;
+    return c;
+}
+```
+## Operator Sub 2
+This is an operator overloaded `-` for `Vec3`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec`.
+```
+operator - :: (a: $T/Vec3, b: T) -> T {
+    c: Vec3(T.T);
+    c.x = a.x - b.x;
+    c.y = a.y - b.y;
+    c.z = a.z - b.z;
+    return c;
+}
+```
+
