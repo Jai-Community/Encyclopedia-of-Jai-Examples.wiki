@@ -543,7 +543,7 @@ traverse_postorder :: (root: *Tree) {
 }
 ```
 
-# Search 1
+## Search 1
 This is a polymorphic tree search where the Tree has a polymorphic parameter `$T`.
 ```
 search :: (root: *Tree($T), value: T) -> *Tree(T) {
