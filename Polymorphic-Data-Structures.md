@@ -749,6 +749,7 @@ height :: (root: *Tree($T)) -> int {
 ```
 ## Height 2
 This function computes the height of a tree. This is a polymorphic function where `$T` must be a parameterized struct of type `Tree`.
+```
 height :: (root: *$T/Tree) -> int {
     if !root return 0;
     left_height := height(root.left);
@@ -756,6 +757,7 @@ height :: (root: *$T/Tree) -> int {
     return 1 + max(left_height, right_height);
 }
 ```
+
 ## Height 3
 This function computes the height of a tree. This is a polymorphic tree search that utilizes implicit polymorphism.
 ```
