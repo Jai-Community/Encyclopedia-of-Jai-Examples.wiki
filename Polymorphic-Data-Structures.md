@@ -322,7 +322,7 @@ length :: (head: *Node) -> int {
 }
 ```
 
-# Reverse 1
+## Reverse 1
 This is a polymorphic linked list reverse function where the Node has a polymorphic parameter `$T`.
 ```
 reverse1 :: (head: **Node($T)) {
@@ -337,7 +337,7 @@ reverse1 :: (head: **Node($T)) {
     head.* = previous;
 }
 ```
-# Reverse 2
+## Reverse 2
 This is a polymorphic linked list reverse function where `$T` must be a parameterized struct of type `Node`.
 ```
 reverse :: (head: **$T/Node) {
@@ -353,7 +353,7 @@ reverse :: (head: **$T/Node) {
     head.* = previous;
 }
 ```
-# Reverse 3
+## Reverse 3
 This is a polymorphic linked list reverse function using implicit polymorphism.
 ```
 reverse :: (head: **Node) {
