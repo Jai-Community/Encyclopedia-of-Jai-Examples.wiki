@@ -410,7 +410,7 @@ insert :: (root: **Tree($T), value: T) {
     }
     // If value equals data, we don't insert duplicates
 }
-
+```
 
 ## Insert 2
 This is a polymorphic insert function where `$T` must be a parameterized struct of type `Tree`.
