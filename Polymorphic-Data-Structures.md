@@ -826,6 +826,29 @@ operator - :: (a: $T/Vec3, b: T) -> T {
 }
 ```
 
+## Operator Negation 1
+This is an operator overloaded `-` for `Vec3`. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`.
+```
+operator - :: (a: Vec3($T)) -> Vec3(T) {
+    b: Vec3(T);
+    b.x = -a.x;
+    b.y = -a.y;
+    b.z = -a.z;
+    return b;
+}
+```
+## Operator Negation 2
+This is an operator overloaded `-` for `Vec3`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec`.
+```
+operator - :: (a: $T/Vec3) -> T {
+    b: T;
+    b.x = -a.x;
+    b.y = -a.y;
+    b.z = -a.z;
+    return b;
+}
+```
+
 ## Scalar Multiply 1
 One can overload the multiplication operator so that Vec3 can support scalar multiplication. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec3`.
 ```
