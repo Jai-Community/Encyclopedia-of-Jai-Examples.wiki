@@ -850,7 +850,7 @@ operator - :: (a: $T/Vec3) -> T {
 ```
 
 ## Scalar Multiply 1
-One can overload the multiplication operator so that Vec3 can support scalar multiplication. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec3`.
+One can overload the multiplication operator so that Vec3 can support scalar multiplication. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`.
 ```
 operator * :: (a: Vec3($T), b: T) -> Vec3(T) #symmetric {
     c: Vec3(T) = a;
@@ -868,6 +868,23 @@ operator * :: (a: $T/Vec3, b: T.T) -> T #symmetric {
     c.x *= b;
     c.y *= b;
     c.z *= b;
+    return c;
+}
+```
+
+## Dot Product 1
+Dot Product for Vec3 can be written in the following way. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`.
+```
+dot :: (a: Vec3($T), b: Vec3(T)) -> T {
+    c := (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
+    return c;
+}
+```
+## Dot Product 2
+Dot Product for Vec3 can be written in the following way. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec3`.
+```
+dot :: (a: $T/Vec3, b: T) -> T.T {
+    c := (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
     return c;
 }
 ```
