@@ -888,3 +888,67 @@ dot :: (a: $T/Vec3, b: T) -> T.T {
     return c;
 }
 ```
+
+# Polymorphic Matrix
+A 2D matrix capable of generalizing across different number types `T` such as int, floating point, and complex numbers.
+```
+Matrix :: struct(M: int, N: int, T: Type) {
+    data: [M][N] T;
+}
+```
+
+## Matrix Add 1
+Matrix addition can be written in the following way. This is a polymorphic function where the Matrix has a polymorphic parameters `$M`, `$N`, and `$T`.
+```
+operator + :: (a: Matrix($M, $N, $T), b: Matrix(M, N, T)) -> Matrix(M, N, T) {
+    c: Matrix(M, N, T);
+    for i : 0..(M-1) {
+        for j : 0..(N-1) {
+            c.data[i][j] = a.data[i][j] + b.data[i][j];
+        }
+    }
+    return c;
+}
+```
+
+## Matrix Add 2
+Matrix addition can be written in the following way. This is a polymorphic function where `$T` must be a parameterized struct of type `Matrix`. Due to the multiple parameters on `Matrix`, writing it in this way compared to Matrix Add 1 is a lot less verbose.
+```
+operator + :: (a: $T/Matrix, b: T) -> T {
+    c: T;
+    for i : 0..(T.M-1) {
+        for j : 0..(T.N-1) {
+            c.data[i][j] = a.data[i][j] + b.data[i][j];
+        }
+    }
+    return c;
+}
+```
+
+## Matrix Sub 1
+Matrix subtraction can be written in the following way. This is a polymorphic function where the Matrix has a polymorphic parameters `$M`, `$N`, and `$T`.
+```
+operator - :: (a: Matrix($M, $N, $T), b: Matrix(M, N, T)) -> Matrix(M, N, T) {
+    c: Matrix(M, N, T);
+    for i : 0..(M-1) {
+        for j : 0..(N-1) {
+            c.data[i][j] = a.data[i][j] - b.data[i][j];
+        }
+    }
+    return c;
+}
+```
+
+## Matrix Sub 2
+Matrix subtraction can be written in the following way. This is a polymorphic function where `$T` must be a parameterized struct of type `Matrix`. Due to the multiple parameters on `Matrix`, writing it in this way compared to Matrix Sub 1 is a lot less verbose.
+```
+operator - :: (a: $T/Matrix, b: T) -> T {
+    c: T;
+    for i : 0..(T.M-1) {
+        for j : 0..(T.N-1) {
+            c.data[i][j] = a.data[i][j] - b.data[i][j];
+        }
+    }
+    return c;
+}
+```
