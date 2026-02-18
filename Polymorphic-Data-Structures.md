@@ -369,7 +369,7 @@ reverse :: (head: **Node) {
 }
 ```
 
-# Tree
+# Polymorphic Tree
 A binary tree is a hierarchical data structure where each node has at most two children: a left child and a right child. In Jai, we can implement this elegantly using structs and pointers.
 
 ```
