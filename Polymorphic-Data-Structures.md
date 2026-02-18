@@ -953,7 +953,7 @@ operator - :: (a: $T/Matrix, b: T) -> T {
 }
 ```
 
-## Matrix Multiplication
+## Matrix Multiplication 1
 Given the definition, one can implement matrix multiplication of two matrices in the following way. This multiplication generalizes across all different matrices of Type `T`.
 ```
 operator * :: (a: Matrix($M, $X, $T), b: Matrix(X, $N, T)) -> Matrix(M, N, T) {
@@ -971,3 +971,76 @@ operator * :: (a: Matrix($M, $X, $T), b: Matrix(X, $N, T)) -> Matrix(M, N, T) {
 }
 ```
 
+## Matrix Multiplication 2
+Another matrix multiplication function implementation where `$T` must be a parameterized struct of type `Matrix`.. This multiplication generalizes across all different matrices of Type `T`.
+```
+operator * :: (a: $T/Matrix, b: Matrix(T.N, $N, T.T)) -> Matrix(T.M, N, T.T) {
+    c: Matrix(T.M, N, T.T);
+    for i : 0..(T.M-1) {
+        for j : 0..(T.N-1) {
+            value: T.T;
+            for k : 0..(T.N-1) {
+                value += a.data[i][k] * b.data[k][j];
+            }
+            c.data[i][j] = value;
+        }
+    }
+    return c;
+}
+```
+
+## Matrix Scalar Multiplication 1
+One can overload the multiplication operator so that Matrix can support scalar multiplication. We can attach the #symmetric keyword to the function so that the scalar float value is swappable with the Matrix; in this way, we do not need to define two different functions to represent scalar multiplication.
+```
+operator * :: (a: Matrix($M, $N, $T), b: T) -> Matrix(M, N, T) #symmetric {
+    c: Matrix(M, N, T);
+    for i : 0..(M-1) {
+        for j : 0..(N-1) {
+            c.data[i][j] = a.data[i][j] * b;
+        }
+    }
+    return c;
+}
+```
+
+## Matrix Scalar Multiplication 2
+Another matrix scalar multiplication function implementation where `$T` must be a parameterized struct of type `Matrix`. This scalar multiplication generalizes across all different matrices of Type `T`.
+```
+operator * :: (a: $T/Matrix, b: T.T) -> T #symmetric {
+    c: T;
+    for i : 0..(T.M-1) {
+        for j : 0..(T.N-1) {
+            c.data[i][j] = a.data[i][j] * b;
+        }
+    }
+    return c;
+}
+```
+
+## Matrix Transpose 1
+The transpose of a matrix is obtained by flipping it over its diagonal, which means switching its rows with its columns.
+```
+transpose :: (matrix: Matrix($M, $N, $T)) -> Matrix(N, M, T) {
+    answer: Matrix(N, M, T);
+    for i : 0..M-1 {
+        for j : 0..N-1 {
+            answer.data[j][i] = matrix.data[i][j];
+        }
+    }
+    return answer;
+}
+```
+
+## Matrix Transpose 2
+Another matrix transpose function implementation where `$T` must be a parameterized struct of type `Matrix`. This transpose function generalizes across all different matrices of Type `T`.
+```
+transpose :: (matrix: $T/Matrix) -> Matrix(T.N, T.M, T.T) {
+    answer: Matrix(T.N, T.M, T.T);
+    for i : 0..T.M-1 {
+        for j : 0..T.N-1 {
+            answer.data[j][i] = matrix.data[i][j];
+        }
+    }
+    return answer;
+}
+```
