@@ -1045,7 +1045,7 @@ transpose :: (matrix: $T/Matrix) -> Matrix(T.N, T.M, T.T) {
 }
 ```
 
-# Complex Numbers
+# Polymorphic Complex Numbers
 A complex number is a number that combines a real part and an imaginary part. It is expressed in the form: a + bi where:
 
     a is the real part
