@@ -952,3 +952,22 @@ operator - :: (a: $T/Matrix, b: T) -> T {
     return c;
 }
 ```
+
+## Matrix Multiplication
+Given the definition, one can implement matrix multiplication of two matrices in the following way. This multiplication generalizes across all different matrices of Type `T`.
+```
+operator * :: (a: Matrix($M, $X, $T), b: Matrix(X, $N, T)) -> Matrix(M, N, T) {
+    c: Matrix(M, N, T);
+    for i : 0..(M-1) {
+        for j : 0..(N-1) {
+            value: T;
+            for k : 0..(X-1) {
+                value += a.data[i][k] * b.data[k][j];
+            }
+            c.data[i][j] = value;
+        }
+    }
+    return c;
+}
+```
+
