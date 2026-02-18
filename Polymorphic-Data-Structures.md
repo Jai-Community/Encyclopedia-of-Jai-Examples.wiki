@@ -1123,3 +1123,34 @@ operator + :: (a: Complex, b: type_of(a)) -> type_of(a) {
     return c;
 }
 ```
+## Complex Multiplication 1
+We can define complex number multiplication using operator overloading. Calculate the multiplication of the square roots of -1 and the multiplication of real and imaginary values when multiplying.
+```
+operator * :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
+    c: Complex(T);
+    c.real = (a.real * b.real) - (a.imaginary * b.imaginary);
+    c.imaginary = (a.real * b.imaginary) + (a.imaginary * b.real);
+    return c;
+}
+```
+
+## Complex Multiplication 2
+Another complex number multiplication created where `$T` must be a parameterized struct of type `Complex`. 
+```
+operator * :: (a: $T/Complex, b: T) -> T {
+    c: T;
+    c.real = (a.real * b.real) - (a.imaginary * b.imaginary);
+    c.imaginary = (a.real * b.imaginary) + (a.imaginary * b.real);
+    return c;
+}
+```
+## Complex Multiplication 3
+Another complex number multiplication using implicit polymorphism. 
+```
+operator * :: (a: Complex, b: type_of(a)) -> type_of(a) {
+    c: type_of(a);
+    c.real = (a.real * b.real) - (a.imaginary * b.imaginary);
+    c.imaginary = (a.real * b.imaginary) + (a.imaginary * b.real);
+    return c;
+}
+```
