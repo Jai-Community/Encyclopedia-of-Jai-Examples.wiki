@@ -1092,3 +1092,34 @@ operator + :: (a: Complex, b: type_of(a)) -> type_of(a) {
     return c;
 }
 ```
+## Complex Sub 1
+We can define complex number subtraction using operator overloading. Subtracts the corresponding real and imaginary member fields together.
+```
+operator - :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
+    c: Complex(T);
+    c.real = a.real - b.real;
+    c.imaginary = a.imaginary - b.imaginary;
+    return c;
+}
+```
+
+## Complex Sub 2
+Another complex number subtraction created where `$T` must be a parameterized struct of type `Complex`. Subtracts the corresponding real and imaginary member fields together.
+```
+operator - :: (a: $T/Complex($T), b: T) -> T {
+    c: T;
+    c.real = a.real - b.real;
+    c.imaginary = a.imaginary - b.imaginary;
+    return c;
+}
+```
+## Complex Sub 3
+Another complex number subtraction that utilizes implicit polymorphism. Subtracts the corresponding real and imaginary member fields together.
+```
+operator + :: (a: Complex, b: type_of(a)) -> type_of(a) {
+    c: type_of(a);
+    c.real = a.real + b.real;
+    c.imaginary = a.imaginary + b.imaginary;
+    return c;
+}
+```
