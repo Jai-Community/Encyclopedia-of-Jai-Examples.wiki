@@ -1044,3 +1044,51 @@ transpose :: (matrix: $T/Matrix) -> Matrix(T.N, T.M, T.T) {
     return answer;
 }
 ```
+
+# Complex Numbers
+A complex number is a number that combines a real part and an imaginary part. It is expressed in the form: a + bi where:
+
+    a is the real part
+    b is the imaginary part
+    i is the imaginary unit, defined as the square root of -1
+
+We can define complex numbers using the following struct:
+```
+Complex :: struct(T: Type) {
+    real: T;
+    imaginary: T;
+}
+```
+By making the struct polymorphic, one can make Complex numbers more flexible. For example, if one needs more bits for precision, one can have a `Complex(float64)` instead of a `Complex(float)`.
+
+## Complex Add 1
+We can define complex number addition using operator overloading. Adds the corresponding real and imaginary member fields together.
+```
+operator + :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
+    c: Complex(T);
+    c.real = a.real + b.real;
+    c.imaginary = a.imaginary + b.imaginary;
+    return c;
+}
+```
+
+## Complex Add 2
+Another complex number addition created where `$T` must be a parameterized struct of type `Complex`. Adds the corresponding real and imaginary member fields together.
+```
+operator + :: (a: $T/Complex($T), b: T) -> T {
+    c: T;
+    c.real = a.real + b.real;
+    c.imaginary = a.imaginary + b.imaginary;
+    return c;
+}
+```
+## Complex Add 3
+Another complex number addition that utilizes implicit polymorphism. Adds the corresponding real and imaginary member fields together.
+```
+operator + :: (a: Complex, b: type_of(a)) -> type_of(a) {
+    c: type_of(a);
+    c.real = a.real + b.real;
+    c.imaginary = a.imaginary + b.imaginary;
+    return c;
+}
+```
