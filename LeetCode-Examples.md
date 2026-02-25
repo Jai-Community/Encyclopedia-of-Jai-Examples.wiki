@@ -1432,6 +1432,55 @@ my_atoi :: (s: string) -> int {
 }
 ```
 
+# Sum of Root To Leaf Binary Numbers
+
+**Problem:** You are given the root of a binary tree where each node has a value 0 or 1. Each root-to-leaf path represents a binary number starting with the most significant bit.
+
+* For example, if the path is 0 -> 1 -> 1 -> 0 -> 1, then this could represent 01101 in binary, which is 13.
+
+For all leaves in the tree, consider the numbers represented by the path from the root to that leaf. Return the sum of these numbers.
+
+The test cases are generated so that the answer fits in a 32-bits integer.
+
+Use the following binary tree definition:
+```
+TreeNode :: struct {
+    val: int;
+    left: *TreeNode;
+    right: *TreeNode;
+}
+```
+
+## Solution
+If the tree node is empty, then return immediately. Then calculate the root-to-node path by left shifting 1 and bitwise or on the node value. If it is a leaf node and both left or right node pointers are null, then add the number to the sum of the root-to-left path. Else recursively calculate the left and right branches of the tree.
+```
+sum_root_to_leaf :: (root: *TreeNode) -> int {
+    if !root  {
+        return 0;
+    }
+
+    sum := 0;
+    sum_tree(root, *sum, 0);
+    return sum;
+}
+
+sum_tree :: (root: *TreeNode, sum: *int, number: int) {
+    if(!root) {
+        return;
+    }
+
+    number <<= 1;
+    number |= root.val;
+    if !root.left && !root.right {
+        sum.* += number;
+        return;
+    }
+
+    sum_tree(root.left, sum, number);
+    sum_tree(root.right, sum, number);
+}
+```
+
 # Coin Change
 **Problem:** You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1. You may assume that you have an infinite number of each kind of coin.
 
