@@ -447,6 +447,50 @@ missing_number :: (nums: [] int) -> int {
 }
 ```
 
+# Sort Integers by the Number of 1 Bits
+**Problem:** You are given an integer array arr. Sort the integers in the array in ascending order by the number of 1's in their binary representation and in case of two or more integers have the same number of 1's you have to sort them in ascending order.
+
+Return the array after sorting it.
+
+## Solution
+We modify the bubble sort algorithm. Instead of the using the conventional comparison swap, we swap based off of the popcount.
+```
+popcount :: (x: int) -> int {
+    answer := 0;
+    while x  {
+        answer += 1;
+        x &= x - 1;
+    }
+    return answer;
+}
+
+sort_by_bits :: (arr: [] int) -> [] int {
+    count := NewArray(arr.count, int);
+    for *c, i : count {
+        c.* = popcount(arr[i]);
+    }
+    while true  {
+        flag := true;
+        i := 0;
+        j := 1;
+        while j < arr.count  {
+            if count[j] < count[i] || (count[j] == count[i] && arr[j] < arr[i])  {
+                arr[i], arr[j] = arr[j], arr[i];
+                count[i], count[j] = count[j], count[i];
+                flag = false;
+            }
+            i += 1;
+            j += 1;
+        }
+        if flag  {
+            break;
+        }
+    }
+    return arr;
+}
+```
+
+
 # Integer to Roman
 Roman numerals are formed by appending the conversions of decimal place values from highest to lowest. Converting a decimal place value into a Roman numeral has the following rules:
 
