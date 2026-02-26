@@ -160,6 +160,38 @@ gray_code :: (n: int) -> [..] int {
 }
 ```
 
+# Reverse Integer
+**Problem:** Given a signed 32-bit integer x, return x with its digits reversed. If reversing x causes the value to go outside the signed 32-bit integer range then return 0.
+
+## Solution
+
+```
+reverse :: (x: int) -> int {
+    negative := 0;
+    if x < 0 {
+        if x == -2147483648 {
+            return 0;
+        }
+        x = -x;
+        negative = 1;
+    }
+    y := 0;
+    while x > 0 {
+        if y <= 214748364  {
+            y *= 10;
+        } else {
+            return 0;
+        }
+        y += x % 10;
+        x /= 10;
+    }
+    if negative == 1 {
+        return -y;
+    }
+    return y;
+}
+```
+
 # Ugly Number
 **Problem:** An ugly number is a positive integer which does not have a prime factor other than 2, 3, and 5. Given an integer n, return true if n is an ugly number.
 
