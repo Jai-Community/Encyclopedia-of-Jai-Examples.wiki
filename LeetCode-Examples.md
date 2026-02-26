@@ -1112,6 +1112,24 @@ two_sum :: (nums: [] int, value: int) -> int, int {
 }
 ```
 
+## Optimized Solution
+We can use a hash table to store the values of the array and look up the difference. If the value is equivalent to the difference, then we have the solution to the two sum problem.
+```
+two_sum :: (nums: [] int, target: int) -> int, int {
+    values: Table(int, int);
+    for num, i : nums {
+        difference := target - num;
+        success, val := table_find(*values, difference);
+        if success {
+            return i, val;
+        } else {
+            table_set(*values, num, i);
+        }
+    }
+    return -1, -1;
+}
+```
+
 # Four Divisors
 **Problem:** Given an integer array nums, return the sum of divisors of the integers in that array that have exactly four divisors. If there is no such integer in the array, return 0.
 
