@@ -665,6 +665,55 @@ max_profit :: (prices: [] int) -> int {
 
 ```
 
+
+# Number of Steps To Reduce a Binary Number to One
+
+**Problem:** Given the binary representation of an integer as a string s, return the number of steps to reduce it to 1 under the following rules:
+
+* If the current number is even, you have to divide it by 2.
+
+* If the current number is odd, you have to add 1 to it.
+
+It is guaranteed that you can always reach one for all test cases.
+
+## Solution
+
+```
+num_steps :: (s: string) -> int {
+    num := 0;
+    carry := 0;
+    i := s.count - 1;
+    while i >= 1 {
+        if s[i] != #char "0" {
+            carry += 1;
+        }
+        if carry & 1 {
+            num += 2;
+        } else {
+            num += 1;
+        }
+        if (carry & 1)
+            carry += 1;
+        carry >>= 1;
+        i -= 1;
+    }
+    carry += 1;
+    while (carry > 1)
+    {
+        if (carry & 1) {
+            num += 2;
+        } else {
+            num += 1;
+        }
+        if (carry & 1)
+            carry += 1;
+        carry >>= 1;
+    }
+    return num;
+}
+```
+
+
 # House Robber
 **Problem:** You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and it will automatically contact the police if two adjacent houses were broken into on the same night.
 
