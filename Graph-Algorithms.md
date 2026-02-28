@@ -1,3 +1,12 @@
+Graphs are one of the most important and unifying structures in computer science. They model relationships — and most real-world and computational problems are fundamentally about relationships.
+
+A graph consists of:
+* Vertices (nodes) -> entities
+* Edges -> relationships between entities
+Once you see that, you start noticing graphs everywhere.
+
+This article seeks to document how to write different graph algorithms in Jai.
+
 # Prim's Algorithm
 A graph is a collection of nodes (vertices) connected by edges. Each edge can have a weight — a cost associated with traversing that connection. Think of cities connected by roads, where the weight represents distance or travel time.
 A spanning tree of a connected graph is a subset of edges that:
