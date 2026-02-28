@@ -200,3 +200,188 @@ Let's trace through what happens when we call dijkstra(*g, 0):
 * Pop (2, 3). Mark node 2 visited. Relax: dist[3] = min(5, 3+1) = 4. Push (3, 4).
 * Pop (3, 4). Mark node 3 visited. No outgoing edges. Done.
 * Final distances: [0, 2, 3, 4].
+
+
+# Graph Coloring Algorithm (Adjacency List)
+Graph coloring assigns colors to each vertex in a graph such that no two adjacent vertices share the same color. This has practical applications in compiler register allocation, scheduling problems, and map coloring.
+This implementation uses a greedy graph coloring algorithm with an adjacency list represented as a dynamic array of dynamic arrays. Each vertex has a list of neighbors it is connected to.
+
+```
+#import "Basic";
+
+// The graph is represented as an adjacency list.
+// adjacency_list[i] is a dynamic array of ints listing
+// all vertices that vertex i is connected to.
+Graph :: struct {
+    num_vertices    : int;
+    adjacency_list  : [..] [..] int;  // array of dynamic arrays
+}
+
+// Add an undirected edge between vertex u and vertex v.
+add_edge :: (g: *Graph, u: int, v: int) {
+    array_add(*g.adjacency_list[u], v);
+    array_add(*g.adjacency_list[v], u);
+}
+
+// Initialize a graph with a given number of vertices.
+make_graph :: (num_vertices: int) -> Graph {
+    g : Graph;
+    g.num_vertices = num_vertices;
+
+    // Reserve one neighbor-list slot per vertex
+    for i: 0..num_vertices - 1 {
+        neighbor_list : [..] int;
+        array_add(*g.adjacency_list, neighbor_list);
+    }
+    return g;
+}
+
+// Greedy graph coloring algorithm.
+// Returns a dynamic array where result[i] is the color assigned to vertex i.
+// Colors are integers starting from 0.
+graph_color :: (g: *Graph) -> [..] int {
+    num_vertices := g.num_vertices;
+
+    // Initialize every vertex's color to -1 (uncolored)
+    colors : [..] int;
+    for i: 0..num_vertices - 1 {
+        array_add(*colors, -1);
+    }
+
+    // Color the first vertex with color 0
+    colors[0] = 0;
+
+    // Assign colors to the remaining vertices one by one
+    for vertex: 1..num_vertices - 1 {
+
+        // Track which colors are already used by this vertex's neighbors.
+        // neighbor_has_color[c] = true means a neighbor is using color c.
+        neighbor_has_color : [..] bool;
+        for c: 0..num_vertices - 1 {
+            array_add(*neighbor_has_color, false);
+        }
+
+        // Mark colors used by all neighbors of this vertex
+        for neighbor: g.adjacency_list[vertex] {
+            neighbor_color := colors[neighbor];
+            if neighbor_color != -1 {
+                neighbor_has_color[neighbor_color] = true;
+            }
+        }
+
+        // Assign the smallest color not used by any neighbor
+        chosen_color := 0;
+        while chosen_color < num_vertices && neighbor_has_color[chosen_color] {
+            chosen_color += 1;
+        }
+        colors[vertex] = chosen_color;
+
+        array_free(neighbor_has_color);
+    }
+
+    return colors;
+}
+
+// Print the graph's adjacency list for debugging
+print_graph :: (g: *Graph) {
+    print("Graph adjacency list:\n");
+    for vertex: 0..g.num_vertices - 1 {
+        print("  Vertex %: ", vertex);
+        for neighbor: g.adjacency_list[vertex] {
+            print("% ", neighbor);
+        }
+        print("\n");
+    }
+}
+
+// Print the coloring result
+print_coloring :: (colors: [..] int) {
+    print("Vertex coloring:\n");
+    for color, vertex: colors {
+        print("  Vertex % -> Color %\n", vertex, color);
+    }
+}
+
+// Count the total number of distinct colors used
+count_colors :: (colors: [..] int) -> int {
+    max_color := -1;
+    for color: colors {
+        if color > max_color  max_color = color;
+    }
+    return max_color + 1;
+}
+
+main :: () {
+    // Build a simple example graph:
+    //
+    //   0 --- 1
+    //   |   / |
+    //   |  /  |
+    //   | /   |
+    //   2 --- 3
+    //
+    // This is a cycle of 4 nodes with a diagonal (0-1-2-3-0 + edge 1-2).
+    // It requires 3 colors because of the triangle formed by 0, 1, 2.
+
+    g := make_graph(4);
+    add_edge(*g, 0, 1);
+    add_edge(*g, 0, 2);
+    add_edge(*g, 1, 2);
+    add_edge(*g, 1, 3);
+    add_edge(*g, 2, 3);
+
+    print_graph(*g);
+    print("\n");
+
+    colors := graph_color(*g);
+    print_coloring(colors);
+
+    total := count_colors(colors);
+    print("\nTotal colors used: %\n", total);
+
+    // Clean up
+    array_free(colors);
+    for i: 0..g.num_vertices - 1 {
+        array_free(g.adjacency_list[i]);
+    }
+    array_free(g.adjacency_list);
+}
+```
+
+## Expected Output
+
+```
+Graph adjacency list:
+  Vertex 0: 1 2
+  Vertex 1: 0 2 3
+  Vertex 2: 0 1 3
+  Vertex 3: 1 2
+
+Vertex coloring:
+  Vertex 0 -> Color 0
+  Vertex 1 -> Color 1
+  Vertex 2 -> Color 2
+  Vertex 3 -> Color 0
+
+Total colors used: 3
+```
+
+## Expected Output Explained
+The greedy algorithm works through the vertices in order (0, 1, 2, ...):
+
+* Vertex 0 gets Color 0 (it's first, nothing to conflict with).
+* Vertex 1 is adjacent to 0 (Color 0), so it gets Color 1.
+* Vertex 2 is adjacent to 0 (Color 0) and 1 (Color 1), so it gets Color 2.
+* Vertex 3 is adjacent to 1 (Color 1) and 2 (Color 2). Color 0 is free, so it gets Color 0.
+
+Note that greedy coloring does not guarantee the globally minimum number of colors (the chromatic number). The result can depend on vertex ordering. For optimal coloring, you'd need a more complex backtracking algorithm, but greedy is fast and works well in practice.
+
+## Notes on this Code
+
+* `Graph :: struct { ... }` — defining a named struct as a constant
+* `[..] [..] int` — a dynamic array of dynamic arrays (the adjacency list)
+* `array_add(*g.adjacency_list, neighbor_list)` — adding to a dynamic array via pointer
+* `for neighbor: g.adjacency_list[vertex]` — iterating directly over a dynamic array
+* `array_free(...)` — explicit memory cleanup (no garbage collector!)
+* `g.num_vertices` - 1 used in `for vertex: 1..num_vertices - 1` — ranges are inclusive on both ends
+* `defer` could be used here to ensure `array_free` is called, but was kept explicit for clarity
