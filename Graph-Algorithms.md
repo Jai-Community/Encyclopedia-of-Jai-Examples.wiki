@@ -171,6 +171,49 @@ Edge      Weight
 
 Total MST cost: 16
 ```
+## Step-by-Step Walkthrough
+
+Using the graph from the example above:
+
+```
+    (2)       (3)
+0 ------- 1 ------- 2
+|         |         |
+(6)      (8)       (7)
+|         |         |
+3 ------- 4 --------+
+    (9)       (5)
+            1 -- 4
+```
+
+| Step | Vertex Added | Via Edge | Edge Weight | Notes |
+|---|---|---|---|---|
+| 1 | 0 | (start) | 0 | Starting vertex |
+| 2 | 1 | 0 → 1 | 2 | Cheapest edge from {0} |
+| 3 | 2 | 1 → 2 | 3 | Cheapest edge from {0,1} |
+| 4 | 4 | 1 → 4 | 5 | Cheaper than 2→4 (7) |
+| 5 | 3 | 0 → 3 | 6 | Cheaper than 1→3 (8) or 4→3 (9) |
+
+**Total Cost: 2 + 3 + 5 + 6 = 16**
+
+---
+
+## Implementation Notes
+
+**Why the adjacency matrix?**
+The adjacency matrix is the simplest representation to start with. For a graph with `V` vertices, it's a `V × V` grid where `matrix[i][j]` stores the weight of the edge from `i` to `j`. Checking whether an edge exists is O(1). The downside is it uses O(V²) memory even for sparse graphs.
+
+**The `min_key_vertex` function**
+In the simple O(V²) implementation, finding the next vertex to add requires scanning all vertices to find the one with the smallest key that isn't yet in the MST. This linear scan is why the overall algorithm is O(V²). For large sparse graphs, replacing this with a **priority queue (min-heap)** brings the complexity down to O(E log V).
+
+**The `key` array**
+Each `key[v]` represents the weight of the cheapest edge we've found so far that could connect vertex `v` to the MST. When we add a new vertex `u` to the MST, we check all of `u`'s neighbors — if we find a cheaper connection to any of them, we update their `key` and record `u` as their `parent`.
+
+**Why does this produce a correct MST?**
+Prim's algorithm is an instance of the **greedy** algorithm strategy. At each step it picks the globally cheapest edge crossing the MST boundary. It can be proven correct via the **Cut Property**: for any cut of the graph (a partition of vertices into two sets), the minimum weight edge crossing that cut must belong to some MST.
+
+
+
 
 # Kruskal's Algorithm
 
