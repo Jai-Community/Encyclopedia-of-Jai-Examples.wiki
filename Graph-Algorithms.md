@@ -1,3 +1,162 @@
+# Kruskal's Algorithm
+
+Kruskal's algorithm finds a minimum spanning tree of an undirected edge-weighted graph.
+
+```
+#import "Basic";
+
+Edge :: struct {
+    src    : int;
+    dst    : int;
+    weight : int;
+}
+
+// Union-Find (Disjoint Set Union) data structure.
+// 'parent' and 'rank' are parallel dynamic arrays indexed by node ID.
+UnionFind :: struct {
+    parent : [..] int;
+    rank   : [..] int;
+}
+
+init_union_find :: (uf: *UnionFind, n: int) {
+    for i : 0..n-1 {
+        array_add(*uf.parent, i);  // each node is its own parent
+        array_add(*uf.rank, 0);
+    }
+}
+
+// Walk up the parent chain until we reach the root.
+// Path compression: flatten the tree so every visited node
+// points directly to the root on future calls.
+find :: (uf: *UnionFind, x: int) -> int {
+    if uf.parent[x] != x {
+        uf.parent[x] = find(uf, uf.parent[x]);
+    }
+    return uf.parent[x];
+}
+
+// Union by rank: attach the smaller tree under the larger tree's root.
+// Returns false if both nodes share the same root (would form a cycle).
+union_find :: (uf: *UnionFind, a: int, b: int) -> bool {
+    root_a := find(uf, a);
+    root_b := find(uf, b);
+
+    if root_a == root_b return false;  // already connected, skip
+
+    if uf.rank[root_a] < uf.rank[root_b] {
+        uf.parent[root_a] = root_b;
+    } else if uf.rank[root_a] > uf.rank[root_b] {
+        uf.parent[root_b] = root_a;
+    } else {
+        uf.parent[root_b] = root_a;
+        uf.rank[root_a] += 1;
+    }
+    return true;
+}
+
+bubble_sort :: (array:[] $T, $comparison: (T, T) -> bool) {
+
+    sorted := false;
+
+    while !sorted {
+        i := 0;
+        j := 1;
+        sorted = true;
+        while j < array.count {
+            if comparison(array[j], array[i]) {
+                array[j], array[i] = array[i], array[j];
+                sorted = false;
+            }
+            i += 1;
+            j += 1;
+        }
+    }
+}
+
+kruskal :: (num_nodes: int, edges: [] Edge) -> [..] Edge {
+    // Sort all edges from cheapest to most expensive.
+    bubble_sort(edges, (a: Edge, b: Edge) -> bool {
+        return a.weight < b.weight;
+    });
+
+    uf: UnionFind;
+    init_union_find(*uf, num_nodes);
+
+    mst: [..] Edge;
+
+    for edge : edges {
+        // An MST for N nodes needs exactly N-1 edges.
+        if mst.count == num_nodes - 1  break;
+
+        // Only add the edge if its endpoints are in different components.
+        // union() returns false when they are already connected (cycle).
+        if union_find(*uf, edge.src, edge.dst) {
+            array_add(*mst, edge);
+        }
+    }
+
+    return mst;
+}
+
+main :: () {
+    // Graph with 5 nodes (0..4) and 7 edges:
+    //
+    //   0 --1-- 1
+    //   |  \ /  |
+    //   4   X   2
+    //   |  / \  |
+    //   3 --9-- 4
+    //
+    edges := Edge.[
+        .{0, 1, 1},
+        .{0, 3, 4},
+        .{1, 2, 2},
+        .{1, 3, 5},
+        .{1, 4, 8},
+        .{2, 4, 3},
+        .{3, 4, 9},
+    ];
+
+    mst := kruskal(5, edges);
+
+    total_weight := 0;
+    print("Minimum Spanning Tree edges:\n");
+    for edge : mst {
+        print("  % -- % : weight %\n", edge.src, edge.dst, edge.weight);
+        total_weight += edge.weight;
+    }
+    print("Total MST weight: %\n", total_weight);
+}
+```
+
+## Edge Representation
+Each `Edge` is a flat struct holding `src`, `dst`, and `weight`. Because Jai structs are plain value types (no hidden overhead), the array of edges is a contiguous block of memory — cache-friendly for the sort that follows.
+
+## Union-Find (Disjoint Set Union)
+The algorithm needs to answer one question efficiently: *"Are these two nodes already connected?"* Union-Find answers this in near-O(1) time with two optimizations:
+
+* **Path Compression** (`find`): When traversing the parent chain to find the root, every node along the path is rewired to point directly at the root. Future lookups on those nodes become a single-step O(1) dereference.
+
+* **Union by Rank** (`union`): Each set tracks a `rank` (an approximate height of its tree). When merging two sets, the shallower tree is attached under the deeper tree's root, keeping the overall tree height from ballooning.
+
+Together these give an amortized inverse-Ackermann time complexity, which is effectively constant for any practical input size.
+
+## Sorting
+Edges are sorted by weight ascending using a polymorphic `bubble_sort`.
+
+## Greedy Selection Loop
+The main loop iterates through the sorted edge list and for each edge calls `union()`. If the two endpoints were already in the same connected component, `union()` returns `false` and the edge is skipped — adding it would create a cycle. If they were in different components, `union()` merges the components and returns `true`, and the edge is appended to the MST. The loop terminates early once exactly `N - 1` edges have been collected, which is the exact count a spanning tree on `N` nodes requires.
+
+## Expected Output for the Sample Graph
+```
+Minimum Spanning Tree edges:
+  0 -- 1 : weight 1
+  1 -- 2 : weight 2
+  2 -- 4 : weight 3
+  0 -- 3 : weight 4
+Total MST weight: 10
+```
+
 # Dijkstra's Algorithm
 
 Dijkstra's algorithm finds the shortest path from a starting node to all other nodes in a weighted graph where all edge weights are non-negative. It works by maintaining a priority queue of nodes to visit, always processing the node with the smallest known distance first.
