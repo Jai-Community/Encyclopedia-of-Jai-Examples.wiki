@@ -158,7 +158,7 @@ dijkstra :: (g: *Graph, start: int) -> [] int {
 }
 ```
 
-# Example Usage
+## Example Usage
 Below is a complete `main()` that builds a small weighted graph, runs Dijkstra from node 0, and prints the results.
 ```
 main :: () {
