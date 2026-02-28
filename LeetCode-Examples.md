@@ -1605,6 +1605,34 @@ sum_tree :: (root: *TreeNode, sum: *int, number: int) {
 }
 ```
 
+# Climbing Stairs
+**Problem:** You are climbing a staircase. It takes `n` steps to reach the top.
+
+Each time you can either climb `1` or `2` steps. In how many distinct ways can you climb to the top?
+
+## Solution
+Apply the dynamic programming methodology to solve the problem.
+```
+climb_stairs :: (n: int) -> int {
+    if n <= 2 {
+        return n;
+    }
+
+    steps := NewArray(n, int);
+    steps[0] = 1;
+    steps[1] = 2;
+
+    i := 2;
+    while i < n {
+        steps[i] = steps[i-1] + steps[i-2];
+        i += 1;
+    }
+
+    answer := steps[n-1];
+    return answer;
+}
+```
+
 # Coin Change
 **Problem:** You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1. You may assume that you have an infinite number of each kind of coin.
 
