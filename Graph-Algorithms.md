@@ -192,3 +192,11 @@ main :: () {
     //   Node 3 -> 4   (via 0->1->2->3, cost 2+1+1=4)
 }
 ```
+
+Let's trace through what happens when we call dijkstra(*g, 0):
+* Start: dist = [0, INF, INF, INF]. Push (node=0, dist=0) onto the heap.
+* Pop (0, 0). Mark node 0 visited. Relax edges: dist[1] = 2, dist[2] = 6. Push both.
+* Pop (1, 2). Mark node 1 visited. Relax: dist[2] = min(6, 2+1) = 3. dist[3] = 5. Push updated entries.
+* Pop (2, 3). Mark node 2 visited. Relax: dist[3] = min(5, 3+1) = 4. Push (3, 4).
+* Pop (3, 4). Mark node 3 visited. No outgoing edges. Done.
+* Final distances: [0, 2, 3, 4].
