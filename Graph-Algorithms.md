@@ -1,3 +1,177 @@
+# Prim's Algorithm
+A graph is a collection of nodes (vertices) connected by edges. Each edge can have a weight — a cost associated with traversing that connection. Think of cities connected by roads, where the weight represents distance or travel time.
+A spanning tree of a connected graph is a subset of edges that:
+
+* Connects all vertices (spans the entire graph)
+* Contains no cycles (it's a tree)
+* Uses exactly V - 1 edges for a graph with V vertices
+
+A Minimum Spanning Tree (MST) is a spanning tree where the total sum of edge weights is as small as possible. Real-world applications include:
+* Network design (laying cable, fiber, or pipes at minimum cost)
+* Cluster analysis in machine learning
+* Approximation algorithms for the Traveling Salesman Problem
+* Circuit board routing
+* Image segmentation
+
+## Algorithm Procedure
+
+Prim's Algorithm builds the MST by growing it one edge at a time from a starting vertex. At each step, it greedily picks the cheapest edge that connects a vertex already in the MST to a vertex not yet in the MST. Here is the algorithm step by step:
+
+* Start with any vertex. Mark it as "in the MST."
+* Look at all edges crossing the boundary between "in MST" vertices and "not in MST" vertices.
+* Pick the edge with the minimum weight.
+* Add that edge and its new vertex to the MST.
+* Repeat steps 2–4 until all vertices are in the MST.
+
+**Time Complexity:** O(V^2) with an adjacency matrix, or O(E log V) with a priority queue.
+
+```
+#import "Basic";
+
+// Represents the result of Prim's algorithm.
+// Each entry in 'parent' says which vertex is the parent of vertex i in the MST.
+// Each entry in 'key' stores the minimum edge weight to connect vertex i.
+MST_Result :: struct {
+    parent: [] int;   // parent[i] = parent of vertex i in the MST
+    key:    [] float; // key[i]    = weight of edge connecting i to its parent
+    total_cost: float;
+}
+
+// Find the vertex with the minimum key value that is not yet in the MST.
+min_key_vertex :: (key: [] float, in_mst: [] bool) -> int {
+    min_val := 999999.0;
+    min_idx := -1;
+
+    for i: 0..key.count - 1 {
+        if !in_mst[i] && key[i] < min_val {
+            min_val = key[i];
+            min_idx = i;
+        }
+    }
+
+    return min_idx;
+}
+
+// Prim's Algorithm.
+// graph: a V x V adjacency matrix where graph[i][j] is the edge weight between i and j.
+//        A value of 0 means no edge.
+// V:     number of vertices
+prim_mst :: (graph: [][] float, V: int) -> MST_Result {
+    // key[i] = minimum weight to connect vertex i to the growing MST
+    key := NewArray(V, float);
+
+    // parent[i] = which MST vertex connects to vertex i
+    parent := NewArray(V, int);
+
+    // in_mst[i] = true if vertex i is already part of the MST
+    in_mst := NewArray(V, bool);
+
+    // Initialize: all keys are infinity, no vertex is in MST
+    for i: 0..V - 1 {
+        key[i]    = 999999.0; // represents "infinity"
+        parent[i] = -1;
+        in_mst[i] = false;
+    }
+
+    // Start from vertex 0. Its key is 0 so it gets picked first.
+    key[0] = 0.0;
+
+    // We need to pick V vertices total
+    for step: 0..V - 1 {
+        // Pick the vertex not yet in MST with the smallest key
+        u := min_key_vertex(key, in_mst);
+        in_mst[u] = true;
+
+        // Update keys of adjacent vertices of u
+        for v: 0..V - 1 {
+            edge_weight := graph[u][v];
+
+            // Only consider: edges that exist (non-zero),
+            //                vertices not yet in MST,
+            //                and only if this edge is cheaper than what we know
+            if edge_weight > 0 && !in_mst[v] && edge_weight < key[v] {
+                key[v]    = edge_weight;
+                parent[v] = u;
+            }
+        }
+    }
+
+    // Compute total MST cost (skip vertex 0, it has no parent)
+    total := 0.0;
+    for i: 1..V - 1 {
+        total += key[i];
+    }
+
+    result: MST_Result;
+    result.parent     = parent;
+    result.key        = key;
+    result.total_cost = total;
+    return result;
+}
+
+// Print the MST edges and total cost.
+print_mst :: (result: MST_Result) {
+    print("Edge      Weight\n");
+    print("------------------\n");
+    for i: 1..result.parent.count - 1 {
+        print("% -- %    %\n", result.parent[i], i, result.key[i]);
+    }
+    print("\nTotal MST cost: %\n", result.total_cost);
+}
+
+main :: () {
+    // Example graph with 5 vertices.
+    // This is an adjacency matrix: graph[i][j] = weight of edge between i and j.
+    // 0 means no edge between those two vertices.
+    //
+    //       0    1    2    3    4
+    //   0 [ 0,   2,   0,   6,   0 ]
+    //   1 [ 2,   0,   3,   8,   5 ]
+    //   2 [ 0,   3,   0,   0,   7 ]
+    //   3 [ 6,   8,   0,   0,   9 ]
+    //   4 [ 0,   5,   7,   9,   0 ]
+
+    V :: 5;
+
+    // Build the adjacency matrix as a dynamic 2D array
+    graph: [V][V] float;
+
+    graph[0][1] = 2;  graph[1][0] = 2;
+    graph[0][3] = 6;  graph[3][0] = 6;
+    graph[1][2] = 3;  graph[2][1] = 3;
+    graph[1][3] = 8;  graph[3][1] = 8;
+    graph[1][4] = 5;  graph[4][1] = 5;
+    graph[2][4] = 7;  graph[4][2] = 7;
+    graph[3][4] = 9;  graph[4][3] = 9;
+
+    // Convert to slice-of-slices for the function
+    rows: [V] [] float;
+    for i: 0..V-1 {
+        rows[i].data  = *graph[i][0];
+        rows[i].count = V;
+    }
+
+    graph_view: [] [] float;
+    graph_view.data  = *rows[0];
+    graph_view.count = V;
+
+    result := prim_mst(graph_view, V);
+    print_mst(result);
+}
+
+```
+## Expected Output
+```
+Edge      Weight
+------------------
+0 -- 1    2
+1 -- 2    3
+0 -- 3    6
+1 -- 4    5
+
+Total MST cost: 16
+```
+
 # Kruskal's Algorithm
 
 Kruskal’s Algorithm is a greedy algorithm used to find a Minimum Spanning Tree (MST) of a connected, weighted, undirected graph. It was developed by Joseph Kruskal in 1956.
