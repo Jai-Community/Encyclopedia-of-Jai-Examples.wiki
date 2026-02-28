@@ -1,6 +1,21 @@
 # Kruskal's Algorithm
 
-Kruskal's algorithm finds a minimum spanning tree of an undirected edge-weighted graph.
+Kruskal’s Algorithm is a greedy algorithm used to find a Minimum Spanning Tree (MST) of a connected, weighted, undirected graph. It was developed by Joseph Kruskal in 1956.
+
+Given a graph with weighted edges where all vertices are connected, it finds a subset of edges that:
+* connects all vertices
+* has no cycles
+* Has the minimum possible total edge weight
+
+This subset is called a Minimum Spanning Tree.
+
+## Algorithm Procedure
+* Sort all edges in increasing order of weight.
+* Start with an empty graph (no edges).
+* Go through the sorted edges one by one:
+* If adding the edge does not create a cycle, add it.
+* If it does create a cycle → skip it.
+* Stop when you have V − 1 edges (where V = number of vertices).
 
 ```
 #import "Basic";
