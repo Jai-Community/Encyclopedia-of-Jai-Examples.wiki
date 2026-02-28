@@ -600,6 +600,84 @@ Let's trace through what happens when we call dijkstra(*g, 0):
 * Pop (3, 4). Mark node 3 visited. No outgoing edges. Done.
 * Final distances: [0, 2, 3, 4].
 
+# Bellman Ford Algorithm
+Bellman-Ford finds the shortest path from a single source vertex to all other vertices in a weighted graph. Unlike Dijkstra's algorithm, it handles negative edge weights correctly. It works by repeatedly "relaxing" every edge — checking if going through that edge gives a shorter path than what's currently known.
+The algorithm runs in O(V * E) time, where V is the number of vertices and E is the number of edges.
+It also detects negative-weight cycles: if after V-1 relaxation passes you can still relax an edge, a negative cycle exists.
+```
+#import "Basic";
+
+// Represents a directed edge from 'src' to 'dst' with a given weight.
+Edge :: struct {
+    src    : int;
+    dst    : int;
+    weight : int;
+}
+
+// Returns the shortest distances from 'source' to all vertices.
+// Returns an empty array if a negative cycle is detected.
+bellman_ford :: (num_vertices: int, edges: []Edge, source: int) -> [..]int, bool {
+    INF :: 1_000_000_000;
+
+    // Step 1: Initialize all distances to infinity, source to 0.
+    dist: [..]int;
+    for 0..num_vertices-1  array_add(*dist, INF);
+    dist[source] = 0;
+
+    // Step 2: Relax all edges (num_vertices - 1) times.
+    for pass: 1..num_vertices-1 {
+        for edge: edges {
+            if dist[edge.src] != INF && dist[edge.src] + edge.weight < dist[edge.dst] {
+                dist[edge.dst] = dist[edge.src] + edge.weight;
+            }
+        }
+    }
+
+    // Step 3: Check for negative-weight cycles.
+    // If we can still relax an edge, a negative cycle exists.
+    for edge: edges {
+        if dist[edge.src] != INF && dist[edge.src] + edge.weight < dist[edge.dst] {
+            print("Negative cycle detected!\n");
+            empty: [..]int;
+            return empty, false;
+        }
+    }
+
+    return dist, true;
+}
+
+main :: () {
+    // Graph with 5 vertices (0..4)
+    edges: [..]Edge;
+    array_add(*edges, .{src=0, dst=1, weight= 6});
+    array_add(*edges, .{src=0, dst=2, weight= 7});
+    array_add(*edges, .{src=1, dst=3, weight= 5});
+    array_add(*edges, .{src=2, dst=3, weight=-3});
+    array_add(*edges, .{src=3, dst=4, weight= 9});
+
+    dist, ok := bellman_ford(5, edges, source=0);
+
+    if ok {
+        for i: 0..dist.count-1 {
+            print("Distance from 0 to %: %\n", i, dist[i]);
+        }
+    }
+}
+```
+
+## Expected output:
+```
+Distance from 0 to 0: 0
+Distance from 0 to 1: 6
+Distance from 0 to 2: 7
+Distance from 0 to 3: 4
+Distance from 0 to 4: 13
+```
+## Implementation Notes
+* This implementation uses `INF :: 1_000_000_000` because adding to a constant such as `S64_MAX` would overflow. A large sentinel value like one billion works cleanly for typical graph problems.
+* The `INF` guard (`dist[edge.src] != INF`). Without this check, an unreachable vertex (still at INF) could produce integer overflow when you compute `INF + weight`. This guard ensures we only try to relax edges from vertices we've actually reached.
+* Relaxation loop runs V-1 times. The longest possible shortest path without a cycle visits at most V-1 edges. So after V-1 passes, all shortest paths are guaranteed to be found — if no negative cycle exists.
+* Negative cycle detection. The final loop is a V-th pass. Any edge that can still be relaxed after V-1 rounds must be part of a negative cycle (because a path through it would need to loop around indefinitely to keep decreasing).
 
 # Graph Coloring Algorithm
 Graph coloring assigns colors to each vertex in a graph such that no two adjacent vertices share the same color. This has practical applications in compiler register allocation, scheduling problems, and map coloring.
