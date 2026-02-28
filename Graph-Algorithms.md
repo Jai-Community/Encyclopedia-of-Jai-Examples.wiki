@@ -3,6 +3,7 @@ Graphs are one of the most important and unifying structures in computer science
 A graph consists of:
 * Vertices (nodes) -> entities
 * Edges -> relationships between entities
+
 Once you see that, you start noticing graphs everywhere.
 
 This article seeks to document how to write different graph algorithms in Jai.
