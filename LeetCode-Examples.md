@@ -631,6 +631,31 @@ has_path_sum :: (root: *TreeNode, target_sum: int) -> bool {
 }
 ```
 
+# Concatenation of Consecutive Binary Numbers
+**Problem:** Given an integer n, return the decimal value of the binary string formed by concatenating the binary representations of 1 to n in order, modulo 1_000_000_000 + 7.
+
+## Solution
+We concatenate the binary values together. If the binary string exceeds the 1_000_000_000 + 7 value, we do a modulus to keep the value from overflowing.
+```
+concatenated_binary :: (n: int) -> int {
+    value := 1;
+    shift := 1;
+    answer := 0;
+    while value <= n {
+        answer <<= shift;
+        answer |= value;
+        if answer >= 1000000007 {
+            answer %= 1000000007;
+        }
+        value += 1;
+        if(value & (value - 1)) == 0 {
+            shift += 1;
+        }
+    }
+    return answer;
+}
+```
+
 # Smallest Number with All Set Bits
 **Problem:** You are given a positive number `n`. Return the smallest number `x` greater than or equal to `n`, such that the binary representation of `x` contains only set bits.
 
