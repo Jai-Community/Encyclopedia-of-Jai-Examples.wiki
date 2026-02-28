@@ -202,7 +202,7 @@ Let's trace through what happens when we call dijkstra(*g, 0):
 * Final distances: [0, 2, 3, 4].
 
 
-# Graph Coloring Algorithm (Adjacency List)
+# Graph Coloring Algorithm
 Graph coloring assigns colors to each vertex in a graph such that no two adjacent vertices share the same color. This has practical applications in compiler register allocation, scheduling problems, and map coloring.
 This implementation uses a greedy graph coloring algorithm with an adjacency list represented as a dynamic array of dynamic arrays. Each vertex has a list of neighbors it is connected to.
 
