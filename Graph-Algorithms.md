@@ -665,7 +665,7 @@ main :: () {
 }
 ```
 
-## Expected output:
+## Expected output
 ```
 Distance from 0 to 0: 0
 Distance from 0 to 1: 6
