@@ -955,6 +955,34 @@ majority_element :: (nums: [] int) -> int {
 }
 ```
 
+# Majority Element II
+**Problem:** Given an integer array of size `n`, find all elements that appear more than `n/3` times.
+
+## Solution
+```
+majority_element :: (nums: [] int) -> [] int {
+    table: Table(int, int);
+    for n : nums {
+        value, newly_added := find_or_add(*table, n);
+        if !newly_added {
+            value.* += 1;
+        } else {
+            value.* = 1;
+        }
+    }
+
+    n_div_3 := nums.count / 3;
+    answer: [..] int;
+    for value, key: table {
+        if value > n_div_3 {
+            array_add(*answer, key);
+        }
+    }
+
+    return answer;
+}
+```
+
 # Bitwise AND of Numbers Range
 **Problem:** Given two integers `left` and `right` that represent the range `[left, right]`, return the bitwise AND of all numbers in this range, inclusive.
 
