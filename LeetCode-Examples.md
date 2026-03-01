@@ -117,7 +117,6 @@ Consider the number of unique elements in nums to be `k​​​​​​​​�
 
 The first k elements of nums should contain the unique numbers in sorted order. The remaining elements beyond index `k - 1` can be ignored.
 ## Solution
-TODO.
 ```
 remove_duplicates :: (nums: [] int) -> int {
     unique := 1;
@@ -132,6 +131,28 @@ remove_duplicates :: (nums: [] int) -> int {
         i += 1;
     }
     return unique;
+}
+```
+
+# Partitioning Into Minimum Number of Binary Numbers
+**Problem:** A decimal number is called deci-binary if each of its digits is either `0` or `1` without any leading zeros. For example, `101` and `1100` are deci-binary, while `112` and `3001` are not.
+
+Given a string n that represents a positive decimal integer, return the minimum number of positive deci-binary numbers needed so that they sum up to `n`.
+
+## Solution
+The minimum amount of partitions is equivalent to the largest digit in the string, so loop over the string and find the maximum digit.
+```
+min_partitions :: (n: string) -> int {
+    numbers := 0;
+    i := 0;
+    while i < n.count {
+        d := n[i] - #char "0";
+        if d > numbers {
+            numbers = d;
+        }
+        i += 1;
+    }
+    return numbers;
 }
 ```
 
