@@ -6,6 +6,208 @@ A graph consists of:
 
 This article seeks to document how to write different graph algorithms in Jai.
 
+# Graph Definition
+There are many valid definitions of a graph. In the next few examples, we will represent a graph as an adjacency list.
+```
+// ============================================================
+//  GRAPH DATA STRUCTURE: Adjacency List
+//
+//  - num_vertices: total vertex count
+//  - adj: a dynamic array where adj[u] is itself a dynamic
+//    array containing all neighbors of vertex u.
+// ============================================================
+
+Graph :: struct {
+    num_vertices: int;
+    adj: [..] [..] int;   // dynamic array of dynamic arrays
+}
+
+// Create a graph with n vertices and no edges.
+make_graph :: (n: int) -> Graph {
+    g: Graph;
+    g.num_vertices = n;
+    // Add n empty neighbor lists, one per vertex.
+    for 0..n-1 {
+        empty: [..] int;
+        array_add(*g.adj, empty);
+    }
+    return g;
+}
+
+// Add an undirected edge between u and v.
+add_edge :: (g: *Graph, u: int, v: int) {
+    array_add(*g.adj[u], v);
+    array_add(*g.adj[v], u);
+}
+
+// Add a directed edge from u to v.
+add_directed_edge :: (g: *Graph, u: int, v: int) {
+    array_add(*g.adj[u], v);
+}
+
+// Free all memory used by the graph.
+free_graph :: (g: *Graph) {
+    for i: 0..g.num_vertices-1 {
+        array_free(g.adj[i]);
+    }
+    array_free(g.adj);
+}
+
+// Helper: remove the first occurrence of val from a dynamic array.
+// Uses swap-with-last then decrement count (O(1), unordered remove).
+remove_from_list :: (list: *[..] int, val: int) {
+    for i: 0..list.count-1 {
+        if list.data[i] == val {
+            list.data[i] = list.data[list.count - 1];
+            list.count  -= 1;
+            return;
+        }
+    }
+}
+
+// Remove an undirected edge between u and v.
+// Used internally by Fleury's Algorithm.
+remove_edge :: (g: *Graph, u: int, v: int) {
+    remove_from_list(*g.adj[u], v);
+    remove_from_list(*g.adj[v], u);
+}
+```
+
+## Breath First Search
+Breath First Search explores all vertices reachable from 'start' level by level. Uses a queue (simulated with a dynamic array and a head index). Time: O(V + E).
+
+```
+bfs :: (g: *Graph, start: int) {
+    // visited[u] is true if vertex u has been seen.
+    visited := NewArray(g.num_vertices, bool);
+    defer array_free(visited);
+
+    // Use a dynamic array as a queue; 'head' is the front index.
+    queue: [..] int;
+    defer array_free(queue);
+
+    visited[start] = true;
+    array_add(*queue, start);
+
+    head := 0;
+    while head < queue.count {
+        u := queue[head];
+        head += 1;
+        print("BFS visited: %\n", u);
+
+        for v: g.adj[u] {
+            if !visited[v] {
+                visited[v] = true;
+                array_add(*queue, v);
+            }
+        }
+    }
+}
+```
+## Depth First Search
+Depth First Search explores as far as possible along each branch before backtracking. This depth first search is implemented recursively. Time: O(V + E).
+```
+dfs_helper :: (g: *Graph, u: int, visited: [] bool) {
+    visited[u] = true;
+    print("DFS visited: %\n", u);
+
+    for v: g.adj[u] {
+        if !visited[v] {
+            dfs_helper(g, v, visited);
+        }
+    }
+}
+
+dfs :: (g: *Graph, start: int) {
+    // [] bool is an array view — passing by value still lets
+    // us modify elements because it contains a pointer to the
+    // underlying data.
+    visited := NewArray(g.num_vertices, bool);
+    defer array_free(visited);
+    dfs_helper(g, start, visited);
+}
+```
+## Flood Fill
+Given a vertex color array, recolors the entire connected component of 'start' that shares old_color with new_color.
+```
+flood_fill :: (g: *Graph, colors: [] int, start: int, new_color: int) {
+    old_color := colors[start];
+    if old_color == new_color  return;  // nothing to do
+
+    queue: [..] int;
+    defer array_free(queue);
+
+    colors[start] = new_color;
+    array_add(*queue, start);
+
+    head := 0;
+    while head < queue.count {
+        u := queue[head];
+        head += 1;
+
+        for v: g.adj[u] {
+            if colors[v] == old_color {
+                colors[v] = new_color;
+                array_add(*queue, v);
+            }
+        }
+    }
+}
+```
+## Check for Bipartite Graph
+A graph is bipartite if its vertices can be split into two sets such that every edge connects a vertex in one set to a vertex in the other. Equivalently, a graph is bipartite if and only if it contains no odd-length cycle. Uses BFS 2-coloring. Handles disconnected graphs. Returns true if bipartite, false otherwise. Time: O(V + E).
+```
+is_bipartite :: (g: *Graph) -> bool {
+    // colors[u] = -1 means unvisited
+    // colors[u] =  0 or 1 is the BFS 2-coloring
+    colors := NewArray(g.num_vertices, int);
+    defer array_free(colors);
+    for i: 0..g.num_vertices-1  colors[i] = -1;
+
+    // Try BFS from every unvisited vertex (handles disconnected graphs).
+    for start: 0..g.num_vertices-1 {
+        if colors[start] != -1  continue;
+
+        queue: [..] int;
+        defer array_free(queue);
+
+        colors[start] = 0;
+        array_add(*queue, start);
+
+        head := 0;
+        while head < queue.count {
+            u := queue[head];
+            head += 1;
+
+            for v: g.adj[u] {
+                if colors[v] == -1 {
+                    // Assign the opposite color to the neighbor.
+                    colors[v] = 1 - colors[u];
+                    array_add(*queue, v);
+                } else if colors[v] == colors[u] {
+                    // Same color on both ends of an edge — not bipartite.
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+```
+
+## Clone Graph
+Creates a deep copy of the graph. The new graph has its own independent adjacency lists with the same edges. Time: O(V + E).
+```
+clone_graph :: (g: *Graph) -> Graph {
+    new_g := make_graph(g.num_vertices);
+    for u: 0..g.num_vertices-1 {
+        for v: g.adj[u] {
+            array_add(*new_g.adj[u], v);
+        }
+    }
+    return new_g;
+}
+```
 # Prim's Algorithm
 A graph is a collection of nodes (vertices) connected by edges. Each edge can have a weight — a cost associated with traversing that connection. Think of cities connected by roads, where the weight represents distance or travel time.
 A spanning tree of a connected graph is a subset of edges that:
