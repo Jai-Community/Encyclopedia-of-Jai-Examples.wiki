@@ -1793,6 +1793,55 @@ max_depth :: (root: *TreeNode) -> int {
 }
 ```
 
+# Find Kth Bit in Nth Binary String
+**Problem:** Given two positive integers `n` and `k`, the binary string `Sn` is formed as follows:
+* `S1 = "0"`
+* `Si = Si - 1 + "1" + reverse(invert(Si - 1))` for `i > 1`
+
+Where `+` denotes the concatenation operation, `reverse(x)` returns the reversed string `x`, and `invert(x)` inverts all the bits in `x` (0 changes to 1 and 1 changes to 0).
+
+For example, the first four strings in the above sequence are:
+```
+    S1 = "0"
+    S2 = "011"
+    S3 = "0111001"
+    S4 = "011100110110001"
+```
+Return the kth bit in Sn. It is guaranteed that k is valid for the given n.
+
+## Solution
+```
+invert :: (s: string) -> string {
+    for i : 0..s.count-1 {
+        s[i] ^= 1;
+    }
+    return s;
+}
+
+reverse :: (s: string) -> string {
+    i := 0;
+    j := s.count - 1;
+    while(i < j) {
+        s[i], s[j] = s[j], s[i];
+        i += 1;
+        j -= 1;
+    }
+    return s;
+}
+
+findKthBit :: (n: int, k: int) -> u8 {
+    s: string = "0";
+    i := 1;
+    while i < n {
+        s = join(s, "1", reverse(invert(s)));
+        i += 1;
+    }
+
+    k -= 1;
+    return s[k];
+}
+```
+
 # Trapping Rain Water
 **Problem:** Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.
 
