@@ -1277,7 +1277,7 @@ sum_four_divisors :: (nums: [] int) -> int {
 }
 ```
 
-## Validate Binary Search Tree
+# Validate Binary Search Tree
 **Problem:** Given the root of a binary tree, determine if it is a valid binary search tree (BST).
 
 A valid BST is defined as follows:
@@ -1285,6 +1285,8 @@ A valid BST is defined as follows:
 * The left subtree of a node contains only nodes with keys strictly less than the node's key.
 * The right subtree of a node contains only nodes with keys strictly greater than the node's key.
 * Both the left and right subtrees must also be binary search trees.
+
+## Solution
 
 ```
 TreeNode :: struct {
@@ -1339,6 +1341,41 @@ two_sum :: (nums: [] int, value: int) -> int, int {
     }
 
     return -1, -1;
+}
+```
+
+# Minimum Changes to Make Alternating Binary Strings
+**Problem:** You are given a string s consisting only of the characters `'0'` and `'1'`. In one operation, you can change any `'0'` to `'1'` or vice versa.
+
+The string is called alternating if no two adjacent characters are equal. For example, the string `"010"` is alternating, while the string `"0100"` is not.
+
+Return the minimum number of operations needed to make `s` alternating.
+
+## Solution
+```
+min_operations :: (s: string) -> int {
+    c: u8 = #char "0";
+    value1 := 0;
+    i := 0;
+    while i < s.count {
+        if s[i] != c {
+            value1 += 1;
+        }
+        c ^= 1;
+        i += 1;
+    }
+
+    value2 := 0;
+    c = #char "1";
+    i = 0;
+    while i < s.count {
+        if s[i] != c {
+            value2 += 1;
+        }
+        c ^= 1;
+        i += 1;
+    }
+    return min(value1, value2);
 }
 ```
 
