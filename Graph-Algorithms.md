@@ -208,6 +208,278 @@ clone_graph :: (g: *Graph) -> Graph {
     return new_g;
 }
 ```
+
+## Cycle Detection
+Use depth first search to find if a cycle exists in an undirected graph. Mark the nodes if they have been visited. If the graph node has already been visited, there is a cycle and return true. Time Complexity: O(V + E).
+
+```
+has_cycle_helper :: (g: *Graph, u: int, parent: int, visited: [] bool) -> bool {
+    visited[u] = true;
+
+    for v: g.adj[u] {
+        if !visited[v] {
+            if has_cycle_helper(g, v, u, visited)  return true;
+        } else if v != parent {
+            // Found a visited vertex that isn't where we came from.
+            return true;
+        }
+    }
+    return false;
+}
+
+has_cycle :: (g: *Graph) -> bool {
+    visited := NewArray(g.num_vertices, bool);
+    defer array_free(visited);
+
+    for u: 0..g.num_vertices-1 {
+        if !visited[u] {
+            if has_cycle_helper(g, u, -1, visited)  return true;
+        }
+    }
+    return false;
+}
+```
+
+## Fleury's Algorithm - Eulerian Path
+Fleury's Algorithm finds Eulerian Paths and Circuits by greedily walking edges, always preferring edges that are NOT bridges, where a bridge is an edge whose removal disconnects the graph. We detect bridges by counting reachable vertices before and after a temporary edge removal.
+
+Fleury's Algorithm functions consumes the graph, so pass a clone if you need the original preserved. Complexity Time: O(E * (V + E)) due to bridge checks inside the walk.
+```
+// Count vertices reachable from 'start' via BFS.
+count_reachable :: (g: *Graph, start: int) -> int {
+    visited := NewArray(g.num_vertices, bool);
+    defer array_free(visited);
+
+    queue: [..] int;
+    defer array_free(queue);
+
+    visited[start] = true;
+    array_add(*queue, start);
+    count := 0;
+
+    head := 0;
+    while head < queue.count {
+        u := queue[head];
+        head += 1;
+        count += 1;
+        for v: g.adj[u] {
+            if !visited[v] {
+                visited[v] = true;
+                array_add(*queue, v);
+            }
+        }
+    }
+    return count;
+}
+
+// Returns true if removing edge (u,v) would disconnect the graph.
+is_bridge :: (g: *Graph, u: int, v: int) -> bool {
+    before := count_reachable(g, u);
+    remove_edge(g, u, v);
+    after := count_reachable(g, u);
+    add_edge(g, u, v);     // restore the edge
+    return after < before;
+}
+
+// Find any vertex with at least one edge remaining.
+find_vertex_with_edges :: (g: *Graph) -> int {
+    for u: 0..g.num_vertices-1 {
+        if g.adj[u].count > 0  return u;
+    }
+    return -1;
+}
+
+// Count vertices in the graph that have odd degree.
+count_odd_degree_vertices :: (g: *Graph) -> int {
+    count := 0;
+    for u: 0..g.num_vertices-1 {
+        if g.adj[u].count % 2 == 1  count += 1;
+    }
+    return count;
+}
+
+// Internal core of Fleury's: walk edges from 'start', building a path.
+fleury_walk :: (g: *Graph, start: int) -> [..] int {
+    path: [..] int;
+    array_add(*path, start);
+
+    current := start;
+    while g.adj[current].count > 0 {
+        chosen := -1;
+
+        // Prefer a non-bridge edge. Only take a bridge if it's the only option.
+        for v: g.adj[current] {
+            if g.adj[current].count == 1 || !is_bridge(g, current, v) {
+                chosen = v;
+                break;
+            }
+        }
+
+        // Fallback: if all edges are bridges, take the first one.
+        if chosen == -1  chosen = g.adj[current][0];
+
+        array_add(*path, chosen);
+        remove_edge(g, current, chosen);
+        current = chosen;
+    }
+
+    return path;
+}
+
+fleury_eulerian_path :: (g: *Graph) {
+    odd_count := 0;
+    start     := -1;
+
+    for u: 0..g.num_vertices-1 {
+        if g.adj[u].count % 2 == 1 {
+            odd_count += 1;
+            start = u;  // will end up as one of the two odd-degree vertices
+        }
+    }
+
+    if odd_count != 0 && odd_count != 2 {
+        print("No Eulerian Path exists (need 0 or 2 odd-degree vertices, found %).\n",
+              odd_count);
+        return;
+    }
+
+    // If 0 odd-degree vertices, any vertex with edges is fine.
+    if odd_count == 0  start = find_vertex_with_edges(g);
+
+    if start == -1 {
+        print("Graph has no edges.\n");
+        return;
+    }
+
+    path := fleury_walk(g, start);
+    defer array_free(path);
+
+    print("Eulerian Path: ");
+    for i: 0..path.count-1 {
+        print("%", path[i]);
+        if i < path.count - 1  print(" -> ");
+    }
+    print("\n");
+}
+```
+## Fleury's Algorithm - Eulerian Circuit
+An Eulerian Circuit is an Eulerian Path that starts and ends at the same vertex.
+
+Conditions for existence (undirected graph):
+* The graph must be connected (ignoring isolated vertices).
+* Every vertex must have even degree.
+
+Time: O(E * (V + E)) due to bridge checks inside the walk.
+
+```
+// Count vertices reachable from 'start' via BFS.
+count_reachable :: (g: *Graph, start: int) -> int {
+    visited := NewArray(g.num_vertices, bool);
+    defer array_free(visited);
+
+    queue: [..] int;
+    defer array_free(queue);
+
+    visited[start] = true;
+    array_add(*queue, start);
+    count := 0;
+
+    head := 0;
+    while head < queue.count {
+        u := queue[head];
+        head += 1;
+        count += 1;
+        for v: g.adj[u] {
+            if !visited[v] {
+                visited[v] = true;
+                array_add(*queue, v);
+            }
+        }
+    }
+    return count;
+}
+
+// Returns true if removing edge (u,v) would disconnect the graph.
+is_bridge :: (g: *Graph, u: int, v: int) -> bool {
+    before := count_reachable(g, u);
+    remove_edge(g, u, v);
+    after := count_reachable(g, u);
+    add_edge(g, u, v);     // restore the edge
+    return after < before;
+}
+
+// Find any vertex with at least one edge remaining.
+find_vertex_with_edges :: (g: *Graph) -> int {
+    for u: 0..g.num_vertices-1 {
+        if g.adj[u].count > 0  return u;
+    }
+    return -1;
+}
+
+// Count vertices in the graph that have odd degree.
+count_odd_degree_vertices :: (g: *Graph) -> int {
+    count := 0;
+    for u: 0..g.num_vertices-1 {
+        if g.adj[u].count % 2 == 1  count += 1;
+    }
+    return count;
+}
+
+// Internal core of Fleury's: walk edges from 'start', building a path.
+fleury_walk :: (g: *Graph, start: int) -> [..] int {
+    path: [..] int;
+    array_add(*path, start);
+
+    current := start;
+    while g.adj[current].count > 0 {
+        chosen := -1;
+
+        // Prefer a non-bridge edge. Only take a bridge if it's the only option.
+        for v: g.adj[current] {
+            if g.adj[current].count == 1 || !is_bridge(g, current, v) {
+                chosen = v;
+                break;
+            }
+        }
+
+        // Fallback: if all edges are bridges, take the first one.
+        if chosen == -1  chosen = g.adj[current][0];
+
+        array_add(*path, chosen);
+        remove_edge(g, current, chosen);
+        current = chosen;
+    }
+
+    return path;
+}
+
+fleury_eulerian_circuit :: (g: *Graph) {
+    for u: 0..g.num_vertices-1 {
+        if g.adj[u].count % 2 == 1 {
+            print("No Eulerian Circuit exists (vertex % has odd degree).\n", u);
+            return;
+        }
+    }
+
+    start := find_vertex_with_edges(g);
+    if start == -1 {
+        print("Graph has no edges.\n");
+        return;
+    }
+
+    path := fleury_walk(g, start);
+    defer array_free(path);
+
+    print("Eulerian Circuit: ");
+    for i: 0..path.count-1 {
+        print("%", path[i]);
+        if i < path.count - 1  print(" -> ");
+    }
+    print("\n");
+}
+```
+
+
 # Prim's Algorithm
 A graph is a collection of nodes (vertices) connected by edges. Each edge can have a weight — a cost associated with traversing that connection. Think of cities connected by roads, where the weight represents distance or travel time.
 A spanning tree of a connected graph is a subset of edges that:
