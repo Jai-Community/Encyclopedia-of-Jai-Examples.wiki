@@ -3,7 +3,7 @@
 ```
 Object :: struct {
     x: int;
-    // ❌ WRONG - this is a regular function, not a member function. there is no concept of 'this'
+    // ❌ WRONG - this is a regular function, not a member function. there is no concept of this/self
     set_x :: (x: int) {
         self.x = x;
     }
