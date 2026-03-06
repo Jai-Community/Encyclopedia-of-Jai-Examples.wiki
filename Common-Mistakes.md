@@ -208,3 +208,21 @@ add_generic :: (a: $T, b: T) -> T {
     return a + b;  // Used with many different types
 }
 ```
+
+## Cannot Jump in Assembly
+**Problem:** Attempting to use the `jmp` instruction in an `#asm` block.
+```
+#asm {
+   // ❌ WRONG - Cannot use labels and jmp in assembly language.
+   label:
+   //
+   jmp label;
+}
+```
+**Solution:** Use the structured looping mechanisms to perform branching behavior.
+```
+// ✅ CORRECT - 
+while true {
+
+}
+```
