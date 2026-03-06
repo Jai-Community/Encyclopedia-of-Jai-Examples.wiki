@@ -1,0 +1,202 @@
+## Unsigned Signed Type Mismatch
+
+**Problem:** Jai does not allow implicit unsigned to signed type conversion.
+
+```jai
+// ❌ WRONG - Confusing comparison
+a: s32 = -1;
+b: u32 = 1;
+if a < b {
+    print("This might not print when you expect!\n");
+}
+```
+
+**Solution:** Be explicit about conversions and comparisons.
+
+```jai
+// ✅ CORRECT - Explicit handling
+a: s32 = -1;
+b: u32 = 1;
+if a < 0 || cast(u32) a < b {
+    print("Clear intent\n");
+}
+```
+## Dangling Pointers After Scope
+**Problem:** Returning pointers to stack-allocated memory.
+
+```jai
+// ❌ WRONG - Dangling pointer!
+create_vector :: () -> *Vector3 {
+    v: Vector3;
+    v.x = 1.0;
+    v.y = 2.0;
+    v.z = 3.0;
+    return *v;  // DANGER! v goes out of scope
+}
+```
+
+**Solution:** Allocate on heap or return by value.
+
+```jai
+// ✅ CORRECT - Return by value
+create_vector :: () -> Vector3 {
+    v: Vector3;
+    v.x = 1.0;
+    v.y = 2.0;
+    v.z = 3.0;
+    return v;  // Safe, copies the value
+}
+
+// Or allocate on heap
+create_vector_heap :: () -> *Vector3 {
+    v := New(Vector3);  // Heap allocation
+    v.x = 1.0;
+    v.y = 2.0;
+    v.z = 3.0;
+    return v;  // Safe, but caller must free
+}
+```
+
+## Double Free
+
+**Problem:** Freeing the same memory twice.
+
+```jai
+// ❌ WRONG - Double free
+data := alloc(size_of(MyStruct));
+// ... use data ...
+free(data);
+// ... later ...
+free(data);  // CRASH! Already freed
+```
+
+**Solution:** Free the memory only once.
+
+```jai
+// ✅ CORRECT
+data := alloc(size_of(MyStruct));
+// ... use data ...
+free(data);
+```
+
+## Forgetting to Free Dynamic Arrays
+
+**Problem:** Dynamic arrays need explicit cleanup.
+
+```jai
+// ❌ WRONG - Memory leak
+process_data :: () {
+    items: [..] int;
+    array_add(*items, 1);
+    array_add(*items, 2);
+    array_add(*items, 3);
+    // Function ends - memory leaked!
+}
+```
+
+**Solution:** Always free dynamic arrays or use defer.
+
+```jai
+// ✅ CORRECT
+process_data :: () {
+    items: [..] int;
+    defer array_free(items);  // Cleanup guaranteed
+    
+    array_add(*items, 1);
+    array_add(*items, 2);
+    array_add(*items, 3);
+}
+```
+
+## String Concatenation in Loops
+
+**Problem:** Repeatedly reallocating strings.
+
+```jai
+// ❌ WRONG - Quadratic complexity
+build_message :: (items: [] string) -> string {
+    result := "";
+    for item: items {
+        result = sprint("%% ", result, item);  // Reallocates every time!
+    }
+    return result;
+}
+```
+
+**Solution:** Use String_Builder.
+
+```jai
+// ✅ CORRECT - Linear complexity
+build_message :: (items: [] string) -> string {
+    builder: String_Builder;
+    defer free_buffers(*builder);
+    
+    for item: items {
+        append(*builder, item);
+        append(*builder, " ");
+    }
+    
+    return builder_to_string(*builder);
+}
+```
+
+## Premature Bounds Checking Removal
+
+**Problem:** Using unchecked array access without verification.
+
+```jai
+// ❌ WRONG - Dangerous assumption
+process :: (data: [] int, index: int) {
+    value := data[index];  // What if index is out of bounds?
+    // Process value
+}
+```
+
+**Solution:** Check bounds or document assumptions clearly.
+
+```jai
+// ✅ CORRECT - Explicit bounds check
+process :: (data: [] int, index: int) {
+    if index < 0 || index >= data.count {
+        log_error("Index out of bounds: %", index);
+        return;
+    }
+    
+    value := data[index];
+    // Process value
+}
+
+// Or use assertions for debug builds
+process :: (data: [] int, index: int) {
+    assert(index >= 0 && index < data.count, "Index out of bounds");
+    value := data[index];
+}
+```
+
+## Unnecessary Polymorphic Dispatch
+
+**Problem:** Using $T polymorphism when concrete types would suffice.
+
+```jai
+// ❌ WRONG - Unnecessary generic overhead
+add :: (a: $T, b: T) -> T {
+    return a + b;
+}
+
+// Used only with floats
+result := add(1.0, 2.0);  // Creates specialized version unnecessarily
+```
+
+**Solution:** Use concrete types when the set of types is known and small.
+
+```jai
+// ✅ CORRECT - Simple and direct
+add :: (a: float, b: float) -> float {
+    return a + b;
+}
+
+// Only use polymorphism when truly needed
+add_generic :: (a: $T, b: T) -> T {
+    return a + b;  // Used with many different types
+}
+```
