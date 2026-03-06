@@ -226,3 +226,27 @@ while true {
 
 }
 ```
+
+## Assembly AVX2 cannot be Referenced
+**Problem:** Attempting to use the by-reference / by-value distinction so that the compiler can optimize some moves such that they can be avoided during code generation. However, only 128-bit xmm registers are supported. Due to LLVM complexity issues, ymm registers (256-bit SIMD registers) and zmm registers (512-bit SIMD registers) are NOT supported.
+```jai
+add :: (a: [8] float, b: [8] float) -> [8] float {
+  // ❌ WRONG - Only 128-bit registers are supported.
+  result := a;
+  #asm AVX2 {
+    addps.256 result, b;
+  }
+  return result;
+}
+```
+
+**Solution:** Use 128-bit xmm registers, since those are only registers supported by the compiler.
+```jai
+add :: (a: [4] float, b: [4] float) -> [4] float {
+  result := a;
+  #asm {
+    addps.128 result, b;
+  }
+  return result;
+}
+```
