@@ -221,7 +221,7 @@ add_generic :: (a: $T, b: T) -> T {
 ```
 **Solution:** Use the structured looping mechanisms to perform branching behavior.
 ```jai
-// ✅ CORRECT - 
+// ✅ CORRECT - use the while loop to expression branching
 while true {
 
 }
@@ -243,6 +243,7 @@ add :: (a: [8] float, b: [8] float) -> [8] float {
 **Solution:** Use 128-bit xmm registers, since those are only registers supported by the compiler.
 ```jai
 add :: (a: [4] float, b: [4] float) -> [4] float {
+  // ✅ CORRECT - use 128-bit xmm registers
   result := a;
   #asm {
     addps.128 result, b;
