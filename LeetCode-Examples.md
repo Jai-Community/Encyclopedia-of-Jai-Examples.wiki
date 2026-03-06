@@ -213,6 +213,35 @@ reverse :: (x: int) -> int {
 }
 ```
 
+# Check if Binary String Has At Most One Segment of Ones
+Given a binary string `s` ​​​​​without leading zeros, return true​​​ if `s` contains at most one contiguous segment of ones. Otherwise, return false.
+
+## Solution
+
+```
+check_ones_segment :: (s: string) -> bool {
+    i := 0;
+    while i < s.count {
+        if s[i] == #char "0" {
+            i += 1;
+            break;
+        }
+        i += 1;
+    }
+
+    while i < s.count {
+        if s[i] == #char "1" {
+            return false;
+        }
+        i += 1;
+    }
+
+    return true;
+}
+```
+
+
+
 # Ugly Number
 **Problem:** An ugly number is a positive integer which does not have a prime factor other than 2, 3, and 5. Given an integer n, return true if n is an ugly number.
 
