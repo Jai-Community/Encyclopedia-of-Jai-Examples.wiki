@@ -20,6 +20,14 @@ b: u32 = 1;
 if a < 0 || cast(u32) a < b {
     print("Clear intent\n");
 }
+
+// Or make sure the types match
+a: s32 = -1;
+b: s32 = 1;
+if a < b {
+    print("Clear intent\n");
+}
+
 ```
 ## Dangling Pointers After Scope
 **Problem:** Returning pointers to stack-allocated memory.
