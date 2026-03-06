@@ -65,6 +65,31 @@ create_vector_heap :: () -> *Vector3 {
 }
 ```
 
+## Implicit Type Conversions
+
+**Problem:** Check the numerical bounds of the integer before casting. Be aware of the ranges of the integers.
+
+```jai
+// ❌ WRONG - s64 is bigger than s32
+x: s64 = 1000000000000;
+y: s32 = x;
+print("y = %\n", y);
+```
+
+**Solution:** Use explicit casts and be aware of ranges.
+```jai
+// ✅ CORRECT - Explicit cast with awareness
+x: s64 = 1000000000000;
+y: s32 = cast(s32) x;  // Still truncates, but explicit
+// Better: Check range first
+if x >= S32_MIN && x <= S32_MAX {
+    y: s32 = cast(s32) x;
+} else {
+    // Handle error
+}
+```
+
+
 ## Double Free
 
 **Problem:** Freeing the same memory twice.
