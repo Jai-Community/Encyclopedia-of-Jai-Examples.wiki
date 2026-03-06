@@ -1,3 +1,26 @@
+## No Member Functions
+**Problem:** In Jai, functions do not "belong" to particular objects.
+```
+Object :: struct {
+    x: int;
+    // ❌ WRONG - this is a regular function, not a member function. there is no concept of 'this'
+    set_x :: (x: int) {
+        self.x = x;
+    }
+}
+```
+
+**Solution:** Add a parameter that points to the struct that you want to modify.
+```
+Object :: struct {
+    x: int;
+}
+
+set_x :: (self: *Object, x: int) {
+    self.x = x;
+}
+```
+
 ## Unsigned Signed Type Mismatch
 
 **Problem:** Jai is stricter than C and does not allow implicit unsigned to signed type conversion.
