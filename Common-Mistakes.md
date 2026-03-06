@@ -1,6 +1,6 @@
 ## Unsigned Signed Type Mismatch
 
-**Problem:** Jai does not allow implicit unsigned to signed type conversion.
+**Problem:** Jai is stricter than C and does not allow implicit unsigned to signed type conversion.
 
 ```jai
 // ❌ WRONG - Confusing comparison
