@@ -10,12 +10,13 @@ Object :: struct {
 }
 ```
 
-**Solution:** Add a parameter that points to the struct that you want to modify.
+**Solution:** Add a parameter that points to the struct that you want to modify. Use a regular function.
 ```
 Object :: struct {
     x: int;
 }
 
+// ✅ CORRECT - regular function
 set_x :: (self: *Object, x: int) {
     self.x = x;
 }
