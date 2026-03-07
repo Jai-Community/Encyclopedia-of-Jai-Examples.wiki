@@ -428,3 +428,167 @@ free_tree :: (root: *Tree) {
     free(root);
 }
 ```
+
+# Trie
+
+A Trie (pronounced "try", from retrieval) is a tree where each edge represents a character. Words are formed by following a path from the root to a node marked as a word-end. It is ideal for prefix searches, autocomplete, and dictionary lookups.
+Structure
+
+Each node holds an array of child pointers (one per possible character) and an is_end flag marking whether that position completes a valid word.
+
+## Structure
+
+Each node holds an array of child pointers (one per possible character) and an is_end flag marking whether that position completes a valid word.
+
+```
+// Words: "cat", "car", "card", "care", "bat"
+//
+//        root
+//       /    \
+//      c      b
+//      |      |
+//      a      a
+//     / \     |
+//    t*  r*   t*
+//        |
+//       / \
+//      d*  e*
+//
+// * = is_end marker (valid word terminates here)
+```
+
+## When to use a Trie vs Hash Map
+Use a Trie when you need prefix queries ("find all words starting with 'pre'"), autocomplete, or spell checking. A hash map is simpler and faster for pure exact-match lookups but cannot answer prefix queries efficiently.
+
+## Node Definition
+The Trie is defined as set of children `*Trie_Node` and a `is_end` boolean value to mark whether that position completes a valid word.
+
+```jai
+ALPHABET_SIZE :: 26;  // a-z only for simplicity
+
+Trie_Node :: struct {
+    children : [ALPHABET_SIZE]*Trie_Node;
+    is_end   : bool;
+}
+
+Trie :: struct {
+    root : *Trie_Node;
+}
+```
+
+## Initialize and Destroy
+
+This function initializes and frees the Trie Nodes.
+
+```jai
+trie_init :: (t: *Trie) {
+    t.root = New(Trie_Node);  // zeroed: all children null, is_end false
+}
+
+node_free :: (node: *Trie_Node) {
+    if !node  return;
+    for node.children  node_free(it);  // recurse into children
+    free(node);
+}
+
+trie_destroy :: (t: *Trie) {
+    node_free(t.root);
+    t.root = null;
+}
+```
+
+## Contains
+
+This function determines whether a particular word exists in the Trie.
+
+```
+trie_contains :: (t: *Trie, word: string) -> bool {
+    node := t.root;
+
+    for ch: word {
+        index := cast(int) ch - cast(int) #char "a";
+        if !node.children[index]  return false; // path doesn't exist
+        node = node.children[index];
+    }
+
+    return node.is_end;  // only true if word actually ends here
+}
+```
+
+## Starts With (Prefix Search)
+
+This function determines whether a particular prefix exists within the trie.
+
+```
+trie_starts_with :: (t: *Trie, prefix: string) -> bool {
+    node := t.root;
+
+    for ch: prefix {
+        index := cast(int) ch - cast(int) #char "a";
+        if !node.children[index]  return false;
+        node = node.children[index];
+    }
+
+    return true;  // reached end of prefix — it exists as a path
+}
+```
+
+## Collect All Words with Prefix
+
+This function finds all words containing a particular prefix.
+
+```
+collect_words :: (node: *Trie_Node, prefix: string, results: *[..]string) {
+    if !node  return;
+    if node.is_end  array_add(results, copy_string(prefix));
+
+    for i: 0..ALPHABET_SIZE-1 {
+        if node.children[i] {
+            ch := cast(u8) (cast(int) #char "a" + i);
+            collect_words(node.children[i], join(prefix, string.{1, *ch}), results);
+        }
+    }
+}
+
+trie_words_with_prefix :: (t: *Trie, prefix: string) -> [..]string {
+    results : [..]string;
+    node := t.root;
+
+    for ch: prefix {
+        index := cast(int) ch - cast(int) #char "a";
+        if !node.children[index]  return results; // no match
+        node = node.children[index];
+    }
+
+    collect_words(node, prefix, *results);
+    return results;
+}
+```
+
+## Example Usage
+
+This example program demonstrates the functionality of the Trie.
+
+```
+main :: () {
+    t : Trie;
+    trie_init(*t);
+    defer trie_destroy(*t);  // auto-cleanup when main returns
+
+    trie_insert(*t, "cat");
+    trie_insert(*t, "car");
+    trie_insert(*t, "card");
+    trie_insert(*t, "care");
+    trie_insert(*t, "bat");
+
+    print("contains 'car':  %\n", trie_contains(*t, "car"));    // true
+    print("contains 'ca':   %\n", trie_contains(*t, "ca"));     // false
+    print("starts_with 'ca':%\n", trie_starts_with(*t, "ca")); // true
+
+    matches := trie_words_with_prefix(*t, "ca");
+    for matches  print("  %\n", it); // cat, car, card, care
+}
+
+#import "Basic";
+#import "String";
+```
