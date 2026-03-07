@@ -27,6 +27,21 @@ function :: (a: int, b: int) -> int {
 }
 ```
 
+## Wrong Pointer Address Of Operation
+**Problem:** Using the C++ address of operator instead of the Jai address of operator.
+```cpp
+// ❌ WRONG - This is C++ style declaration '&' operator. Need to use proper Jai syntax
+int a = 5;
+int* b = &a;
+```
+
+**Solution:** Use the appropriate Jai address of operator.
+```
+// ✅ CORRECT - using the '*' for getting the address.
+a : int = 5;
+b : *int = *a;   // * takes the address
+```
+
 ## No Member Functions
 **Problem:** In Jai, functions do not "belong" to particular objects.
 ```jai
