@@ -1,6 +1,6 @@
 # Basic Add Function
 This basic add function demonstrates how to add using assembly language. This add function is a didactic example meant to demonstrate how to use assembly at a basic level.
-```
+```jai
 add :: (a: int, b: int) -> int {
     #asm {
        add a, b;
@@ -12,7 +12,7 @@ add :: (a: int, b: int) -> int {
 # Basic Sub Function
 This basic add function demonstrates how to subtract using assembly language. This sub function is a didactic example meant to demonstrate how to use assembly at a basic level.
 
-```
+```jai
 sub :: (a: int, b: int) -> int {
     #asm {
        sub a, b;
@@ -25,7 +25,7 @@ sub :: (a: int, b: int) -> int {
 
 Multiplying two numbers using the `imul` is more complex compared with the basic add. `imul` places the product of the two integers in either the `RAX` or `RDX` registers depending on how it is called. To specify which variable name represents a particular register, we can take advantage of 'pinning'. We pin variables `a` and `b` to the registers `RAX` and `RDX` respectively.
 
-```
+```jai
 mul :: (a: int, b: int) -> int {
     #asm {
         a === a; // a = RAX register
@@ -40,7 +40,7 @@ mul :: (a: int, b: int) -> int {
 
 Dividing two numbers using the `idiv` is more complex compared with the basic add. `idiv` places the division of the two integers in either the `RAX` or `RDX` registers depending on how it is called. To specify which variable name represents a particular register, we can take advantage of 'pinning'. We pin variable `a` to the registers `RAX` and declare a dummy `rdx` set to zero and pin it to `RDX`. We perform the division and return the return in `a`, in accordance with the `idiv` x86-64 assembly instruction behavior.
 
-```
+```jai
 div :: (a: int, b: int) -> int {
     #asm {
         rdx: gpr === d;
@@ -55,7 +55,7 @@ div :: (a: int, b: int) -> int {
 # Paddb
 This code uses `paddb` SSE assembly instruction to add 16 element u8 arrays in parallel.
 
-```
+```jai
 paddb :: (a: [16] u8, b: [16] u8) -> [16] u8 {
     c := a;
     #asm {
@@ -68,7 +68,7 @@ paddb :: (a: [16] u8, b: [16] u8) -> [16] u8 {
 # Paddw
 This code uses `paddw` SSE assembly instruction to add 8 element u16 arrays in parallel.
 
-```
+```jai
 paddw :: (a: [8] u16, b: [8] u16) -> [8] u16 {
     c := a;
     #asm {
@@ -80,7 +80,7 @@ paddw :: (a: [8] u16, b: [8] u16) -> [8] u16 {
 
 # Paddd
 This code uses `paddd` SSE assembly instruction to add 4 element u32 arrays in parallel.
-```
+```jai
 paddd :: (a: [4] u32, b: [4] u32) -> [4] u32 {
     c := a;
     #asm {
@@ -94,7 +94,7 @@ paddd :: (a: [4] u32, b: [4] u32) -> [4] u32 {
 # Addps
 This code uses `addps` assembly instruction to add 4 element float arrays in parallel.
 
-```
+```jai
 movps :: (a: [4] float, b: [4] float) -> [4] float {
     c: [4] float;
     pointer_a := a.data;
@@ -117,7 +117,7 @@ movps :: (a: [4] float, b: [4] float) -> [4] float {
 
 Here is another way to write the same function. The inline assembly has a by-reference / by-value distinction (like high level code) as well as allowing by-value moves of structs into and out of vector registers. The goal here is to let the compiler manage some moves such that they can be avoided during code gen. This let's you drop single `#asm` instructions in small composable functions that will be properly collapsed by LLVM (release mode).
 
-```
+```jai
 addps :: (a: [4] float, b: [4] float) -> [4] float {
     c := a;
     #asm {
@@ -131,7 +131,7 @@ addps :: (a: [4] float, b: [4] float) -> [4] float {
 
 This code example makes use of the `cmovle` assembly instruction to compare two 64-bit integer values and return the minimum between integer variables `a` and `b`. This code can be useful to reduce branch prediction misses.
 
-```
+```jai
 min :: (a: int, b: int) -> int {
     ret: int;
     #asm {
@@ -147,7 +147,7 @@ min :: (a: int, b: int) -> int {
 # Max using cmovge
 
 This code example makes use of the `cmovge` assembly instruction to compare two 64-bit integer values and return the maximum between integer variables `a` and `b`. This code can be useful to reduce branch prediction misses.
-```
+```jai
 max :: (a: int, b: int) -> int {
     ret: int;
     #asm {
@@ -161,7 +161,7 @@ max :: (a: int, b: int) -> int {
 
 # Abs with cmovs
 This code example makes use of the `cmovs` assembly instruction to compare a value with its negation and return the absolute value of a particular integer number. This code can be useful to reduce branch prediction misses.
-```
+```jai
 abs :: (a: int) -> int {
     ret: int;
     #asm {
@@ -178,7 +178,7 @@ abs :: (a: int) -> int {
 In the following example below, we have a high level language code. We translate it into a low level assembly language code in order to elaborate on how to read/write from address in assembly language.
 
 This is the high level language example. The piece of code adds 10 to each individual element of the array.
-```
+```jai
 high_level_code :: () {
 
     array := int.[1,2,3,4];
@@ -191,7 +191,7 @@ high_level_code :: () {
 }
 ```
 This is the low level assembly language example. The piece of code adds 10 to each individual element of the array, producing the same exact output as the previous example. However, this assembly language example makes use of read/write memory from addresses and uses assembly language directly as opposed to compiling high level language into assembly.
-```
+```jai
 assembly_language_code :: () {
 
     array := int.[1,2,3,4];
@@ -220,7 +220,7 @@ One can use the CPU builtin assembly language instruction `popcount` to speedup 
 
 This code example utilizes the x86-64 assembly language to do a popcount on a `u8`.
 
-```
+```jai
 popcount_u8 :: (value: u8) -> int {
     result: int;
     #asm {
@@ -235,7 +235,7 @@ popcount_u8 :: (value: u8) -> int {
 ## Popcount u16
 
 This code example utilizes the x86-64 assembly language to do a popcount on a `u16`.
-```
+```jai
 popcount_u16 :: (value: u16) -> int {
     result: int;
     #asm {
@@ -249,7 +249,7 @@ popcount_u16 :: (value: u16) -> int {
 
 This code example utilizes the x86-64 assembly language to do a popcount on a `u32`.
 
-```
+```jai
 popcount_u32 :: (value: u32) -> int {
     result: int;
     #asm {
@@ -263,7 +263,7 @@ popcount_u32 :: (value: u32) -> int {
 
 This code example utilizes the x86-64 assembly language to do a popcount on a `u64`.
 
-```
+```jai
 popcount_u64 :: (value: u64) -> int {
     result: int;
     #asm {
@@ -277,7 +277,7 @@ popcount_u64 :: (value: u64) -> int {
 
 One can combine `popcount_u8`, `popcount_u16`, `popcount_u32`, and `popcount_u64` together into one single polymorphic `popcount` function which handles all cases in one polymorphic function. This reduces redundant code across all integer data types.
 
-```
+```jai
 popcount :: (value: $T) -> int {
     result: int;
     assert(CPU == .X64);
@@ -302,7 +302,7 @@ One can use `bwap` assembly instruction to swap the bytes of an integer.
 
 ## Byte Swap 32
 This code example utilizes the x86-64 assembly language to do a `bswap` on a `u32`.
-```
+```jai
 byte_swap_u32 :: (value: u32) -> u32 {
     #asm {
         bswap.32 value;
@@ -313,7 +313,7 @@ byte_swap_u32 :: (value: u32) -> u32 {
 
 ## Byte Swap 64
 This code example utilizes the x86-64 assembly language to do a `bswap` on a `u64`.
-```
+```jai
 byte_swap_u64 :: (value: u64) -> u64 {
     #asm {
         bswap.64 value;
@@ -328,7 +328,7 @@ One can use the CPU builtin assembly language instruction `bsf` to speedup the c
 
 ## Bit Scan Forward u8
 This code example utilizes the x86-64 assembly language to do a bit scan forward on a `u8`.
-```
+```jai
 bit_scan_forward_u8 :: (number: u8) -> int {
     result: int;
     #asm {
@@ -342,7 +342,7 @@ bit_scan_forward_u8 :: (number: u8) -> int {
 
 ## Bit Scan Forward u16
 This code example utilizes the x86-64 assembly language to do a bit scan forward on a `u16`.
-```
+```jai
 bit_scan_forward_u16 :: (number: u16) -> int {
     result: int;
     #asm {
@@ -354,7 +354,7 @@ bit_scan_forward_u16 :: (number: u16) -> int {
 
 ## Bit Scan Forward u32
 This code example utilizes the x86-64 assembly language to do a bit scan forward on a `u32`.
-```
+```jai
 bit_scan_forward_u32 :: (number: u32) -> int {
     result: int;
     #asm {
@@ -367,7 +367,7 @@ bit_scan_forward_u32 :: (number: u32) -> int {
 
 ## Bit Scan Forward u64
 This code example utilizes the x86-64 assembly language to do a bit scan forward on a `u64`.
-```
+```jai
 bit_scan_forward_u64 :: (number: u64) -> int {
     result: int;
     #asm {
@@ -381,7 +381,7 @@ bit_scan_forward_u64 :: (number: u64) -> int {
 
 One can combine `bit_scan_forward_u8`, `bit_scan_forward_u16`, `bit_scan_forward_u32`, and `bit_scan_forward_u64` together into one single polymorphic `bit_scan_forward` function which handles all cases in one polymorphic function. This reduces redundant code across all integer data types.
 
-```
+```jai
 bit_scan_forward :: (input: $T) -> int {
     assert(CPU == .X64);
     result: int = -1;
@@ -405,7 +405,7 @@ One can use the CPU builtin assembly language instruction `lzcnt` to count leadi
 
 ## Count Leading Zeros u16
 This code example utilizes the x86-64 assembly language to count leading zeros on a `u16`.
-```
+```jai
 count_leading_zeros_u16 :: (value: u16) -> int {
     result: int;
     #asm {
@@ -417,7 +417,7 @@ count_leading_zeros_u16 :: (value: u16) -> int {
 
 ## Count Leading Zeros u32
 This code example utilizes the x86-64 assembly language to count leading zeros on a `u32`.
-```
+```jai
 count_leading_zeros_u32 :: (value: u32) -> int {
     result: int;
     #asm {
@@ -429,7 +429,7 @@ count_leading_zeros_u32 :: (value: u32) -> int {
 
 ## Count Leading Zeros u64
 This code example utilizes the x86-64 assembly language to count leading zeros on a `u64`.
-```
+```jai
 count_leading_zeros_u64 :: (value: u64) -> int {
     result: int;
     #asm {
@@ -441,7 +441,7 @@ count_leading_zeros_u64 :: (value: u64) -> int {
 ## Count Leading Zeros Polymorphic
 
 One can generalize `count_leading_zeros_u16`, `count_leading_zeros_u32`, and `count_leading_zeros_u64` together into one single polymorphic `count_leading_zeros` function which handles all cases in one polymorphic function. This reduces redundant code across all integer data types.
-```
+```jai
 count_leading_zeros :: (value: $T) -> int {
     result: int;
     #asm {
@@ -455,7 +455,7 @@ count_leading_zeros :: (value: $T) -> int {
 
 This algorithm uses assembly for the core arithmetic while keeping the loop structure in high-level code.
 
-```
+```jai
 sqrt_fast :: (n: u64) -> u64 {
     if n == 0 return 0;
     if n == 1 return 1;
@@ -484,7 +484,7 @@ sqrt_fast :: (n: u64) -> u64 {
 
 This function compares 16 bytes in parallel using SIMD SSE instructions.
 
-```
+```jai
 compare_16_bytes :: (a: [16] u8, b: [16] u8) -> bool {
     result: u32;
     #asm {
@@ -509,7 +509,7 @@ The following code snippets show a serious usage of Jai assembly language to do 
 
 This code snippet shows how to perform a NNUE Sparse Matrix Multiplication AVX2 for the first quantized linear layer. The output is 128 16-bit quantized integers that represent the neurons. We transfer the entire 128 16-bit integers into 8 YMM registers, manipulate the YMM registers through parallel add and subtract, then write back to the data structure.
 
-```
+```jai
 Features :: struct {
   values: [32] *s16;
   count: int;
@@ -585,7 +585,7 @@ compute_features :: (accum: *s16, biases: *s16, added_features: Features, subtra
 
 ## Efficiently Updatable Neural Network Sparse Matrix Multiplication SSE
 This code snippet shows how to perform a NNUE Sparse Matrix Multiplication AVX2 for the first quantized linear layer. The output is 128 16-bit quantized integers that represent the neurons. We transfer the entire 128 16-bit integers into 16 XMM registers, manipulate the XMM registers through parallel add and subtract, then write back to the data structure.
-```
+```jai
 Features :: struct {
   values: [32] *s16;
   count: int;
@@ -695,7 +695,7 @@ compute_features :: (accum: *s16, biases: *s16, added_features: Features, subtra
 
 To compute the output layer, we utilize `pmaxsw` to clamp the values to 0 in parallel. We use a mixture of `pmaddwd` and `paddd` to multiply and accumulate the neural network weights with the hidden layer inputs to obtain the final evaluation score.
 
-```
+```jai
 NNUE :: struct {
   feature_weights: [2][9][90][HIDDEN] s16;
   feature_biases:  [HIDDEN] s16;
@@ -775,7 +775,7 @@ compute_output_layer :: (turn: int, accum: [2][128] s16) -> int {
 
 To compute the output layer, we utilize `pmaxsw` to clamp the values to 0 in parallel. We use a mixture of `pmaddwd` and `paddd` to multiply and accumulate the neural network weights with the hidden layer inputs to obtain the final evaluation score.
 
-```
+```jai
 NNUE :: struct {
   feature_weights: [2][9][90][HIDDEN] s16;
   feature_biases:  [HIDDEN] s16;
