@@ -21,7 +21,7 @@ int function(int a, int b) {
 ```
 
 **Solution:** Format functions using the correct Jai syntax, placing identifiers before types.
-```
+```jai
 function :: (a: int, b: int) -> int {
 
 }
