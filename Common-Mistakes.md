@@ -1,3 +1,16 @@
+## Incorrect Variable Declaration
+**Problem:** Placing the variable type declaration before the variable identifier
+```
+// ❌ WRONG - Placing the variable type declaration before the variable identifier
+int x;
+```
+
+**Solution:** Place the variable identifier before the type declaration
+```
+// ✅ CORRECT - Place the variable identifier before the type declaration
+x: int;
+```
+
 ## No Member Functions
 **Problem:** In Jai, functions do not "belong" to particular objects.
 ```
