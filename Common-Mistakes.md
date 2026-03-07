@@ -22,6 +22,7 @@ int function(int a, int b) {
 
 **Solution:** Format functions using the correct Jai syntax, placing identifiers before types.
 ```jai
+// ✅ CORRECT - Format functions using the correct Jai syntax
 function :: (a: int, b: int) -> int {
 
 }
@@ -36,7 +37,7 @@ int* b = &a;
 ```
 
 **Solution:** Use the appropriate Jai address of operator.
-```
+```jai
 // ✅ CORRECT - using the '*' for getting the address.
 a : int = 5;
 b : *int = *a;   // * takes the address
