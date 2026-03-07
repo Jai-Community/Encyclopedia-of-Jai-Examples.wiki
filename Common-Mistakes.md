@@ -1,19 +1,35 @@
 ## Incorrect Variable Declaration
 **Problem:** Placing the variable type declaration before the variable identifier
-```
+```jai
 // ❌ WRONG - Placing the variable type declaration before the variable identifier
 int x;
 ```
 
 **Solution:** Place the variable identifier before the type declaration
-```
+```jai
 // ✅ CORRECT - Place the variable identifier before the type declaration
 x: int;
 ```
 
+## Incorrect Function Declaration
+**Problem:** Using the wrong C-like functions syntax in Jai
+```C
+// ❌ WRONG - This is the incorrect function format. This is not C.
+int function(int a, int b) {
+
+}
+```
+
+**Solution:** Format functions using the correct Jai syntax, placing identifiers before types.
+```
+function :: (a: int, b: int) -> int {
+
+}
+```
+
 ## No Member Functions
 **Problem:** In Jai, functions do not "belong" to particular objects.
-```
+```jai
 Object :: struct {
     x: int;
     // ❌ WRONG - this is a regular function, not a member function. there is no concept of this/self
@@ -24,7 +40,7 @@ Object :: struct {
 ```
 
 **Solution:** Add a parameter that points to the struct that you want to modify. Use a regular function.
-```
+```jai
 Object :: struct {
     x: int;
 }
