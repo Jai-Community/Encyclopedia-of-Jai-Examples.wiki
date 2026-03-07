@@ -8,7 +8,7 @@ This article seeks to document how to write different graph algorithms in Jai.
 
 # Graph Definition
 There are many valid definitions of a graph. In the next few examples, we will represent a graph as an adjacency list.
-```
+```jai
 // ============================================================
 //  GRAPH DATA STRUCTURE: Adjacency List
 //
@@ -76,7 +76,7 @@ remove_edge :: (g: *Graph, u: int, v: int) {
 ## Breath First Search
 Breath First Search explores all vertices reachable from 'start' level by level. Uses a queue (simulated with a dynamic array and a head index). Time: O(V + E).
 
-```
+```jai
 bfs :: (g: *Graph, start: int) {
     // visited[u] is true if vertex u has been seen.
     visited := NewArray(g.num_vertices, bool);
@@ -106,7 +106,7 @@ bfs :: (g: *Graph, start: int) {
 ```
 ## Depth First Search
 Depth First Search explores as far as possible along each branch before backtracking. This depth first search is implemented recursively. Time: O(V + E).
-```
+```jai
 dfs_helper :: (g: *Graph, u: int, visited: [] bool) {
     visited[u] = true;
     print("DFS visited: %\n", u);
@@ -129,7 +129,7 @@ dfs :: (g: *Graph, start: int) {
 ```
 ## Flood Fill
 Given a vertex color array, recolors the entire connected component of 'start' that shares old_color with new_color.
-```
+```jai
 flood_fill :: (g: *Graph, colors: [] int, start: int, new_color: int) {
     old_color := colors[start];
     if old_color == new_color  return;  // nothing to do
@@ -156,7 +156,7 @@ flood_fill :: (g: *Graph, colors: [] int, start: int, new_color: int) {
 ```
 ## Check for Bipartite Graph
 A graph is bipartite if its vertices can be split into two sets such that every edge connects a vertex in one set to a vertex in the other. Equivalently, a graph is bipartite if and only if it contains no odd-length cycle. Uses BFS 2-coloring. Handles disconnected graphs. Returns true if bipartite, false otherwise. Time: O(V + E).
-```
+```jai
 is_bipartite :: (g: *Graph) -> bool {
     // colors[u] = -1 means unvisited
     // colors[u] =  0 or 1 is the BFS 2-coloring
@@ -197,7 +197,7 @@ is_bipartite :: (g: *Graph) -> bool {
 
 ## Clone Graph
 Creates a deep copy of the graph. The new graph has its own independent adjacency lists with the same edges. Time: O(V + E).
-```
+```jai
 clone_graph :: (g: *Graph) -> Graph {
     new_g := make_graph(g.num_vertices);
     for u: 0..g.num_vertices-1 {
@@ -212,7 +212,7 @@ clone_graph :: (g: *Graph) -> Graph {
 ## Cycle Detection
 Use depth first search to find if a cycle exists in an undirected graph. Mark the nodes if they have been visited. If the graph node has already been visited, there is a cycle and return true. Time Complexity: O(V + E).
 
-```
+```jai
 has_cycle_helper :: (g: *Graph, u: int, parent: int, visited: [] bool) -> bool {
     visited[u] = true;
 
@@ -244,7 +244,7 @@ has_cycle :: (g: *Graph) -> bool {
 Fleury's Algorithm finds Eulerian Paths and Circuits by greedily walking edges, always preferring edges that are NOT bridges, where a bridge is an edge whose removal disconnects the graph. We detect bridges by counting reachable vertices before and after a temporary edge removal.
 
 Fleury's Algorithm functions consumes the graph, so pass a clone if you need the original preserved. Complexity Time: O(E * (V + E)) due to bridge checks inside the walk.
-```
+```jai
 // Count vertices reachable from 'start' via BFS.
 count_reachable :: (g: *Graph, start: int) -> int {
     visited := NewArray(g.num_vertices, bool);
@@ -371,7 +371,7 @@ Conditions for existence (undirected graph):
 
 Time: O(E * (V + E)) due to bridge checks inside the walk.
 
-```
+```jai
 // Count vertices reachable from 'start' via BFS.
 count_reachable :: (g: *Graph, start: int) -> int {
     visited := NewArray(g.num_vertices, bool);
@@ -507,7 +507,7 @@ Prim's Algorithm builds the MST by growing it one edge at a time from a starting
 
 **Time Complexity:** O(V^2) with an adjacency matrix, or O(E log V) with a priority queue.
 
-```
+```jai
 #import "Basic";
 
 // Represents the result of Prim's algorithm.
@@ -716,7 +716,7 @@ This subset is called a Minimum Spanning Tree.
 * If it does create a cycle → skip it.
 * Stop when you have V − 1 edges (where V = number of vertices).
 
-```
+```jai
 #import "Basic";
 
 Edge :: struct {
@@ -880,7 +880,7 @@ The time complexity is O((V + E) log V) with a binary heap priority queue, where
 
 We represent the graph as an adjacency list: each node stores a dynamic array of its neighbors and the weights of the edges connecting them. This is memory-efficient for sparse graphs and fast for iterating neighbors.
 
-```
+```jai
 // An edge connects 'to' with a given 'weight'
 Edge :: struct {
     to:     int;
@@ -916,7 +916,7 @@ graph_add_edge :: (g: *Graph, from: int, to: int, weight: int) {
 
 ## Priority Queue
 Dijkstra's algorithm needs a priority queue to efficiently retrieve the unvisited node with the smallest tentative distance. We implement a simple min-heap using a dynamic array.
-```
+```jai
 // An entry in the priority queue: which node and its current best distance
 PQ_Entry :: struct {
     node:     int;
@@ -986,7 +986,7 @@ pq_pop :: (pq: *PQ) -> PQ_Entry {
 
 ## Dijkstra Procedure Implementation
 This function returns the array of shortest distances from 'start' to every node. Unreachable nodes have distance S64_MAX (treated as infinity).
-```
+```jai
 
 dijkstra :: (g: *Graph, start: int) -> [] int {
 
@@ -1033,7 +1033,7 @@ dijkstra :: (g: *Graph, start: int) -> [] int {
 
 ## Example Usage
 Below is a complete `main()` that builds a small weighted graph, runs Dijkstra from node 0, and prints the results.
-```
+```jai
 main :: () {
 
     //  Graph layout:
@@ -1078,7 +1078,7 @@ Let's trace through what happens when we call dijkstra(*g, 0):
 Bellman-Ford finds the shortest path from a single source vertex to all other vertices in a weighted graph. Unlike Dijkstra's algorithm, it handles negative edge weights correctly. It works by repeatedly "relaxing" every edge — checking if going through that edge gives a shorter path than what's currently known.
 The algorithm runs in O(V * E) time, where V is the number of vertices and E is the number of edges.
 It also detects negative-weight cycles: if after V-1 relaxation passes you can still relax an edge, a negative cycle exists.
-```
+```jai
 #import "Basic";
 
 // Represents a directed edge from 'src' to 'dst' with a given weight.
@@ -1157,7 +1157,7 @@ Distance from 0 to 4: 13
 Graph coloring assigns colors to each vertex in a graph such that no two adjacent vertices share the same color. This has practical applications in compiler register allocation, scheduling problems, and map coloring.
 This implementation uses a greedy graph coloring algorithm with an adjacency list represented as a dynamic array of dynamic arrays. Each vertex has a list of neighbors it is connected to.
 
-```
+```jai
 #import "Basic";
 
 // The graph is represented as an adjacency list.
