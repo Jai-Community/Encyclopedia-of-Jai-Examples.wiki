@@ -43,6 +43,33 @@ a : int = 5;
 b : *int = *a;   // * takes the address
 ```
 
+## Wrong Pointer Dereference Operation
+**Problem:** Using the C++ dereference operator instead of the Jai dereference operator.
+```cpp
+// ❌ WRONG - This is C++ style declaration '*' operator. Need to use proper Jai syntax
+int *b;
+int val = *b;
+```
+
+**Solution:** Use the appropriate Jai address of operator.
+```jai
+// ✅ CORRECT - using the '*' for getting the address.
+b: *int;
+val := b.*;   // also correct
+```
+
+## No -> for pointer member access
+**Problem:** C++ uses `->` to access struct members through a pointer. Jai just uses `.` everywhere:
+```cpp
+// ❌ WRONG - This is C++ style struct member pointer '->' operator. Need to use proper Jai syntax
+person->name = "Alice";
+```
+**Solution:** Use Jai struct member `.` access operator.
+```jai
+// ✅ CORRECT - using the '.' for getting the address.
+person.name = "Alice";  // works whether person is a value or a pointer
+```
+
 ## No Member Functions
 **Problem:** In Jai, functions do not "belong" to particular objects.
 ```jai
