@@ -1286,6 +1286,45 @@ two_sum :: (nums: [] int, target: int) -> int, int {
     return -1, -1;
 }
 ```
+# Three Sum
+**Problem:** Given an integer array nums, return all the triplets `[nums[i], nums[j], nums[k]]` such that `i != j`, `i != k`, and `j != k`, and `nums[i] + nums[j] + nums[k] == 0`.
+
+Notice that the solution set must not contain duplicate triplets.
+
+## Solution
+```
+sort :: (nums: [] int) {
+    // sort the numbers...
+}
+
+three_sum :: (nums: [] int) -> [][] int {
+    sort(nums);
+    res: [..][] int;
+    for i : 0..nums.count-1 {
+        if nums[i] > 0 break;
+        if i > 0 && nums[i] == nums[i - 1] continue;
+
+        l := i + 1;
+        r := nums.count - 1;
+        while l < r {
+            sum := nums[i] + nums[l] + nums[r];
+            if sum > 0 {
+                r -= 1;
+            } else if sum < 0 {
+                l += 1;
+            } else {
+                array_add(*res, int.[nums[i], nums[l], nums[r]]);
+                l += 1;
+                r -= 1;
+                while l < r && nums[l] == nums[l - 1] {
+                    l += 1;
+                }
+            }
+        }
+    }
+    return res;
+}
+```
 
 # Four Divisors
 **Problem:** Given an integer array nums, return the sum of divisors of the integers in that array that have exactly four divisors. If there is no such integer in the array, return 0.
