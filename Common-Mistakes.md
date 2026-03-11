@@ -28,10 +28,29 @@ function :: (a: int, b: int) -> int {
 }
 ```
 
+## Incorrect Range For Loop
+**Problem:** For Loop Range is [x, y] inclusive. A For Loop `for i : 0..10` will loop `i=10`. If one tries to do `for i : 0..arr.count`, it will trigger an array index out of bounds error.
+```
+// ❌ WRONG - for loop range is [x, y] inclusive. this loop will execute arr[10], which will be wrong.
+arr: [10] int;
+for i : 0..arr.count {
+    print("%\n", arr[i]);
+}
+```
+
+**Solution:** Do `for i : 0..arr.count-1` to take into account of the [x, y] inclusive for loop.
+```
+// ✅ CORRECT - for loop range is [x, y] inclusive. this loop will end at arr[9], which is the end of the loop.
+arr: [10] int;
+for i : 0..arr.count-1 {
+    print("%\n", arr[i]);
+}
+```
+
 ## Wrong Pointer Address Of Operation
 **Problem:** Using the C++ address of operator instead of the Jai address of operator.
 ```cpp
-// ❌ WRONG - This is C++ style declaration '&' operator. Need to use proper Jai syntax
+// ❌ WRONG - This is C++ style declaration '&' operator. Need to use proper Jai syntax.
 int a = 5;
 int* b = &a;
 ```
@@ -46,7 +65,7 @@ b : *int = *a;   // * takes the address
 ## Wrong Pointer Dereference Operation
 **Problem:** Using the C++ dereference operator instead of the Jai dereference operator.
 ```cpp
-// ❌ WRONG - This is C++ style declaration '*' operator. Need to use proper Jai syntax
+// ❌ WRONG - This is C++ style declaration '*' operator. Need to use proper Jai syntax.
 int *b;
 int val = *b;
 ```
