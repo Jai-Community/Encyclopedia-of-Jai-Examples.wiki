@@ -206,6 +206,19 @@ if x >= S32_MIN && x <= S32_MAX {
 }
 ```
 
+## No ++ or -- operators
+**Problem:** Attempting to use ++/-- operators. But Jai does not have such operators.
+```cpp
+// ❌ WRONG - ++/-- are not in the language.
+i++;
+i--;
+```
+**Solution:** Jai has no increment/decrement operators. Use += 1:
+```jai
+// ✅ CORRECT - use += 1 and -= 1 instead.
+i += 1;
+i -= 1;
+```
 
 ## Double Free
 
