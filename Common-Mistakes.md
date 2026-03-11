@@ -11,6 +11,47 @@ int x;
 x: int;
 ```
 
+## Incorrect Casting Syntax
+**Problem:** Using incorrect cpp casting syntax in Jai
+```cpp
+// ❌ WRONG - using cpp casting syntax
+float f = (float)some_int;
+float f2 = static_cast<float>(some_int);
+```
+**Solution:** cast using `cast(float) some_int` or `xx some_int` for autocast.
+```jai
+// ✅ CORRECT - using correct jai casting syntax
+f := cast(float) some_int;
+f2 := xx some_int;  // autocast — when you don't care about the exact type
+```
+
+## No new keyword — it's a regular function New
+**Problem:** In C++, `new` is a built-in keyword. In Jai, `New` is just a regular function call. The allocator is controlled through the context, not by overloading `operator new`:
+```cpp
+// ❌ WRONG - there is no 'new' keyword in Jai
+Object* obj = new Object();
+delete obj;
+```
+**Solution:** Call the `New` Jai function to dynamically allocate memory.
+```jai
+// ✅ CORRECT - call the 'New' function in Jai.
+obj := New(Object);
+free(obj);
+```
+
+## Print Mistakes
+**Problem:** Jai's print doesn't use C-style format specifiers. % is a universal placeholder:
+```cpp
+// ❌ WRONG - '%d' and '%f' are C-style format specifiers. not needed in Jai.
+printf("Value: %d, float: %f\n", x, y);
+```
+
+**Solution:** Use only '%' to format the print function correctly.
+```jai
+// ✅ CORRECT - Format functions using '%'
+print("Value: %, float: %\n", x, y);
+```
+
 ## Incorrect Function Declaration
 **Problem:** Using the wrong C-like functions syntax in Jai
 ```C
