@@ -30,7 +30,7 @@ function :: (a: int, b: int) -> int {
 
 ## Incorrect Range For Loop
 **Problem:** For Loop Range is [x, y] inclusive. A For Loop `for i : 0..10` will loop `i=10`. If one tries to do `for i : 0..arr.count`, it will trigger an array index out of bounds error.
-```
+```jai
 // ❌ WRONG - for loop range is [x, y] inclusive. this loop will execute arr[10], which will be wrong.
 arr: [10] int;
 for i : 0..arr.count {
@@ -39,7 +39,7 @@ for i : 0..arr.count {
 ```
 
 **Solution:** Do `for i : 0..arr.count-1` to take into account of the [x, y] inclusive for loop.
-```
+```jai
 // ✅ CORRECT - for loop range is [x, y] inclusive. this loop will end at arr[9], which is the end of the loop.
 arr: [10] int;
 for i : 0..arr.count-1 {
