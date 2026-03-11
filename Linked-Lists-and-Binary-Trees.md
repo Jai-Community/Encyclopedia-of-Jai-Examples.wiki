@@ -501,7 +501,7 @@ trie_destroy :: (t: *Trie) {
 
 This function determines whether a particular word exists in the Trie.
 
-```
+```jai
 trie_contains :: (t: *Trie, word: string) -> bool {
     node := t.root;
 
@@ -519,7 +519,7 @@ trie_contains :: (t: *Trie, word: string) -> bool {
 
 This function determines whether a particular prefix exists within the trie.
 
-```
+```jai
 trie_starts_with :: (t: *Trie, prefix: string) -> bool {
     node := t.root;
 
@@ -537,7 +537,7 @@ trie_starts_with :: (t: *Trie, prefix: string) -> bool {
 
 This function finds all words containing a particular prefix.
 
-```
+```jai
 collect_words :: (node: *Trie_Node, prefix: string, results: *[..]string) {
     if !node  return;
     if node.is_end  array_add(results, copy_string(prefix));
@@ -569,7 +569,7 @@ trie_words_with_prefix :: (t: *Trie, prefix: string) -> [..]string {
 
 This example program demonstrates the functionality of the Trie.
 
-```
+```jai
 main :: () {
     t : Trie;
     trie_init(*t);
