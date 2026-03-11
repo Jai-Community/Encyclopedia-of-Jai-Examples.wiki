@@ -742,6 +742,28 @@ max_sub_array :: (nums: [] int) -> int {
 }
 ```
 
+# Complement of Base 10 Integer
+The complement of an integer is the integer you get when you flip all the `0's` to `1's` and all the `1's` to `0's` in its binary representation.
+
+* For example, The integer `5` is `"101"` in binary and its complement is "010" which is the integer 2.
+
+Given an integer `n`, return its complement.
+
+## Solution
+```
+bitwise_complement :: (n: int) -> int {
+    if n == 0 return 1;
+
+    bit := 0x80000000;
+    while (n & bit) == 0 {
+        bit >>= 1;
+        bit |= 0x80000000;
+    }
+
+    return (~n) & (~bit);
+}
+```
+
 # Best Time to Buy and Sell Stock II
 You are given an integer array prices where prices[i] is the price of a given stock on the ith day.
 
