@@ -52,6 +52,19 @@ obj := New(Object);
 free(obj);
 ```
 
+## No constructors fire on struct declaration
+**Problem:** Assuming C++ constructor initialization in Jai. But Jai does not have constructors in the language.
+```cpp
+// ❌ WRONG - must call constructor before using the struct
+Object obj;
+```
+**Solution:** Create an initialization function to initialize the object. Explicitly handle initialization.
+```jai
+// ✅ CORRECT - call 'init' for the object.
+obj: Object;
+init(*obj); // call initialization explicitly
+```
+
 ## Print Mistakes
 **Problem:** Jai's print doesn't use C-style format specifiers. % is a universal placeholder:
 ```cpp
