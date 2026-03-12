@@ -11,6 +11,19 @@ int x;
 x: int;
 ```
 
+## Incorrect Variable Type Inference
+**Problem:** Using the 'auto' keyword to do C++ type inference.
+```jai
+// ❌ WRONG - using C++ 'auto' keyword. this is not correct Jai syntax
+auto x = 10;
+```
+
+**Solution:** use the `:=` operator for Jai type inference
+```jai
+// ✅ CORRECT - uses 'x := 10' and infers the type.
+x := 10;
+```
+
 ## Incorrect Casting Syntax
 **Problem:** Using incorrect cpp casting syntax in Jai
 ```cpp
