@@ -68,11 +68,13 @@ init(*obj); // call initialization explicitly
 ## No const keyword
 **Problem:** Jai has no `const`. Constants use `::` at declaration time. There's no way to mark a function parameter as `const`:
 ```cpp
+// ❌ WRONG - cannot make function parameters 'const'
 void foo(const int x) { ... }
 ```
 
 **Solution:** Pass parameters into functions as normal. Do not worry about constants.
 ```jai
+// ✅ CORRECT - call the function using Jai syntax.
 foo :: (x: int) { ... }
 ```
 
