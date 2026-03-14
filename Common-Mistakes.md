@@ -128,6 +128,20 @@ if true {
 }
 ```
 
+## Forgetting that Jai strings are not null-terminated
+**Problem:** If you're interfacing with any C library or doing byte-level string work, remember that Jai strings carry a `count` and a `data` pointer — there is no null byte at the end. Passing a raw Jai string's .data pointer to a C function expecting a null-terminated string is a bug.
+```jai
+// ❌ WRONG - s.data is NOT null-terminated — do not pass raw to C APIs such as c_style_strlen
+s := "hello";
+c_style_strlen(s.data); // call a function that uses null-terminated strings. 
+```
+
+```jai
+// ✅ CORRECT - use a helper like to_c_string() from the Basic module instead
+s := "hello";
+c_style_strlen(to_c_string(s)); // call a function that uses null-terminated strings. 
+```
+
 ## Accidentally leaving variables uninitialised with ---
 **Problem:** Jai gives you the ability to explicitly mark a variable as uninitialized for performance reasons with `= ---`. Beginners sometimes use this thinking it's just a style thing, not realizing it means the variable genuinely has undefined behavior until written to - reading it before writing is a bug.
 ```jai
@@ -137,7 +151,7 @@ print("%\n", x); // dangerous!
 ```
 **Solution:** use the default integer value of 0.
 ```jai
-// ✅ CORRECT 0 If you just want zero, use the default:
+// ✅ CORRECT - If you just want zero, use the default:
 x: int; // safely zero-initialized
 ```
 
