@@ -207,7 +207,7 @@ for array {
 ```jai
 // ✅ CORRECT - iterate by pointer
 for * array {
-    <<it *= 2;  // or it.* *= 2
+    it.* *= 2;
 }
 ```
 
