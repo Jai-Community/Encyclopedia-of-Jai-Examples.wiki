@@ -191,6 +191,23 @@ person->name = "Alice";
 person.name = "Alice";  // works whether person is a value or a pointer
 ```
 
+## Forgetting to pass dynamic arrays by pointer
+**Problem:** Dynamic arrays must be passed by pointer `(*[..] T)` if you want to modify them inside a function. If you pass them by value, you're working on a copy and `array_add` calls won't affect the original:
+```jai
+// ❌ WRONG - adds to a copy, original is unchanged
+function :: (arr: [..] int) {
+    array_add(*arr, 42);
+}
+```
+
+**Solution:** Pass the dynamic array by pointer to modify the array inside a function.
+```jai
+// ✅ CORRECT - pass array to function by pointer
+function :: (arr: *[..] int) {
+    array_add(arr, 42);
+}
+```
+
 ## No Member Functions
 **Problem:** In Jai, functions do not "belong" to particular objects.
 ```jai
