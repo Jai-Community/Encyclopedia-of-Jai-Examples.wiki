@@ -109,6 +109,18 @@ printf("Value: %d, float: %f\n", x, y);
 print("Value: %, float: %\n", x, y);
 ```
 
+## No header files, no #include
+**Problem:** There is no preprocessing step (e.g. `#include`) and no header/implementation split. Use `#import` for modules and `#load` for other `.jai` files.
+```cpp
+// ❌ WRONG - no #include directive.
+#include <stdio.h>
+```
+**Solution:**  Use `#import` for modules and `#load` for other `.jai` files.
+```jai
+#import "Basic";    // standard library module
+#load "my_utils.jai";
+```
+
 ## Incorrect := Assign Usage
 **Problem:** Using `:=` everywhere out of habit, accidentally creating a new variable in the current scope instead of assigning to an existing one.
 ```jai
