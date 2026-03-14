@@ -92,6 +92,25 @@ printf("Value: %d, float: %f\n", x, y);
 print("Value: %, float: %\n", x, y);
 ```
 
+## Incorrect := Assign Usage
+**Problem:** Using `:=` everywhere out of habit, accidentally creating a new variable in the current scope instead of assigning to an existing one.
+```jai
+x := 10;
+if true {
+    // ❌ WRONG - this creates a NEW x, shadows the outer x
+    // the outer x is still 10 after this block
+    x := 99;
+}
+```
+
+```
+x := 10;
+if true {
+    // ✅ CORRECT - Format functions using the correct Jai syntax
+    x = 99;   // assigns to the existing x
+}
+```
+
 ## Incorrect Function Declaration
 **Problem:** Using the wrong C-like functions syntax in Jai
 ```C
