@@ -1689,6 +1689,60 @@ permute :: (nums: [] int) -> [][]int {
 }
 ```
 
+# Kth Lexicographical String of all N Length Happy Strings
+**Problem:** A happy string is a string that:
+* consists only of letters of the set `['a', 'b', 'c']`.
+* `s[i] != s[i + 1]` for all values of `i` from `1` to `s.length - 1` (string is 1-indexed).
+
+For example, strings "abc", "ac", "b" and "abcbabcbcb" are all happy strings and strings "aa", "baa" and "ababbc" are not happy strings.
+
+Given two integers `n` and `k`, consider a list of all happy strings of length `n` sorted in lexicographical order.
+
+Return the kth string of this list or return an empty string if there are less than `k` happy strings of length `n`.
+
+## Solution
+Use depth first search to iterate through all lexicographical happy strings, incrementing a counter when a happy string is computed. When the counter hits `k`, return the happy string corresponding to the counter.
+```
+get_happy_string :: (n: int, k: int) -> string {
+    s := NewArray(n + 1, u8);
+    i := 0;
+    while(i <= n) {
+        s[i] = 0;
+        i += 1;
+    }
+    count := 0;
+    return get_happy_string_helper(s, 0, n, k, *count);
+}
+
+get_happy_string_helper :: (s: [] u8, i: int, n: int, k: int, count: *int) -> string {
+    if n == 0 {
+        count.* += 1;
+        if count.* == k {
+            return to_string(s);
+        } else {
+            return "";
+        }
+    }
+
+    array := u8.[#char "a", #char "b", #char "c"];
+    for c : array {
+        if i > 0 && c == s[i - 1] {
+            continue;
+        }
+
+        s[i] = c;
+        answer := get_happy_string_helper(s, i + 1, n - 1, k, count);
+        if answer {
+            return answer;
+        }
+        s[i] = 0;
+    }
+
+    return "";
+}
+```
+
+
 # String to Integer (atoi)
 Implement the `my_atoi(s: string)` function, which converts a string to an integer.
 
