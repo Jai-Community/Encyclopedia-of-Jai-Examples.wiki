@@ -78,6 +78,23 @@ void foo(const int x) { ... }
 foo :: (x: int) { ... }
 ```
 
+## Confusing := and :: for procedures and constants
+
+**Problem:** Beginners sometimes try to define a function with := instead of ::, which doesn't declare a constant procedure - it declares a variable holding a function value, which is a different thing.
+```
+// ❌ WRONG - This defines a constant procedure (correct and typical):
+func := () {
+    print("hello\n");
+}
+```
+
+**Solution:** Define a function declaration using `::`.
+```
+// ✅ CORRECT - This declares a variable of function-pointer type (probably not what you wanted):
+func :: () {
+    print("hello\n");
+}
+```
 
 ## Print Mistakes
 **Problem:** Jai's print doesn't use C-style format specifiers. % is a universal placeholder:
@@ -102,13 +119,26 @@ if true {
     x := 99;
 }
 ```
-
-```
+**Solution:** Use `=` to assign to a currently existing variable instead of accidentally shadowing a current variable.
+```jai
 x := 10;
 if true {
     // ✅ CORRECT - Format functions using the correct Jai syntax
     x = 99;   // assigns to the existing x
 }
+```
+
+## Accidentally leaving variables uninitialised with ---
+**Problem:** Jai gives you the ability to explicitly mark a variable as uninitialized for performance reasons with `= ---`. Beginners sometimes use this thinking it's just a style thing, not realizing it means the variable genuinely has undefined behavior until written to - reading it before writing is a bug.
+```jai
+// ❌ WRONG - explicitly uninitialized — undefined behavior if read before assignment
+x: int = ---;
+print("%\n", x); // dangerous!
+```
+**Solution:** use the default integer value of 0.
+```jai
+// ✅ CORRECT 0 If you just want zero, use the default:
+x: int; // safely zero-initialized
 ```
 
 ## Incorrect Function Declaration
@@ -147,6 +177,40 @@ arr: [10] int;
 for i : 0..arr.count-1 {
     print("%\n", arr[i]);
 }
+```
+
+## Iterating by value and expecting to modify the array
+**Problem:** When you `for` over an array normally, `it` is a copy of the element. Modifications to `it` don't affect the original array. To modify elements in place, iterate by pointer using `for *`:
+```jai
+array := int.[1, 2, 3, 4, 5];
+// ❌ WRONG - modifies a copy, array is unchanged
+for array {
+    it *= 2;
+}
+```
+
+**Solution:** Iterate by pointer using `for *` to modify elements in place.
+```jai
+// ✅ CORRECT - iterate by pointer
+for * array {
+    <<it *= 2;  // or it.* *= 2
+}
+```
+
+## Not using array_reserve before large batch additions to dynamic arrays
+**Problem:** Beginners will add items to a dynamic array one at a time in a loop without reserving space first. This causes repeated reallocations as the array grows. If you know the count upfront, reserving is far more efficient.
+```jai
+// ❌ WRONG - Inefficient: many allocations as the array grows
+arr: [..] int;
+for 0..999  array_add(*arr, it);
+```
+
+**Solution:** If you know the count upfront, reserving is far more efficient.
+```jai
+// ✅ CORRECT - one allocation up front
+arr: [..] int;
+array_reserve(*arr, 1000);
+for 0..999  array_add(*arr, it);
 ```
 
 ## Wrong Pointer Address Of Operation
