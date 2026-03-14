@@ -65,6 +65,32 @@ Fizz
 FizzBuzz
 ```
 
+# Shuffle the Array
+**Problem:** Given the array nums consisting of `2n` elements in the form `[x1,x2,...,xn,y1,y2,...,yn]`.
+
+Return the array in the form `[x1,y1,x2,y2,...,xn,yn]`.
+
+## Solution
+```
+shuffle :: (nums: [] int, n: int) -> [..] int {
+    ans: [..] int;
+    i := 0;
+    j := 0;
+    count := 0;;
+    while count < nums.count {
+        if (count % 2) == 0 {
+            array_add(*ans, nums[i]);
+            i += 1;
+        } else {
+            array_add(*ans, nums[n+j]);
+            j += 1;
+        }
+        count += 1;
+    }
+    return ans;
+}
+```
+
 # Xor Operation in an Array
 **Problem:** Given an integer `n` and an integer `start`, define an array `nums` where `nums[i] = start + 2 * i` (0-indexed) and `n == nums.length`. Return the bitwise XOR of all elements of nums.
 
