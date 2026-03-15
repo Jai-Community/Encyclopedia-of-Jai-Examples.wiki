@@ -65,6 +65,22 @@ obj: Object;
 init(*obj); // call initialization explicitly
 ```
 
+## No Tuple Type
+**Problem:** Jai does not use tuple types. Function pointer types can get accidentally mistaken as tuple types.
+```
+// ❌ WRONG - this is a function pointer, not a 'tuple'.
+a: (int, int) = (1, 2); 
+```
+**Solution:** Assign the function pointer to an appropriate function signature. Assign variables such that they do not run into type mismatches.
+```
+// ✅ CORRECT
+function :: (a: int, b: int) {
+
+}
+
+a: (int, int) = function;
+```
+
 ## No const keyword
 **Problem:** Jai has no `const`. Constants use `::` at declaration time. There's no way to mark a function parameter as `const`:
 ```cpp
