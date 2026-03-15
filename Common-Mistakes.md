@@ -604,6 +604,31 @@ function :: () {
 } @note
 ```
 
+## Using Variable from Outer Function
+**Problem:** Attempting to use a variable from the outer function while within the inner function. Closures are not supported, so this is invalid code.
+```jai
+function :: () {
+    a := 0;
+    inner_function :: () {
+        // ❌ WRONG - attempting to use a variable from the outer function.
+        a += 1;
+    }
+    inner_function();
+}
+```
+
+**Solution:** Pass the variable from the outer function to the inner function. Then modify it within the inner function.
+```jai
+function :: () {
+    a := 0;
+    inner_function :: (a: *int) {
+        // ✅ CORRECT - pass the variable to the inner function.
+        a.* += 1;
+    }
+    inner_function(*a);
+}
+```
+
 ## Cannot Jump in Assembly
 **Problem:** Attempting to use the `jmp` instruction in an `#asm` block.
 ```jai
