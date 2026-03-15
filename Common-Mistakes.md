@@ -67,12 +67,12 @@ init(*obj); // call initialization explicitly
 
 ## No Tuple Type
 **Problem:** Jai does not use tuple types. Function pointer types can get accidentally mistaken as tuple types.
-```
+```jai
 // ❌ WRONG - this is a function pointer, not a 'tuple'.
 a: (int, int) = (1, 2); 
 ```
 **Solution:** Assign the function pointer to an appropriate function signature. Assign variables such that they do not run into type mismatches.
-```
+```jai
 // ✅ CORRECT
 function :: (a: int, b: int) {
 
