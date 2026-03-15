@@ -81,7 +81,7 @@ foo :: (x: int) { ... }
 ## Confusing := and :: for procedures and constants
 
 **Problem:** Beginners sometimes try to define a function with := instead of ::, which doesn't declare a constant procedure - it declares a variable holding a function value, which is a different thing.
-```
+```jai
 // ❌ WRONG - This defines a constant procedure (correct and typical):
 func := () {
     print("hello\n");
@@ -89,7 +89,7 @@ func := () {
 ```
 
 **Solution:** Define a function declaration using `::`.
-```
+```jai
 // ✅ CORRECT - This declares a variable of function-pointer type (probably not what you wanted):
 func :: () {
     print("hello\n");
