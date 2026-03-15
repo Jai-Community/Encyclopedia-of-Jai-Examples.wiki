@@ -52,6 +52,19 @@ obj := New(Object);
 free(obj);
 ```
 
+## Incorrect Ternary Operator
+**Problem:** Using the incorrect C++ ternary operator syntax.
+```cpp
+// ❌ WRONG - C++ style ternary operator
+int x = 1 < 2? 1 : 2;
+```
+
+**Solution:** Use the `ifx` keyword to perform Jai ternary operator syntax.
+```jai
+// ✅ CORRECT - use 'ifx' for a ternary operation
+x: int = ifx 1 < 2 then 1 else 2;
+```
+
 ## No constructors fire on struct declaration
 **Problem:** Assuming C++ constructor initialization in Jai. But Jai does not have constructors in the language.
 ```cpp
