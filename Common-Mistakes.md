@@ -170,7 +170,7 @@ s := "hello";
 c_style_strlen(to_c_string(s)); // call a function that uses null-terminated strings. 
 ```
 
-## Accidentally leaving variables uninitialised with ---
+## Leaving variables uninitialised with ---
 **Problem:** Jai gives you the ability to explicitly mark a variable as uninitialized for performance reasons with `= ---`. Beginners sometimes use this thinking it's just a style thing, not realizing it means the variable genuinely has undefined behavior until written to - reading it before writing is a bug.
 ```jai
 // ❌ WRONG - explicitly uninitialized — undefined behavior if read before assignment
