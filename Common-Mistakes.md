@@ -109,7 +109,7 @@ foo :: (x: int) { ... }
 
 ## Confusing := and :: for procedures and constants
 
-**Problem:** Beginners sometimes try to define a function with := instead of ::, which doesn't declare a constant procedure - it declares a variable holding a function value, which is a different thing.
+**Problem:** Beginners sometimes try to define a function with `:=` instead of `::`, which doesn't declare a constant procedure - it declares a variable holding a function value, which is a different thing.
 ```jai
 // ❌ WRONG - This defines a constant procedure (correct and typical):
 func := () {
