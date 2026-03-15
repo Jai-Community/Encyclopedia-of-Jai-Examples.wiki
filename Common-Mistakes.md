@@ -11,6 +11,25 @@ int x;
 x: int;
 ```
 
+## Misspelling a Variable 
+**Problem:** Misspelling an identifier.
+```jai
+function :: () {
+    number := 100;
+    // ❌ WRONG - spelling 'nomber' wrong
+    nomber += 100;
+}
+```
+
+**Solution:** Carefully check each identifier.
+```jai
+function :: () {
+    number := 100;
+    // ✅ CORRECT - Carefully check each identifier.
+    number += 100;
+}
+```
+
 ## Incorrect Variable Type Inference
 **Problem:** Using the 'auto' keyword to do C++ type inference.
 ```jai
