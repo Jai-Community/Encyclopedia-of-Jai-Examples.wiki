@@ -642,6 +642,25 @@ function :: () {
 }
 ```
 
+## Capturing Values with Lambda Expression
+**Problem:** Attempting to capturing values with Lambda Expression, but closures are not supported within Jai.
+```jai
+function :: () {
+    // ❌ WRONG - attempting to use a variable from the outer function.
+    a := 0;
+    lambda :: () => a;
+}
+```
+
+**Solution:** Pass the value into the lambda expression as a function parameter.
+```jai
+function :: () {
+    // ✅ CORRECT - pass the variable to the inner function.
+    a := 0;
+    lambda :: (a) => a;
+}
+```
+
 ## Cannot Jump in Assembly
 **Problem:** Attempting to use the `jmp` instruction in an `#asm` block.
 ```jai
