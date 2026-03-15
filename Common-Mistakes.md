@@ -571,6 +571,23 @@ add_generic :: (a: $T, b: T) -> T {
 }
 ```
 
+## Proper Placement of Notes
+**Problem:** Using incorrect notes syntax.
+```jai
+// ❌ WRONG - this is the incorrect way to tag a function with a note.
+@note
+function :: () {
+    // function body...
+}
+```
+**Solution:** Place the note after the function body after the right curly brace.
+```jai
+// ✅ CORRECT - the function has been tagget with a note correctly.
+function :: () {
+    // function body...
+} @note
+```
+
 ## Cannot Jump in Assembly
 **Problem:** Attempting to use the `jmp` instruction in an `#asm` block.
 ```jai
