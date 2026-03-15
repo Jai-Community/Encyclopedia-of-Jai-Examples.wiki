@@ -176,7 +176,7 @@ if true {
 s := "hello";
 c_style_strlen(s.data); // call a function that uses null-terminated strings. 
 ```
-
+**Solution:** use `to_c_string` to translate strings into null-terminated strings.
 ```jai
 // ✅ CORRECT - use a helper like to_c_string() from the Basic module instead
 s := "hello";
