@@ -78,7 +78,7 @@ function :: (a: u8) {
     // function body...
 }
 
-a: int = 1000;
+a: int = 127;
 // ❌ WRONG - pass variable 'a' into a function without doing any casting
 function(a);
 ```
@@ -89,7 +89,7 @@ function :: (a: u8) {
     // function body...
 }
 
-a: int = 1000;
+a: int = 127;
 // ✅ CORRECT - cast variable 'a' to a 'u8' type. then call 'function' 
 function(cast(u8) a);
 ```
