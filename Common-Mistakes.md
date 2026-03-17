@@ -97,6 +97,22 @@ obj: Object;
 init(*obj); // call initialization explicitly
 ```
 
+## Function Pointer Type Mixup
+**Problem:** The `(int)` type can be mistaken for a integer type. `(int)` is not an integer, but rather a function pointer type to a function which takes one integer parameter.
+```jai
+// ❌ WRONG - this is a function pointer, not an integer.
+a: (int) = (1); 
+```
+**Solution:** Assign the function pointer to an appropriate function signature. Assign variables such that they do not run into type mismatches.
+```jai
+// ✅ CORRECT
+function :: (a: int) {
+
+}
+
+a: (int) = function;
+```
+
 ## No Tuple Type
 **Problem:** Jai does not use tuple types. Function pointer types can get accidentally mistaken as tuple types.
 ```jai
