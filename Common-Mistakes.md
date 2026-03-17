@@ -71,6 +71,29 @@ f := cast(float) some_int;
 f2 := xx some_int;  // autocast — when you don't care about the exact type
 ```
 
+## Not Casting Function Parameters
+**Problem:** In Jai, one must cast the function parameters to the correct type when passing values to a function
+```jai
+function :: (a: u8) {
+    // function body...
+}
+
+a: int = 1000;
+// ❌ WRONG - pass variable 'a' into a function without doing any casting
+function(a);
+```
+
+**Solution:** Cast the values to the correct types when passing the values to a function.
+```jai
+function :: (a: u8) {
+    // function body...
+}
+
+a: int = 1000;
+// ✅ CORRECT - cast variable 'a' to a 'u8' type. then call 'function' 
+function(cast(u8) a);
+```
+
 ## No new keyword — it's a regular function New
 **Problem:** In C++, `new` is a built-in keyword. In Jai, `New` is just a regular function call. The allocator is controlled through the context, not by overloading `operator new`:
 ```cpp
