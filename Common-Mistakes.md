@@ -11,6 +11,20 @@ int x;
 x: int;
 ```
 
+## Type Mismatch
+**Problem:** Assigning the wrong type for a variable.
+```jai
+// ❌ WRONG - assign a value that does not match the variable type.
+x: int = "Pacman";
+```
+
+**Solution:** Match the type of the variable with a valid variable value.
+```jai
+// ✅ CORRECT - Assign a variable with a valid value.
+x: int = 10;
+```
+
+
 ## Misspelling a Variable 
 **Problem:** Misspelling an identifier.
 ```jai
