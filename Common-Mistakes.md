@@ -44,6 +44,19 @@ function :: () {
 }
 ```
 
+## Forgetting the Semicolon
+**Problem:** Forgetting to end a programming statement with a semicolon.
+```jai
+// ❌ WRONG - programming statement is missing a semicolon
+z := x + y   // missing semicolon ';'
+```
+
+**Solution:** Ending a programming statement with a semicolon.
+```jai
+// ✅ CORRECT - end a programming statement with a semicolon.
+z := x + y;
+```
+
 ## Incorrect Variable Type Inference
 **Problem:** Using the 'auto' keyword to do C++ type inference.
 ```jai
@@ -748,6 +761,22 @@ function :: () {
 // ✅ CORRECT - use the while loop to expression branching
 while true {
 
+}
+```
+
+## Asm Statement needs Semicolon
+**Problem:** Not putting a semicolon in an assembly statement found in an `#asm` block.
+```jai
+#asm {
+   // ❌ WRONG - missing a semicolon ';'.
+   add x, y, z   // missing semicolon
+}
+```
+**Solution:** .
+```jai
+#asm {
+    // ✅ CORRECT - put a semicolon at the end of an assembly statement
+    add x, y, z;
 }
 ```
 
