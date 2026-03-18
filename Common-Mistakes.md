@@ -129,7 +129,7 @@ case;    print("other\n");  // default
 ## Putting break inside if-case expecting it to exit the case
 **Problem:** In C-style languages, `break` exits a `switch` case. In Jai, `break` inside an `if-case` tries to `break` out of an enclosing loop, not the `case` block. Cases in Jai don't fall through by default, so no `break` is needed at all.
 
-```
+```jai
 for 0..5 {
     if it == {
     case 2;
@@ -141,7 +141,7 @@ for 0..5 {
 }
 ```
 **Solution:** Do not write break inside a case. Cases in Jai don't fall through by default, so no `break` is needed at all. If you actually want C-style fallthrough, use `#through;` explicitly.
-```
+```jai
 // ✅ CORRECT - don't write break inside a case
 for 0..5 {
     if it == {
