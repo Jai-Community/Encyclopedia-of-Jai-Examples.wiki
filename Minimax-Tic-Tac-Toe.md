@@ -1,5 +1,5 @@
 # Tic Tac Toe with Minimax and Alpha Beta Pruning
-This is a Tic Tac Toe Interactive Console Application that allows a person to play against a Tic Tac Toe Artificial Intelligence that uses Alpha Beta Pruning.
+This is a Tic Tac Toe Interactive Console Application that allows a person to play against an Artificial Intelligence that uses Alpha Beta Pruning.
 
 # Imports
 ```jai
