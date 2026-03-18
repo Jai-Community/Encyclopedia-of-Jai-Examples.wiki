@@ -1,4 +1,4 @@
-```
+```jai
 // =============================================================================
 //  Tic-Tac-Toe with AI (Minimax + Alpha-Beta Pruning)
 //  Written in the Jai Programming Language
@@ -12,7 +12,14 @@
 // =============================================================================
 
 #import "Basic";   // print, read_entire_file, etc.
-#import "POSIX";
+
+#if OS == .WINDOWS {
+    #import "Windows";
+    kernel32 :: #system_library "kernel32";
+    ReadConsoleA  :: (hConsoleHandle: HANDLE, buff : *u8, chars_to_read : s32,  chars_read : *s32, lpInputControl := *void ) -> bool #foreign kernel32;
+} else {
+    #import "POSIX";
+}
 // -----------------------------------------------------------------------------
 //  Constants
 // -----------------------------------------------------------------------------
@@ -59,7 +66,14 @@ print_board :: (board: Board) {
             cell  := board.cells[idx];
 
             // ifx is Jai's ternary operator:  ifx condition then_val else else_val
-            symbol := ifx cell == PLAYER_X then "X" else ifx cell == PLAYER_O then "O" else cast(string)(tprint("%", idx + 1));
+            symbol: string;
+            if cell == PLAYER_X then {
+                symbol = "X";
+            } else if cell == PLAYER_O then {
+                symbol = "O";
+            } else {
+                symbol = tprint("%", idx + 1);
+            }
 
             print(" %", symbol);
 
@@ -209,8 +223,15 @@ read_line :: () -> string {
 }
 
 read_from_standard_input :: (ch: *u8, n: u64) -> int {
-  bytes_read := read(STDIN_FILENO, ch, n);
-  return bytes_read;
+    #if OS == .WINDOWS { 
+        stdin := GetStdHandle( STD_INPUT_HANDLE );
+        bytes_read: s32 = 0;
+        ReadConsoleA(stdin, ch, cast(s32)n, *bytes_read);
+        return bytes_read;
+    } else {
+        bytes_read := read(STDIN_FILENO, ch, n);
+        return bytes_read;
+    }
 }
 
 // Parse a string as an integer. Returns (value, ok).
