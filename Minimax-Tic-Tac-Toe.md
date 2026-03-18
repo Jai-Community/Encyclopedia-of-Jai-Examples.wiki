@@ -1,16 +1,8 @@
-```jai
-// =============================================================================
-//  Tic-Tac-Toe with AI (Minimax + Alpha-Beta Pruning)
-//  Written in the Jai Programming Language
-// =============================================================================
-//
-//  Build & Run:
-//      jai tictactoe.jai        (compiles to a native executable)
-//      ./tictactoe              (Linux/macOS)
-//      tictactoe.exe            (Windows)
-//
-// =============================================================================
+# Tic Tac Toe with Minimax and Alpha Beta Pruning
+This is a Tic Tac Toe Interactive Console Application that allows a person to play against a Tic Tac Toe Artificial Intelligence that uses Alpha Beta Pruning.
 
+# Imports
+```jai
 #import "Basic";   // print, read_entire_file, etc.
 
 #if OS == .WINDOWS {
@@ -22,10 +14,10 @@
 } else {
     #import "POSIX";
 }
-// -----------------------------------------------------------------------------
-//  Constants
-// -----------------------------------------------------------------------------
+```
 
+# Constants
+```jai
 BOARD_SIZE  :: 9;   // 3x3 = 9 cells
 EMPTY       :: 0;
 PLAYER_X    :: 1;   // Human
@@ -42,7 +34,9 @@ WIN_LINES :: int.[
     0, 4, 8,   // diagonal top-left -> bottom-right
     2, 4, 6,   // diagonal top-right -> bottom-left
 ];
+```
 
+```jai
 // -----------------------------------------------------------------------------
 //  Data Structures
 // -----------------------------------------------------------------------------
