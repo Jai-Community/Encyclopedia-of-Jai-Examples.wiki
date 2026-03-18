@@ -2156,3 +2156,39 @@ count_digit_one :: (n: int) -> int {
     return count;
 }
 ```
+
+# Count Submatrices with Top Left Element and Sum Less Than K
+**Problem:** You are given a 0-indexed integer matrix `grid` and an integer `k`.
+
+Return the number of that contain the top-left element of the `grid`, and have a sum less than or equal to `k`.
+
+## Solution
+```
+count_sub_matrices :: (grid: [$M][$N] int, k: int) -> int {
+    array: [M][N] int;
+    array[0][0] = grid[0][0];
+    for i : 1..M-1 {
+        array[i][0] = array[i-1][0] + grid[i][0];
+    }
+    for j : 1..N-1 {
+        array[0][j] = array[0][j-1] + grid[0][j];
+    }
+
+    for i : 1..M-1 {
+        for j : 1..N-1 {
+            array[i][j] = array[i-1][j] + array[i][j-1] + grid[i][j] - array[i-1][j-1];
+        }
+    }
+
+    count := 0;
+    for i : 0..M-1 {
+        for j : 0..N-1 {
+            if array[i][j] <= k {
+                count += 1;
+            }
+        }
+    }
+    return count;
+}
+```
+
