@@ -1,5 +1,7 @@
 This is a Tic Tac Toe Interactive Console Application that allows a person to play against an Artificial Intelligence that uses Alpha Beta Pruning.
 
+Alpha-Beta pruning is implemented as two running bounds `alpha/beta` passed into each recursive call. When `beta <= alpha`, the current branch can't possibly influence the result — so the loop breaks early, pruning the subtree. This reduces the worst-case search from `O(b^d)` to roughly `O(b^(d/2))` — a dramatic speedup.
+
 # Imports
 For the application, we import `Basic` for `print` and `String_Builder` to manipulate and concatenate strings from the console input from the terminal. To utilize the standard console input, we import `Windows` and `ReadConsoleA` for the Windows operating system and import `POSIX` for the Linux and MacOS operating system.
 ```jai
