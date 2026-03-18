@@ -16,7 +16,9 @@
 #if OS == .WINDOWS {
     #import "Windows";
     kernel32 :: #system_library "kernel32";
-    ReadConsoleA  :: (hConsoleHandle: HANDLE, buff : *u8, chars_to_read : s32,  chars_read : *s32, lpInputControl := *void ) -> bool #foreign kernel32;
+    ReadConsoleA  :: (hConsoleHandle: HANDLE, buff : *u8, 
+                      chars_to_read : s32,  chars_read : *s32,
+                      lpInputControl := *void ) -> bool #foreign kernel32;
 } else {
     #import "POSIX";
 }
