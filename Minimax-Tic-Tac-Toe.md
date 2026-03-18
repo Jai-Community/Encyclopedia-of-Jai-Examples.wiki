@@ -2,6 +2,7 @@
 This is a Tic Tac Toe Interactive Console Application that allows a person to play against an Artificial Intelligence that uses Alpha Beta Pruning.
 
 # Imports
+For the application, we import `Basic` for `print` and `String_Builder` to manipulate and concatenate strings from the console input from the terminal. To utilize the standard console input, we import `Windows` and `ReadConsoleA` for the Windows operating system and import `POSIX` for the Linux and MacOS operating system.
 ```jai
 #import "Basic";   // print, read_entire_file, etc.
 
@@ -17,6 +18,7 @@ This is a Tic Tac Toe Interactive Console Application that allows a person to pl
 ```
 
 # Constants
+`PLAYER_X` is `1` and `PLAYER_O` is `-1`, allowing one to flip the current player by just computing `current_player *= -1`. When the board is `EMPTY`, it is zero.
 ```jai
 BOARD_SIZE  :: 9;   // 3x3 = 9 cells
 EMPTY       :: 0;
@@ -36,24 +38,21 @@ WIN_LINES :: int.[
 ];
 ```
 
-```jai
-// -----------------------------------------------------------------------------
-//  Data Structures
-// -----------------------------------------------------------------------------
+# Data Structures
+Board is a plain struct with a static `[9] int` array. Zero-initialised by default (all `EMPTY`).
 
+`minimax` uses signed player encoding — `PLAYER_X = 1`, `PLAYER_O = -1`. Flipping the current player is just `current_player *= -1`, which neatly toggles between the two values.
+```jai
 // In Jai, structs are plain data containers — no member functions, no
 // constructors. Everything is a plain procedural function operating on data.
 Board :: struct {
     cells: [BOARD_SIZE] int;  // Static array of 9 ints, all zero-initialised
 }
+```
 
-// -----------------------------------------------------------------------------
-//  Board Utilities
-// -----------------------------------------------------------------------------
-
-// Jai procedures use  ::  to define a constant (the function itself).
-// Parameters: name: Type  — types come after names, just like variable declarations.
-// Return type comes after  ->
+# Board Utilities
+Board Utilities include the ability to print the board state, the ability to check the winner of a board state, read and parse console standard input, check whether the board is full, make a move, and unmake the move. These utilities provide functionality to the Tic Tac Toe board.
+```jai
 print_board :: (board: Board) {
     print("\n");
     for row: 0..2 {
@@ -120,20 +119,69 @@ undo_move :: (board: *Board, index: int) {
     board.cells[index] = EMPTY;
 }
 
-// -----------------------------------------------------------------------------
-//  AI — Minimax with Alpha-Beta Pruning
-// -----------------------------------------------------------------------------
-//
-//  The AI plays as PLAYER_O (score -1 is best for it).
-//
-//  Alpha-Beta pruning: we carry two bounds:
-//    alpha = best score the maximiser (X) is guaranteed so far
-//    beta  = best score the minimiser (O) is guaranteed so far
-//  When beta <= alpha we can stop exploring — the opponent will never allow
-//  this branch to be reached.
-//
-//  Multiple return values: Jai returns more than one value with  -> (T1, T2).
+// Read a single line from stdin and strip the trailing newline.
+// Jai strings are NOT null-terminated; they carry explicit length.
+read_line :: () -> string {
+    builder: String_Builder;
+    init_string_builder(*builder);
+    defer free_buffers(*builder);   // 'defer' runs at scope close, like Go
 
+    while true {
+        ch: u8;
+        bytes_read := read_from_standard_input(*ch, 1);
+        if bytes_read <= 0       break;
+        if ch == #char "\n"      break;
+        if ch == #char "\r"      continue;
+        append(*builder, ch);
+    }
+    return builder_to_string(*builder);
+}
+
+read_from_standard_input :: (ch: *u8, n: u64) -> int {
+    #if OS == .WINDOWS { 
+        stdin := GetStdHandle( STD_INPUT_HANDLE );
+        bytes_read: s32 = 0;
+        ReadConsoleA(stdin, ch, cast(s32)n, *bytes_read);
+        return bytes_read;
+    } else {
+        bytes_read := read(STDIN_FILENO, ch, n);
+        return bytes_read;
+    }
+}
+
+// Parse a string as an integer. Returns (value, ok).
+// Multiple return values are a first-class Jai feature.
+parse_int :: (s: string) -> (int, bool) {
+    if s.count == 0  return 0, false;
+
+    result   := 0;
+    negative := false;
+    start    := 0;
+
+    if s[0] == #char "-" {
+        negative = true;
+        start    = 1;
+    }
+
+    for i: start..s.count - 1 {
+        ch := s[i];
+        if ch < #char "0" || ch > #char "9"  return 0, false;
+        result = result * 10 + (cast(int)(ch - #char "0"));
+    }
+
+    if negative  result = -result;
+    return result, true;
+}
+```
+
+# Minimax with Alpha Beta Pruning
+The AI plays as `PLAYER_O` (score `-1` is best for it).
+For Alpha-Beta pruning: we carry two bounds:
+* alpha = best score the maximiser `(X)` is guaranteed so far
+* beta  = best score the minimiser `(O)` is guaranteed so far
+When `beta <= alpha` we can stop exploring — the opponent will never allow this branch to be reached.
+
+```jai
 minimax :: (board: *Board, depth: int, is_maximising: bool, alpha: int, beta: int) -> int {
     // Terminal state checks — these are the base cases of the recursion.
     if check_winner(board.*, PLAYER_X)  return  10 - depth;   // X wins
@@ -195,69 +243,11 @@ find_best_move :: (board: *Board) -> int {
     }
     return best_move;
 }
+```
 
-// -----------------------------------------------------------------------------
-//  Input Helpers
-// -----------------------------------------------------------------------------
-
-// Read a single line from stdin and strip the trailing newline.
-// Jai strings are NOT null-terminated; they carry explicit length.
-read_line :: () -> string {
-    builder: String_Builder;
-    init_string_builder(*builder);
-    defer free_buffers(*builder);   // 'defer' runs at scope close, like Go
-
-    while true {
-        ch: u8;
-        bytes_read := read_from_standard_input(*ch, 1);
-        if bytes_read <= 0       break;
-        if ch == #char "\n"      break;
-        if ch == #char "\r"      continue;
-        append(*builder, ch);
-    }
-    return builder_to_string(*builder);
-}
-
-read_from_standard_input :: (ch: *u8, n: u64) -> int {
-    #if OS == .WINDOWS { 
-        stdin := GetStdHandle( STD_INPUT_HANDLE );
-        bytes_read: s32 = 0;
-        ReadConsoleA(stdin, ch, cast(s32)n, *bytes_read);
-        return bytes_read;
-    } else {
-        bytes_read := read(STDIN_FILENO, ch, n);
-        return bytes_read;
-    }
-}
-
-// Parse a string as an integer. Returns (value, ok).
-// Multiple return values are a first-class Jai feature.
-parse_int :: (s: string) -> (int, bool) {
-    if s.count == 0  return 0, false;
-
-    result   := 0;
-    negative := false;
-    start    := 0;
-
-    if s[0] == #char "-" {
-        negative = true;
-        start    = 1;
-    }
-
-    for i: start..s.count - 1 {
-        ch := s[i];
-        if ch < #char "0" || ch > #char "9"  return 0, false;
-        result = result * 10 + (cast(int)(ch - #char "0"));
-    }
-
-    if negative  result = -result;
-    return result, true;
-}
-
-// -----------------------------------------------------------------------------
-//  Game Loop
-// -----------------------------------------------------------------------------
-
+# Main Game Loop
+This game loop gets initializes the Tic Tac Toe board, obtains standard input from the console, and allows the human player and computer AI to make moves on the board. When the game ends, we break out of the game loop and end the program.
+```jai
 main :: () {
     board: Board;   // Zero-initialised by default — all cells are EMPTY.
 
