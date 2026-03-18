@@ -107,6 +107,52 @@ a: int = 127;
 function(cast(u8) a);
 ```
 
+## Writing switch instead of using if-case
+**Problem:** Jai has no `switch` keyword. The equivalent is `if variable == {` followed by `case` statements. Beginners instinctively reach for `switch`:
+```cpp
+// ❌ WRONG - switch does not exist
+switch x {
+    case 0: print("zero\n");
+    case 1: print("one\n");
+}
+```
+**Solution:** Use `if variable == {` followed by `case` statements. Note also that each `case` ends with a semicolon, not a colon.
+```jai
+// ✅ CORRECT - use the correct Jai if-case statement
+if x == {
+case 0;  print("zero\n");
+case 1;  print("one\n");
+case;    print("other\n");  // default
+}
+```
+
+## Putting break inside if-case expecting it to exit the case
+**Problem:** In C-style languages, `break` exits a `switch` case. In Jai, `break` inside an `if-case` tries to `break` out of an enclosing loop, not the `case` block. Cases in Jai don't fall through by default, so no `break` is needed at all.
+
+```
+for 0..5 {
+    if it == {
+    case 2;
+        print("two\n");
+        break;  // ❌ WRONG - this breaks the for loop, not the case!
+    case 3;
+        print("three\n");
+    }
+}
+```
+**Solution:** Do not write break inside a case. Cases in Jai don't fall through by default, so no `break` is needed at all. If you actually want C-style fallthrough, use `#through;` explicitly.
+```
+// ✅ CORRECT - don't write break inside a case
+for 0..5 {
+    if it == {
+    case 2;  print("two\n");
+    case 3;  print("three\n");
+    }
+}
+```
+
+
+
 ## No new keyword — it's a regular function New
 **Problem:** In C++, `new` is a built-in keyword. In Jai, `New` is just a regular function call. The allocator is controlled through the context, not by overloading `operator new`:
 ```cpp
