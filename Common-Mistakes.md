@@ -151,7 +151,41 @@ for 0..5 {
 }
 ```
 
+## Writing else if as two words in an if-case
+**Problem:** There's no `else if` analog inside `if-case` blocks. Adding extra `else if` blocks after you've opened an `if x == {` is wrong — just keep writing `case` statements.
+```jai
+// ❌ WRONG - mixing if-else with if-case
+if x == {
+case 0;
+    print("zero\n");
+else if x == 1     // syntax error
+    print("one\n");
+}
+```
+**Solution:** `else if` is only valid in a regular `if/else` `if/else` chain, not inside a `if x == {}` block.
+```
+// ✅ CORRECT - just add more cases
+if x == {
+case 0;  print("zero\n");
+case 1;  print("one\n");
+}
+```
 
+## Forgetting the == in an if-case block
+**Problem:** The `if-case` syntax requires `if variable ==  {` — the `==` is not optional. Forgetting it produces either a compile error or unexpected behavior.
+```jai
+// ❌ WRONG - missing '==' operator after the 'if-case'
+if x {
+case 0;  print("zero\n");
+}
+```
+**Solution:** Put the `==` after the variable.
+```
+// ✅ CORRECT - Put the `==` after the variable.
+if x == {
+case 0;  print("zero\n");
+}
+```
 
 ## No new keyword — it's a regular function New
 **Problem:** In C++, `new` is a built-in keyword. In Jai, `New` is just a regular function call. The allocator is controlled through the context, not by overloading `operator new`:
@@ -255,6 +289,25 @@ func :: () {
     print("hello\n");
 }
 ```
+
+## Accessing enum members without the type prefix
+**Problem:** Enum values must be prefixed with the enum type name (or accessed via `.` shorthand when the type is already known from context). Bare names won't resolve:
+```
+Direction :: enum { NORTH; SOUTH; EAST; WEST; }
+
+// ❌ WRONG - bare name
+d := NORTH;
+```
+**Solution:** Access the Enum Value with the enum type name or the `.` shorthand when the type is known.
+```
+Direction :: enum { NORTH; SOUTH; EAST; WEST; }
+// ✅ CORRECT - full qualification
+d := Direction.NORTH;
+
+// ✅ CORRECT - shorthand dot when the type is known from context
+d: Direction = .NORTH;
+```
+
 
 ## Misunderstanding defer inside loops
 `defer` in Jai executes at the end of the current scope, not the end of the function. Inside a loop body, a deferred statement runs at the end of each loop iteration, not when the function returns. This differs from what some people expect coming from Go as well.
