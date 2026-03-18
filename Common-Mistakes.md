@@ -210,6 +210,24 @@ func :: () {
 }
 ```
 
+## Misunderstanding defer inside loops
+`defer` in Jai executes at the end of the current scope, not the end of the function. Inside a loop body, a deferred statement runs at the end of each loop iteration, not when the function returns. This differs from what some people expect coming from Go as well.
+
+```jai
+for 0..2 {
+    defer print("deferred\n");
+    print("loop body\n");
+}
+
+// Output:
+// loop body
+// deferred
+// loop body
+// deferred
+// loop body
+// deferred
+```
+
 ## Print Mistakes
 **Problem:** Jai's print doesn't use C-style format specifiers. % is a universal placeholder:
 ```cpp
@@ -381,6 +399,27 @@ int val = *b;
 // ✅ CORRECT - using the '*' for getting the address.
 b: *int;
 val := b.*;   // also correct
+```
+
+## Using commas instead of semicolons in struct bodies
+**Problem:** Struct members are separated by semicolons, not commas. This trips people up because many languages (and even Jai's own struct initializers) use commas.
+```jai
+// ❌ WRONG - commas between struct members
+Vec3 :: struct {
+    x: float,
+    y: float,
+    z: float
+}
+```
+
+**Solution:** Separate struct members by semicolons instead of commas.
+```jai
+// ✅ CORRECT - semicolons between struct members
+Vec3 :: struct {
+    x: float;
+    y: float;
+    z: float;
+}
 ```
 
 ## No -> for pointer member access
