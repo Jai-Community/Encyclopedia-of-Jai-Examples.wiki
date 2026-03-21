@@ -730,7 +730,7 @@ seed_rng :: () {
 
 ## Main Game Loop
 This game loop gets initializes the Tic Tac Toe board, obtains standard input from the console, and allows the human player and computer AI to make moves on the board. When the game ends, we break out of the game loop and end the program.
-```
+```jai
 main :: () {
     seed_rng();
 
