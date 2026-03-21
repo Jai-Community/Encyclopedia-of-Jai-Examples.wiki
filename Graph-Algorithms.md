@@ -1336,3 +1336,244 @@ Note that greedy coloring does not guarantee the globally minimum number of colo
 * `array_free(...)` — explicit memory cleanup (no garbage collector!)
 * `g.num_vertices` - 1 used in `for vertex: 1..num_vertices - 1` — ranges are inclusive on both ends
 * `defer` could be used here to ensure `array_free` is called, but was kept explicit for clarity
+
+# A* Pathfinding with Manhatten Distance
+
+This is an A* pathfinding implementation using a Manhattan distance heuristic. The goal is to find the shortest route through a grid from a start point `S` to a goal `G`, navigating around walls `#`.
+
+The key idea - `f_cost = g_cost + h_cost`
+Every tile we consider gets a score made of two parts:
+
+* `g_cost` — how many steps it took to actually reach this tile from the start
+* `h_cost` — our guess of how far this tile is from the goal (the Manhattan distance — just count horizontal + vertical steps, ignoring walls)
+
+We always explore whichever tile has the lowest combined score first. This is what makes A* smarter than a blind search — the heuristic steers us toward the goal rather than wandering everywhere.
+
+## Definitions
+We define a `Vector2i` which is a Vector of two integers, the different directions one can move in, and a definition of the Manhattan distance.
+```
+#import "Basic";
+
+Vector2i :: struct {
+    x: int;
+    y: int;
+}
+
+Node :: struct {
+    pos:    Vector2i;
+    g_cost: int;  // cost from start
+    h_cost: int;  // heuristic cost to goal
+    parent: *Node;
+}
+
+f_cost :: (node: Node) -> int {
+    return node.g_cost + node.h_cost;
+}
+
+abs :: (x: int) -> int {
+    if x < 0 then {
+        x = -x;
+    }
+    return x;
+}
+
+manhattan :: (a: Vector2i, b: Vector2i) -> int {
+    return abs(a.x - b.x) + abs(a.y - b.y);
+}
+
+DIRS :: Vector2i.[
+    .{  0, -1 },  // up
+    .{  0,  1 },  // down
+    .{ -1,  0 },  // left
+    .{  1,  0 },  // right
+];
+
+
+print_grid :: (grid: [][] bool, path: [..] Vector2i, start: Vector2i, goal: Vector2i) {
+    for y: 0..grid.count - 1 {
+        for x: 0..grid[0].count - 1 {
+            pos := Vector2i.{ x, y };
+
+            is_start := pos.x == start.x && pos.y == start.y;
+            is_goal  := pos.x == goal.x  && pos.y == goal.y;
+
+            on_path := false;
+            for path {
+                if it.x == pos.x && it.y == pos.y {
+                    on_path = true;
+                    break;
+                }
+            }
+
+            if      is_start        print("S ");
+            else if is_goal         print("G ");
+            else if grid[y][x]      print("# ");
+            else if on_path         print(". ");
+            else                    print("  ");
+        }
+        print("\n");
+    }
+}
+```
+
+## A Star Algorithm Implementation
+This is the algorithm procedure:
+* Put the start tile in the **open list** (tiles we know about but haven't explored yet)
+* Pick whichever open tile has the lowest score
+* If it's the goal — we're done, trace back through parents to recover the path
+* Otherwise, move it to the **closed list** (tiles we've fully explored) and look at its neighbours
+* For each neighbour, skip it if it's a wall or already explored. Otherwise add it to the open list, recording the current tile as its parent
+* Repeat until we find the goal or run out of tiles
+
+Each node stores a pointer to its `parent` — the tile we came from. Once we reach the goal, we just follow those parent pointers back to the start, then reverse the result to get the path in the right order.
+
+```
+// Returns the path from start to goal, or an empty array if no path found.
+astar :: (grid: [][] bool, start: Vector2i, goal: Vector2i) -> [..] Vector2i {
+    rows := grid.count;
+    cols := grid[0].count;
+
+    in_bounds :: (pos: Vector2i, rows: int, cols: int) -> bool {
+        return pos.x >= 0 && pos.x < cols && pos.y >= 0 && pos.y < rows;
+    }
+
+    open:   [..] *Node;
+    closed: [..] *Node;
+
+    start_node := New(Node);
+    start_node.pos    = start;
+    start_node.g_cost = 0;
+    start_node.h_cost = manhattan(start, goal);
+    start_node.parent = null;
+    array_add(*open, start_node);
+
+    while open.count > 0 {
+
+        // Pick the open node with lowest f_cost.
+        best_index := 0;
+        for i: 1..open.count - 1 {
+            if f_cost(open[i].*) < f_cost(open[best_index].*) {
+                best_index = i;
+            }
+        }
+
+        current := open[best_index];
+
+        // Reconstruct path if we reached the goal.
+        if current.pos.x == goal.x && current.pos.y == goal.y {
+            path: [..] Vector2i;
+            node := current;
+            while node != null {
+                array_add(*path, node.pos);
+                node = node.parent;
+            }
+
+            // Reverse so path runs start -> goal.
+            begin := 0;
+            end   := path.count - 1;
+            while begin < end {
+                path[begin], path[end] = path[end], path[begin];
+                begin += 1;
+                end   -= 1;
+            }
+            return path;
+        }
+
+        // Move current from open -> closed.
+        open[best_index] = open[open.count - 1];
+        open.count -= 1;
+        array_add(*closed, current);
+
+        // Explore neighbours.
+        for dir: DIRS {
+            neighbour_pos := Vector2i.{ current.pos.x + dir.x, current.pos.y + dir.y };
+
+            if !in_bounds(neighbour_pos, rows, cols)  continue;
+            if grid[neighbour_pos.y][neighbour_pos.x] continue;  // wall
+
+            // Skip if already in closed list.
+            already_closed := false;
+            for closed {
+                if it.pos.x == neighbour_pos.x && it.pos.y == neighbour_pos.y {
+                    already_closed = true;
+                    break;
+                }
+            }
+            if already_closed continue;
+
+            tentative_g := current.g_cost + 1;
+
+            // Check if neighbour is already in open list.
+            existing: *Node = null;
+            for open {
+                if it.pos.x == neighbour_pos.x && it.pos.y == neighbour_pos.y {
+                    existing = it;
+                    break;
+                }
+            }
+
+            if existing {
+                // Update if we found a cheaper route.
+                if tentative_g < existing.g_cost {
+                    existing.g_cost = tentative_g;
+                    existing.parent = current;
+                }
+            } else {
+                neighbour := New(Node);
+                neighbour.pos    = neighbour_pos;
+                neighbour.g_cost = tentative_g;
+                neighbour.h_cost = manhattan(neighbour_pos, goal);
+                neighbour.parent = current;
+                array_add(*open, neighbour);
+            }
+        }
+    }
+
+    empty: [..] Vector2i;
+    return empty;  // no path found
+}
+
+main :: () {
+    // true = wall, false = open
+    map: [8][8] bool = .[
+        .[ false, false, false, false, false, false, false, false ],
+        .[ false, false, true,  false, false, false, false, false ],
+        .[ false, false, true,  false, true,  true,  true,  false ],
+        .[ false, false, true,  false, false, false, false, false ],
+        .[ false, false, true,  true,  true,  false, false, false ],
+        .[ false, false, false, false, false, false, false, false ],
+        .[ false, false, false, false, false, false, false, false ],
+        .[ false, false, false, false, false, false, false, false ],
+    ];
+
+    // Build a [] [] bool (array view of rows) from the fixed grid.
+    rows: [8] [] bool;
+    for i: 0..7  rows[i] = map[i];
+    grid: [] [] bool = rows;
+
+    start := Vector2i.{ 0, 0 };
+    goal  := Vector2i.{ 7, 7 };
+
+    path := astar(grid, start, goal);
+
+    if path.count > 0 {
+        print("Path found! % steps\n", path.count - 1);
+        print_grid(grid, path, start, goal);
+    } else {
+        print("No path found.\n");
+    }
+}
+```
+
+## Expected Output
+```
+Path found! 14 steps
+S
+.   #
+.   #   # # #
+.   #
+.   # # #
+. . . . . . . .
+              .
+              G
+```
