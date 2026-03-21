@@ -3,7 +3,7 @@
 A linked list is a data structure in which elements are not stored such that elements can be randomly accessed in a contiguous memory block, but rather each node in a linked list points to the next. A linked list is a collection of nodes that allows for efficient insertion or removal of elemnts from any position in a sequence during iteration.
 
 In Jai, we can define a linked list using the following syntax:
-```
+```jai
 Node :: struct {
     data: int;
     next: *Node;
@@ -11,7 +11,7 @@ Node :: struct {
 ```
 
 And we can create a simple printing function for a linked list like this:
-```
+```jai
 print_linked_list :: (node: *Node) {
     print("[");
     while node {
@@ -24,7 +24,7 @@ print_linked_list :: (node: *Node) {
 
 ## Create a Node
 This function instantiates a node using the allocator.
-```
+```jai
 create_node :: (value: int) -> *Node {
     node := New(Node);
     node.data = value;
@@ -35,7 +35,7 @@ create_node :: (value: int) -> *Node {
 
 ## Appending Front
 Unlike adding to the back, appending to the front is a quick four lines of code. 
-```
+```jai
 append_front :: (head: **Node, data: int) {
     new_node := New(Node);
     new_node.data = data;
@@ -46,7 +46,7 @@ append_front :: (head: **Node, data: int) {
 
 ## Appending Back
 This is a function to append an element to the end of a linked list. We initialize the element, traverse to the end, and append to the end. 
-```
+```jai
 // create a node at the end of the list.
 append :: (head: *Node, data: int) {
     assert(head != null);
@@ -69,7 +69,7 @@ append :: (head: *Node, data: int) {
 
 This function inserts a new element into an already sorted linked list.
 
-```
+```jai
 insert_sorted :: (head: **Node, value: int) {
     new_node := create_node(value);
 
@@ -94,7 +94,7 @@ insert_sorted :: (head: **Node, value: int) {
 
 ## Removing Elements
 A function to remove all elements of a particular value from a linked list.
-```
+```jai
 remove_value :: (head: *Node, value: int) {
     if !head return;
     previous := head;
@@ -111,7 +111,7 @@ remove_value :: (head: *Node, value: int) {
 ```
 ## Search Value
 This function traverses all the linked list nodes and attempts to find the node with the parameter value. Returns the node if it could find it, else return null.
-```
+```jai
 search :: (head: *Node, value: int) -> *Node {
     current := head;
     while current {
@@ -126,7 +126,7 @@ search :: (head: *Node, value: int) -> *Node {
 
 ## Find Index
 This function finds the index of the linked list node with the value parameter. Returns -1 if no such node exists.
-```
+```jai
 // Returns position (0-indexed), or -1 if not found
 find_index :: (head: *Node, value: int) -> int {
     current := head;
@@ -146,7 +146,7 @@ find_index :: (head: *Node, value: int) -> int {
 
 ## Get Value at Index
 These functions take as input an index position and returns the node and value found at that position.
-```
+```jai
 get_at :: (head: *Node, position: int) -> *Node {
     current := head;
     index := 0;
@@ -171,7 +171,7 @@ get_value_at :: (head: *Node, position: int) -> found: bool, value: int {
 
 This function traverses the linked list in linear time O(n) and calculates the number of nodes in the list.
 
-```
+```jai
 length :: (head: *Node) -> int {
     count := 0;
     current := head;
@@ -187,7 +187,7 @@ length :: (head: *Node) -> int {
 
 ## Reverse Linked List
 This function reverses the given linked list such that the beginning of the list becomes the end and the end becomes the beginning.
-```
+```jai
 reverse :: (head: **Node) {
     previous: *Node = null;
     current := head.*;
@@ -206,7 +206,7 @@ reverse :: (head: **Node) {
 # Binary Search Tree
 A binary tree is a hierarchical data structure where each node has at most two children: a left child and a right child. In Jai, we can implement this elegantly using structs and pointers.
 
-```
+```jai
 Tree :: struct {
     data: int;
     left:  *Tree;
@@ -216,7 +216,7 @@ Tree :: struct {
 
 ## Creating a New Node
 This function allocates a new tree node on the heap and initializes it with the given value.
-```
+```jai
 create_node :: (value: int) -> *Tree {
     node := New(Tree);
     node.data = value;
@@ -228,7 +228,7 @@ create_node :: (value: int) -> *Tree {
 
 ## Inserting into a Binary Search Tree
 For a binary search tree (BST), we maintain the property that all values in the left subtree are less than the node's value, and all values in the right subtree are greater.
-```
+```jai
 insert :: (root: **Tree, value: int) {
     // If tree is empty, create the root
     if !root.* {
@@ -250,7 +250,7 @@ insert :: (root: **Tree, value: int) {
 
 This traversal visits nodes in sorted order for a BST.
 
-```
+```jai
 traverse_inorder :: (root: *Tree) {
     if !root return;
     
@@ -262,7 +262,7 @@ traverse_inorder :: (root: *Tree) {
 
 ## Pre-Order Traversal
 This traversal visits nodes starting from the root, doing the left side, and then the right side of the Binary Search Tree.
-```
+```jai
 traverse_preorder :: (root: *Tree) {
     if !root return;
     
@@ -274,7 +274,7 @@ traverse_preorder :: (root: *Tree) {
 
 ## Post-Order Traversal
 This traversal visits nodes starting from the left side, the right side, and then the root of the Binary Search Tree.
-```
+```jai
 traverse_postorder :: (root: *Tree) {
     if !root return;
     
@@ -287,7 +287,7 @@ traverse_postorder :: (root: *Tree) {
 ## Find a Value in the Binary Search Tree
 This function searches for whether a node with a particular value appears in the binary search tree. It returns `null` if a value is not found. This performs a search in logarithmic time O(log n).
 
-```
+```jai
 search :: (root: *Tree, value: int) -> *Tree {
     // Base cases: empty tree or value found
     if !root || root.data == value {
@@ -307,7 +307,7 @@ search :: (root: *Tree, value: int) -> *Tree {
 ## Finding the Minimum of the Binary Search Tree
 
 This function finds the tree node with the smallest value of a binary search tree.
-```
+```jai
 find_minimum :: (root: *Tree) -> *Tree {
     if !root return null;
     
@@ -322,7 +322,7 @@ find_minimum :: (root: *Tree) -> *Tree {
 ## Finding the Maximum of the Binary Search Tree
 This function finds the tree node with the largest value of a binary search tree.
 
-```
+```jai
 find_maximum :: (root: *Tree) -> *Tree {
     if !root return null;
     
@@ -339,7 +339,7 @@ Deletion is the most complex operation. We need to handle three cases:
 * Node has no children (leaf node)
 * Node has one child
 * Node has two children
-```
+```jai
 delete :: (root: **Tree, value: int) {
     if !root.* return;
     
@@ -385,7 +385,7 @@ delete :: (root: **Tree, value: int) {
 ## Counting Binary Search Tree Nodes
 
 This function traverses the tree, recursively counting the number of nodes in the left and right sub-trees.
-```
+```jai
 count_nodes :: (root: *Tree) -> int {
     if !root return 0;
     return 1 + count_nodes(root.left) + count_nodes(root.right);
@@ -396,7 +396,7 @@ count_nodes :: (root: *Tree) -> int {
 
 This function finds the height of a tree. The height of a tree is the length of the path from the root to the deepest node in the tree.
 
-```
+```jai
 height :: (root: *Tree) -> int {
     if !root return 0;
     
@@ -416,7 +416,7 @@ max :: (a: int, b: int) -> int {
 
 This function frees up the entire binary search tree. We recursively traverse the left and right subtrees of the root, freeing up the subtrees. At the end, we free up the root. It is best to set a fixed lifetime for the tree, allocate the tree in a temporary storage arena allocator, and free up the entire tree using `reset_temporary_storage();`. This function could be useful if the program logic is such that lifetimes of pointers is hard to track.
 
-```
+```jai
 free_tree :: (root: *Tree) {
     if !root return;
     
