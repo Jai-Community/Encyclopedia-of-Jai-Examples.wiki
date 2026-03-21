@@ -1,20 +1,20 @@
 # Polymorphic Add
 A polymorphic add returns the sum of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
-```
+```jai
 add :: (a: $T, b: T) -> T {
     return a + b;
 }
 ```
 # Polymorphic Sub
 A polymorphic sub returns the difference of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
-```
+```jai
 sub :: (a: $T, b: T) -> T {
     return a + b;
 }
 ```
 # Polymorphic Multiply
 A polymorphic multiply returns the product of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
-```
+```jai
 multiply :: (a: $T, b: T) -> T {
     return a * b;
 }
@@ -22,7 +22,7 @@ multiply :: (a: $T, b: T) -> T {
 
 # Polymorphic Divide
 A polymorphic divide returns the division of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
-```
+```jai
 divide :: (a: $T, b: T) -> T {
     return a / b;
 }
@@ -30,7 +30,7 @@ divide :: (a: $T, b: T) -> T {
 
 # Polymorphic Max
 A polymorphic max returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
-```
+```jai
 max :: (a: $T, b: T) -> T {
     if a > b return a;
     return b;
@@ -39,7 +39,7 @@ max :: (a: $T, b: T) -> T {
 
 # Polymorphic Min
 A polymorphic min returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
-```
+```jai
 min :: (a: $T, b: T) -> T {
     if a < b return a;
     return b;
@@ -48,7 +48,7 @@ min :: (a: $T, b: T) -> T {
 
 # Polymorphic Absolute Value
 A polymorphic absolute value function that transforms a negative value into a positive value and leaves the positive value alone. This function generalizes across all sorts of different number types such as `s64`, `s32`, `s8`, `float32`, and `float64`.
-```
+```jai
 abs :: (x: $T) -> T {
     if x < 0 {
         x = -x;
@@ -61,7 +61,7 @@ abs :: (x: $T) -> T {
 # Polymorphic Linear Search
 
 A linear search that iterates across an array to find a value that is equivalent to the provided given parameter.
-```
+```jai
 linear_search :: (array: [] $T, value: T) -> int {
     for ele, i : array {
         if ele == value {
@@ -74,7 +74,7 @@ linear_search :: (array: [] $T, value: T) -> int {
 
 # Polymorphic Clamp
 Clamping is the process of limiting a value to a range between a minimum and a maximum value. As a polymorphic procedure, this function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
-```
+```jai
 clamp :: (a: $T, min: T, max: T) -> T {
     if a < min {
         return min;
@@ -89,7 +89,7 @@ clamp :: (a: $T, min: T, max: T) -> T {
 # Polymorphic Reverse
 
 A function to reverse all elements in the array such that the first element is the last element and vice versa.
-```
+```jai
 reverse :: (array: [] $T) {
     begin := 0;
     end := array.count - 1;
@@ -103,7 +103,7 @@ reverse :: (array: [] $T) {
 
 # Polymorphic Fill
 This function fills an entire array with a specified value.
-```
+```jai
 fill :: (array: [] $T, value: T) {
     for *element: array {
         element.* = value;
@@ -113,7 +113,7 @@ fill :: (array: [] $T, value: T) {
 
 # Polymorphic Count Occurances
 This function counts how many times a value appears in an array.
-```
+```jai
 count_occurrences :: (array: []$T, value: T) -> int {
     count := 0;
     for element: array {
@@ -127,7 +127,7 @@ count_occurrences :: (array: []$T, value: T) -> int {
 
 # Polymorphic Sum of Array Elements
 This function calculates the sum of all elements in an array.
-```
+```jai
 sum :: (array: []$T) -> T {
     total: T = 0;
     for element: array {
@@ -139,7 +139,7 @@ sum :: (array: []$T) -> T {
 
 # Polymorphic Average of Array Elements
 This function calculates the average value of array elements.
-```
+```jai
 average :: (array: []$T) -> T {
     if array.count == 0 return 0;
     
@@ -157,7 +157,7 @@ average :: (array: []$T) -> T {
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform a bubble sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 
-```
+```jai
 bubble_sort :: (array:[] $T, $comparison: (T, T) -> bool) {
 
     sorted := false;
@@ -179,7 +179,7 @@ bubble_sort :: (array:[] $T, $comparison: (T, T) -> bool) {
 ```
 
 We call the same bubble sort for both integer and float types, and do both ascending and descending sort.
-```
+```jai
 main :: () {
     // array of integers
     array_integers := int.[1, 3, 2, 5, 4, 6, 9, 8, 7];
@@ -213,7 +213,7 @@ main :: () {
 ```
 
 We can apply our sort on custom structs such as the follow `Person` struct and use bubble sort to sort the `Person` arrays by age or arrange the `Person` array in alphabetical order.
-```
+```jai
 Person :: struct {
     name: string;
     age: int;
@@ -254,7 +254,7 @@ main :: () {
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform an insertion sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
 
-```
+```jai
 insertion_sort :: (array: [] $T, $compare: (T, T) -> bool) {
     i := 1;
     while i < array.count {
@@ -272,7 +272,7 @@ insertion_sort :: (array: [] $T, $compare: (T, T) -> bool) {
 
 We call the same insertion sort for both integer and float types.
 
-```
+```jai
 main :: () {
     array_integers := int.[5,3,6,7,1,2];
     insertion_sort(array_integers, (a,b) => a < b);
@@ -286,7 +286,7 @@ main :: () {
 ## Selection Sort
 
 We can use the `$T` to indicate that a type is polymorphic. We can transform a selection sort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
-```
+```jai
 selection_sort :: (array: [] $T, $compare: (T, T) -> bool) {
     N := array.count - 1;
     for i : 0..N {
@@ -302,7 +302,7 @@ selection_sort :: (array: [] $T, $compare: (T, T) -> bool) {
 }
 ```
 We call the same selection sort for both integer and float types.
-```
+```jai
 main :: () {
     array_integers := int.[5,3,6,7,1,2];
     selection_sort(array_integers, (a,b) => a < b);
@@ -316,7 +316,7 @@ main :: () {
 
 ## Heapsort
 We can use the `$T` to indicate that a type is polymorphic. We can transform a heapsort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
-```
+```jai
 heapsort :: (array: [] $T, $compare: (T,T)->bool) {
     heapify(array, compare);
     end := array.count;
@@ -364,7 +364,7 @@ parent :: (i: int) -> int {
 }
 ```
 We call the same polymorphic merge sort code for both floats and integers. This mergesort generalizes across many different types and avoids code duplication across different data types.
-```
+```jai
 main :: () {
     array_integers := int.[5, 1, 7, 2, 4, 3, 6, 8, 9];
     heapsort(array_integers, (a,b) => a < b);
@@ -380,7 +380,7 @@ main :: () {
 
 ## Mergesort
 We can use the `$T` to indicate that a type is polymorphic. We can transform a mergesort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
-```
+```jai
 merge_sort :: (arr: [] $T, $compare: (T,T) -> bool) {
     // Merge two subarrays L and M into arr
     merge :: (arr: [] $T, p: int, q: int, r: int, $compare: (T,T) -> bool) {
@@ -438,7 +438,7 @@ merge_sort :: (arr: [] $T, $compare: (T,T) -> bool) {
 }
 ```
 We call the same polymorphic merge sort code for both ascending and descending arrays. This mergesort generalizes across many different types and avoids code duplication.
-```
+```jai
 main :: () {
   arr := int.[6, 5, 12, 10, 9, 1];
   merge_sort(arr, (a,b) => a < b);
@@ -451,7 +451,7 @@ main :: () {
 
 ## Quicksort
 We can use the `$T` to indicate that a type is polymorphic. We can transform a quicksort algorithm such that it can take in integer, string, float, and many other different kinds of types as input. We can generalize the function across many different types and avoid code duplication.
-```
+```jai
 quicksort :: (array: [] $T, $compare: (T,T) -> bool) {
 
     partition :: (array: [] $T, low: int, high: int, $compare: (T,T) -> bool) -> int {
@@ -484,7 +484,7 @@ quicksort :: (array: [] $T, $compare: (T,T) -> bool) {
 }
 ```
 We call the same quicksort for both integer and float types.
-```
+```jai
 main :: () {
     array_integers := int.[5,3,6,7,1,2];
     quicksort(array_integers, (a,b) => a < b);
@@ -500,7 +500,7 @@ main :: () {
 
 This is some code to shuffle an array using the Fischer-Yates shuffle algorithm. One can define a `random_s64` function to make the casting to make the code more aesthetically pleasing to read. This algorithm works across of sorts of different data types, e.g. floats, integers, strings, user defined objects, etc.
 
-```
+```jai
 random_s64 :: () -> s64 {
     r := (random_get() & 0x7FFF_FFFF);
     return cast(s64)r;
@@ -516,7 +516,7 @@ shuffle :: (array: [] $T) {
 ```
 
 Here is a while loop version of the code:
-```
+```jai
 shuffle :: (array: [] $T) {
     i := array.count - 1;
     while i >= 1 {
@@ -532,7 +532,7 @@ shuffle :: (array: [] $T) {
 ## Map
 Map is a higher-order function that applies a given function to each element of a data structure. One can write a basic map in the following way. 
 
-```
+```jai
 map :: (array: [] $T, $function: (T) -> T) -> [] T {
     answer := NewArray(array.count, T);
     N := array.count - 1;
@@ -555,7 +555,7 @@ main :: () {
 
 Filter is a higher-order function that iterates through a data structure and produces a new data structure containing only the elements that satisfies the given function conditional as `true`.
 
-```
+```jai
 filter :: (array: [] $T, $function: (T) -> bool) -> [] T {
     answer: [..] T;
     for ele : array {
@@ -582,7 +582,7 @@ main :: () {
 
 Reduce is a higher-order function that iterates through a data structure and produces a value based the interaction of the elements of the array and the element being computed.
 
-```
+```jai
 reduce :: (array: [] $T, $function: (T,T) -> T) -> T {
     answer: T;
     for ele : array {
