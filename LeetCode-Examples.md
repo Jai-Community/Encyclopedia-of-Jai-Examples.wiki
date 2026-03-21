@@ -1460,6 +1460,36 @@ two_sum :: (nums: [] int, value: int) -> int, int {
 }
 ```
 
+# Flip Square Submatrix Vertically
+You are given an `m x n` integer matrix `grid`, and three integers `x`, `y`, and `k`.
+
+The integers `x` and `y` represent the row and column indices of the top-left corner of a square submatrix and the integer `k` represents the size (side length) of the square submatrix.
+
+Your task is to flip the submatrix by reversing the order of its rows vertically.
+
+Return the updated matrix.
+
+## Solution
+```
+reverse_submatrix :: (grid: [][] int, x: int, y: int, k: int) -> [][] int {
+    i := 0;
+    k_div_2 := k / 2;
+    while i <  k_div_2 {
+        j := 0;
+        while j < k {
+            temp := grid[x + i][y + j];
+            grid[x + i][y + j] = grid[x + k - i - 1][y + j];
+            grid[x + k - i - 1][y + j] = temp;
+            j += 1;
+        }
+        i += 1;
+    }
+
+    return grid;
+}
+```
+
+
 # Minimum Changes to Make Alternating Binary Strings
 **Problem:** You are given a string s consisting only of the characters `'0'` and `'1'`. In one operation, you can change any `'0'` to `'1'` or vice versa.
 
