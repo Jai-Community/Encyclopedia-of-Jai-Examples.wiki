@@ -317,3 +317,481 @@ main :: () {
     }
 }
 ```
+
+# Tic Tac Toe Monte Carlo Tree Search
+
+```
+// =============================================================================
+//  Tic-Tac-Toe with AI — Monte Carlo Tree Search (MCTS)
+//  Written in the Jai Programming Language
+// =============================================================================
+//
+//  Build & Run:
+//      jai tictactoe_mcts.jai       (compiles using the x64 or LLVM backend)
+//      ./tictactoe_mcts             (Linux / macOS)
+//      tictactoe_mcts.exe           (Windows)
+//
+//  How MCTS works (four phases, repeated N times per move):
+//
+//    1. SELECTION   — walk the existing tree, picking children by UCB1 score
+//                     until we reach a node that is not fully expanded.
+//    2. EXPANSION   — add one new child node for an unexplored move.
+//    3. SIMULATION  — play out the game randomly from that child (rollout).
+//    4. BACKPROP    — walk back up the tree, updating wins/visits on every
+//                     ancestor node.
+//
+//  After all iterations the root picks the child with the most visits.
+//  UCB1 formula:   score = wins/visits + C * sqrt(ln(parent_visits)/visits)
+//  where C = sqrt(2) balances exploration vs exploitation.
+//
+// =============================================================================
+
+#import "Basic";
+#import "Random";
+#import "Math";     // for log, sqrt
+#if OS == .WINDOWS {
+    #import "Windows";
+    kernel32 :: #system_library "kernel32";
+    ReadConsoleA  :: (hConsoleHandle: HANDLE, buff : *u8,
+                      chars_to_read : s32,  chars_read : *s32,
+                      lpInputControl := *void ) -> bool #foreign kernel32;
+} else {
+    #import "POSIX";
+}
+
+// -----------------------------------------------------------------------------
+//  Constants
+// -----------------------------------------------------------------------------
+
+BOARD_SIZE    :: 9;
+EMPTY         :: 0;
+PLAYER_X      :: 1;   // Human
+PLAYER_O      :: 2;   // AI (MCTS)
+
+MCTS_ITERATIONS :: 10000;   // Higher = stronger AI, but slower response
+UCB_C           :: 1.41421; // sqrt(2) exploration constant
+
+// Win-line table: 8 lines × 3 cell indices each
+WIN_LINES :: int.[
+    0,1,2,  3,4,5,  6,7,8,  // rows
+    0,3,6,  1,4,7,  2,5,8,  // cols
+    0,4,8,  2,4,6,           // diagonals
+];
+
+// -----------------------------------------------------------------------------
+//  Board
+// -----------------------------------------------------------------------------
+
+Board :: struct {
+    cells : [BOARD_SIZE] int;   // 0=empty, 1=X, 2=O
+}
+
+// Check if 'player' has won. Returns true on the first matching line found.
+check_winner :: (board: Board, player: int) -> bool {
+    for i : 0..7 {
+        a := WIN_LINES[i*3+0];
+        b := WIN_LINES[i*3+1];
+        c := WIN_LINES[i*3+2];
+        if board.cells[a] == player &&
+           board.cells[b] == player &&
+           board.cells[c] == player   return true;
+    }
+    return false;
+}
+
+is_board_full :: (board: Board) -> bool {
+    for cell : board.cells {
+        if cell == EMPTY return false;
+    }
+    return true;
+}
+
+// Returns PLAYER_X, PLAYER_O, -1 for draw, or 0 if game is still in progress.
+game_result :: (board: Board) -> int {
+    if check_winner(board, PLAYER_X) return PLAYER_X;
+    if check_winner(board, PLAYER_O) return PLAYER_O;
+    if is_board_full(board)          return -1;   // draw
+    return 0;                                      // ongoing
+}
+
+// Fill 'out' with the indices of all empty cells.
+// Returns the number of empty cells found.
+get_empty_cells :: (board: Board, out: *[BOARD_SIZE] int) -> int {
+    count := 0;
+    for i : 0..BOARD_SIZE-1 {
+        if board.cells[i] == EMPTY {
+            out.*[count] = i;
+            count += 1;
+        }
+    }
+    return count;
+}
+
+print_board :: (board: Board) {
+    print("\n");
+    for row : 0..2 {
+        for col : 0..2 {
+            idx  := row * 3 + col;
+            cell := board.cells[idx];
+            // ifx is Jai's ternary operator
+            sym  := ifx cell == PLAYER_X then "X"
+                    else ifx cell == PLAYER_O then "O"
+                    else cast(string)(tprint("%", idx + 1));
+            print(" %", sym);
+            if col < 2 print(" |");
+        }
+        print("\n");
+        if row < 2 print("---+---+---\n");
+    }
+    print("\n");
+}
+
+read_from_standard_input :: (ch: *u8, n: u64) -> int {
+    #if OS == .WINDOWS {
+        stdin := GetStdHandle( STD_INPUT_HANDLE );
+        bytes_read: s32 = 0;
+        ReadConsoleA(stdin, ch, cast(s32)n, *bytes_read);
+        return bytes_read;
+    } else {
+        bytes_read := read(STDIN_FILENO, ch, n);
+        return bytes_read;
+    }
+}
+
+// -----------------------------------------------------------------------------
+//  MCTS Node
+//
+//  In Jai, structs are plain data.  Self-referential pointers (*MCTS_Node) are
+//  fine; the struct is declared at file scope so the compiler knows the full
+//  layout before any procedures reference it.
+// -----------------------------------------------------------------------------
+
+MCTS_Node :: struct {
+    board         : Board;       // board state at this node
+    move          : int;         // which cell index led to this state (-1 = root)
+    player        : int;         // which player is to move NEXT from this node
+    parent        : *MCTS_Node;
+
+    // Children are stored in a dynamic array [..] — grows on demand
+    children      : [..] *MCTS_Node;
+
+    // Unexplored moves for the node (filled at creation, shrinks as we expand)
+    unexplored     : [BOARD_SIZE] int;
+    unexplored_count : int;
+
+    visits        : int;
+    wins          : float;       // fractional: win=1, draw=0.5, loss=0
+}
+
+// Allocate and initialise a new node.
+// 'New(T)' in Jai heap-allocates one T (like C's malloc + memset 0).
+new_node :: (board: Board, move: int, player: int, parent: *MCTS_Node) -> *MCTS_Node {
+    node := New(MCTS_Node);
+    node.board   = board;
+    node.move    = move;
+    node.player  = player;
+    node.parent  = parent;
+    node.visits  = 0;
+    node.wins    = 0.0;
+
+    // Populate unexplored moves from the board's empty cells
+    node.unexplored_count = get_empty_cells(board, *node.unexplored);
+    return node;
+}
+
+// Recursively free the entire subtree rooted at 'node'.
+// 'free(ptr)' is the Jai Basic-module equivalent of C's free().
+free_tree :: (node: *MCTS_Node) {
+    for child : node.children  free_tree(child);
+    array_free(node.children);
+    free(node);
+}
+
+// True once every legal move from this node has a child.
+is_fully_expanded :: (node: *MCTS_Node) -> bool {
+    return node.unexplored_count == 0;
+}
+
+is_terminal :: (node: *MCTS_Node) -> bool {
+    return game_result(node.board) != 0;
+}
+
+// -----------------------------------------------------------------------------
+//  UCB1 — Upper Confidence Bound (exploration / exploitation trade-off)
+// -----------------------------------------------------------------------------
+
+ucb1_score :: (node: *MCTS_Node, parent_visits: int) -> float {
+    if node.visits == 0 return 1.0e30;   // unvisited nodes get infinite priority
+
+    exploitation := node.wins / cast(float) node.visits;
+    exploration  := UCB_C * sqrt(log(cast(float) parent_visits) /
+                                 cast(float) node.visits);
+    return exploitation + exploration;
+}
+
+// Choose the child with the highest UCB1 value.
+best_uct_child :: (node: *MCTS_Node) -> *MCTS_Node {
+    best      : *MCTS_Node = null;
+    best_score := -1.0e30;
+
+    for child : node.children {
+        score := ucb1_score(child, node.visits);
+        if score > best_score {
+            best_score = score;
+            best       = child;
+        }
+    }
+    return best;
+}
+
+// -----------------------------------------------------------------------------
+//  PHASE 1 — Selection
+//  Walk down the tree using UCB1 until we hit a non-terminal, non-fully-
+//  expanded node.
+// -----------------------------------------------------------------------------
+
+select_node :: (root: *MCTS_Node) -> *MCTS_Node {
+    node := root;
+    while !is_terminal(node) && is_fully_expanded(node) {
+        node = best_uct_child(node);
+    }
+    return node;
+}
+
+// -----------------------------------------------------------------------------
+//  PHASE 2 — Expansion
+//  Pick one random unexplored move, create a child node for it.
+// -----------------------------------------------------------------------------
+
+expand :: (node: *MCTS_Node) -> *MCTS_Node {
+    if is_terminal(node) return node;  // can't expand a finished game
+
+    // Pick a random unexplored move by swapping it to the end and shrinking
+    // the unexplored slice — avoids the need for a separate visited-flag array.
+    r   := cast(int)(random_get() % cast(u32) node.unexplored_count);
+    move := node.unexplored[r];
+
+    // Swap chosen move with the last unexplored entry, then shrink
+    node.unexplored[r]                         = node.unexplored[node.unexplored_count - 1];
+    node.unexplored_count -= 1;
+
+    // Build the child board by applying the move
+    new_board        := node.board;
+    new_board.cells[move] = node.player;
+
+    // Next player: toggle between PLAYER_X (1) and PLAYER_O (2)
+    next_player := ifx node.player == PLAYER_X then PLAYER_O else PLAYER_X;
+
+    child := new_node(new_board, move, next_player, node);
+    array_add(*node.children, child);
+    return child;
+}
+
+// -----------------------------------------------------------------------------
+//  PHASE 3 — Simulation (Rollout)
+//  Play randomly until the game ends. Returns the winner (PLAYER_X, PLAYER_O,
+//  or -1 for a draw).
+// -----------------------------------------------------------------------------
+
+simulate :: (node: *MCTS_Node) -> int {
+    board  := node.board;
+    player := node.player;
+
+    while true {
+        result := game_result(board);
+        if result != 0 return result;
+
+        // Gather empty cells and pick one at random
+        empties   : [BOARD_SIZE] int;
+        emp_count := get_empty_cells(board, *empties);
+
+        r    := cast(int)(random_get() % cast(u32) emp_count);
+        move := empties[r];
+
+        board.cells[move] = player;
+        player = ifx player == PLAYER_X then PLAYER_O else PLAYER_X;
+    }
+
+    return -1;   // unreachable, but satisfies the compiler
+}
+
+// -----------------------------------------------------------------------------
+//  PHASE 4 — Backpropagation
+//  Walk from 'node' back to the root, updating visits and wins.
+//  The score is always recorded from the perspective of the node's *parent*
+//  (i.e. the player who just moved to reach this node).
+// -----------------------------------------------------------------------------
+
+backpropagate :: (node: *MCTS_Node, result: int, ai_player: int) {
+    current := node;
+    while current != null {
+        current.visits += 1;
+
+        // The player who made the move that led TO 'current' is the *parent's*
+        // current player.  We award the win to whoever owns this node's move.
+        mover := ifx current.parent != null then current.parent.player else -99;
+
+        if result == -1 {
+            current.wins += 0.5;   // draw — both sides share half a point
+        } else if result == mover {
+            current.wins += 1.0;   // the player who moved here won
+        }
+        // else: opponent won — no points added for this node
+
+        current = current.parent;
+    }
+}
+
+// -----------------------------------------------------------------------------
+//  Top-level MCTS search
+//  Runs MCTS_ITERATIONS selection/expansion/simulation/backprop cycles,
+//  then returns the index of the move with the most visits at the root.
+// -----------------------------------------------------------------------------
+
+mcts_best_move :: (board: Board, ai_player: int) -> int {
+    // The root node represents the state *before* the AI moves.
+    // 'ai_player' is the player whose turn it is at the root.
+    root := new_node(board, -1, ai_player, null);
+    defer free_tree(root);   // 'defer' runs when this scope closes — clean up
+
+    for 0..MCTS_ITERATIONS-1 {
+        // --- Selection ---
+        selected := select_node(root);
+
+        // --- Expansion ---
+        expanded := ifx is_terminal(selected) then selected else expand(selected);
+
+        // --- Simulation ---
+        result := simulate(expanded);
+
+        // --- Backpropagation ---
+        backpropagate(expanded, result, ai_player);
+    }
+
+    // Pick the child with the most visits (most robust policy)
+    best_move   := -1;
+    best_visits := -1;
+    for child : root.children {
+        if child.visits > best_visits {
+            best_visits = child.visits;
+            best_move   = child.move;
+        }
+    }
+
+    return best_move;
+}
+
+// -----------------------------------------------------------------------------
+//  Input helpers
+// -----------------------------------------------------------------------------
+
+read_line :: () -> string {
+    builder: String_Builder;
+    init_string_builder(*builder);
+    defer free_buffers(*builder);
+
+    while true {
+        ch: u8;
+        bytes_read := read_from_standard_input(*ch, 1);
+        if bytes_read <= 0     break;
+        if ch == #char "\n"    break;
+        if ch == #char "\r"    continue;
+        append(*builder, ch);
+    }
+    return builder_to_string(*builder);
+}
+
+// Returns (value, ok).  Multiple return values are a first-class Jai feature.
+parse_int :: (s: string) -> (int, bool) {
+    if s.count == 0 return 0, false;
+    result   := 0;
+    negative := false;
+    start    := 0;
+    if s[0] == #char "-" { negative = true; start = 1; }
+    for i : start..s.count-1 {
+        ch := s[i];
+        if ch < #char "0" || ch > #char "9" return 0, false;
+        result = result * 10 + cast(int)(ch - #char "0");
+    }
+    if negative result = -result;
+    return result, true;
+}
+
+// Seed the RNG using the current wall-clock time so each run differs.
+seed_rng :: () {
+    t := cast(u32)(seconds_since_init() * 1_000_000.0);
+    random_seed(t);
+}
+
+// -----------------------------------------------------------------------------
+//  Main game loop
+// -----------------------------------------------------------------------------
+
+main :: () {
+    seed_rng();
+
+    board : Board;   // zero-initialised — all cells are EMPTY
+
+    print("=== Tic-Tac-Toe (MCTS AI) ===\n");
+    print("You are X. The AI is O.\n");
+    print("Enter a number 1-9 matching the board position:\n");
+    print(" 1 | 2 | 3\n---+---+---\n 4 | 5 | 6\n---+---+---\n 7 | 8 | 9\n");
+    print("AI will run % simulations per move.\n\n", MCTS_ITERATIONS);
+
+    current_player := PLAYER_X;   // Human goes first
+
+    while true {
+        print_board(board);
+
+        if current_player == PLAYER_X {
+            // ---- Human turn ----
+            move := -1;
+            while true {
+                print("Your move (1-9): ");
+                input := read_line();
+                defer free(input);
+
+                value, ok := parse_int(input);
+                if !ok || value < 1 || value > 9 {
+                    print("Invalid input. Please enter a number from 1 to 9.\n");
+                    continue;
+                }
+
+                idx := value - 1;
+                if board.cells[idx] != EMPTY {
+                    print("Cell % is already taken. Try again.\n", value);
+                    continue;
+                }
+                move = idx;
+                break;
+            }
+            board.cells[move] = PLAYER_X;
+
+        } else {
+            // ---- AI turn (MCTS) ----
+            print("AI is thinking (running % iterations)...\n", MCTS_ITERATIONS);
+
+            t0       := seconds_since_init();
+            ai_move  := mcts_best_move(board, PLAYER_O);
+            elapsed  := seconds_since_init() - t0;
+
+            board.cells[ai_move] = PLAYER_O;
+            print("AI played position % (took %.3fs)\n", ai_move + 1, elapsed);
+        }
+
+        // Check end conditions
+        result := game_result(board);
+        if result != 0 {
+            print_board(board);
+            if result == PLAYER_X         print("You win! Congratulations!\n");
+            else if result == PLAYER_O    print("AI wins! Better luck next time.\n");
+            else                          print("It's a draw!\n");
+            break;
+        }
+
+        // Toggle player
+        current_player = ifx current_player == PLAYER_X then PLAYER_O else PLAYER_X;
+    }
+}
+```
+
