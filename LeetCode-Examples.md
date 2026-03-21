@@ -8,7 +8,7 @@ This page will describe:
 **Problem:** Fizz buzz is a group word game for children to teach them about division. Players take turns to count incrementally, replacing any number divisible by three with the word "fizz", and any number divisible by five with the word "buzz", and any number divisible by both three and five with the word "fizzbuzz". Fizz buzz has been used as an interview screening device for software engineers.
 
 ## While Loop Solution
-```
+```jai
 main :: () {
 
     i := 1;
@@ -31,7 +31,7 @@ main :: () {
 
 ## For Loop Solution
 
-```
+```jai
 main :: () {
 
     for i : 1..100 {
@@ -71,7 +71,7 @@ FizzBuzz
 Return the array in the form `[x1,y1,x2,y2,...,xn,yn]`.
 
 ## Solution
-```
+```jai
 shuffle :: (nums: [] int, n: int) -> [..] int {
     ans: [..] int;
     i := 0;
@@ -95,7 +95,7 @@ shuffle :: (nums: [] int, n: int) -> [..] int {
 **Problem:** Given an integer `n` and an integer `start`, define an array `nums` where `nums[i] = start + 2 * i` (0-indexed) and `n == nums.length`. Return the bitwise XOR of all elements of nums.
 
 ## Solution
-```
+```jai
 xor_operation :: (n: int, start: int) -> int {
     value := 0;
     i := 0;
@@ -119,7 +119,7 @@ Given n, the number of stones in the heap, return true if you can win the game a
 
 ## Naive Solution
 One can simulate the entire game of nim and the turns and the possibilities using a variation of minimax. This will take exponential time to complete.
-```
+```jai
 can_win_nim :: (n: int) -> bool {
     if n <= 1 {
         return n == 1;
@@ -130,7 +130,7 @@ can_win_nim :: (n: int) -> bool {
 
 ## Optimized Solution
 Nim can be optimally solved by just figuring out whether `n` is divisible by 4 or not. This takes O(1) constant time.
-```
+```jai
 can_win_nim :: (n: int) -> bool {
     return (n % 4) != 0;
 }
@@ -143,7 +143,7 @@ Consider the number of unique elements in nums to be `k​​​​​​​​�
 
 The first k elements of nums should contain the unique numbers in sorted order. The remaining elements beyond index `k - 1` can be ignored.
 ## Solution
-```
+```jai
 remove_duplicates :: (nums: [] int) -> int {
     unique := 1;
     number := nums[0];
@@ -167,7 +167,7 @@ Given a string n that represents a positive decimal integer, return the minimum 
 
 ## Solution
 The minimum amount of partitions is equivalent to the largest digit in the string, so loop over the string and find the maximum digit.
-```
+```jai
 min_partitions :: (n: string) -> int {
     numbers := 0;
     i := 0;
@@ -194,7 +194,7 @@ Given an integer n, return any valid n-bit gray code sequence.
 
 ## Solution
 
-```
+```jai
 gray_code :: (n: int) -> [..] int {
     result: [..] int;
     totalCodes := (1 << n) - 1;
@@ -212,7 +212,7 @@ gray_code :: (n: int) -> [..] int {
 
 ## Solution
 
-```
+```jai
 reverse :: (x: int) -> int {
     negative := 0;
     if x < 0 {
@@ -244,7 +244,7 @@ Given a binary string `s` ​​​​​without leading zeros, return true​�
 
 ## Solution
 
-```
+```jai
 check_ones_segment :: (s: string) -> bool {
     i := 0;
     while i < s.count {
@@ -273,7 +273,7 @@ check_ones_segment :: (s: string) -> bool {
 
 ## Solution
 If the number is less than or equal to 0, then it cannot have a prime factor other than 2, 3, and 5. A negative number must have a negative number as a factor, so this rules out all negative numbers. We keep dividing the number by 2, 3, 5 as long as the number is divisible by those elements. If the number is 1 at the end, we know it is an ugly number.
-```
+```jai
 is_ugly :: (n: int) -> bool {
     if n >= 1 && n <= 3 {
         return true;
@@ -299,7 +299,7 @@ is_ugly :: (n: int) -> bool {
 
 ## Solution
 Using xor on the same number twice resets the value to zero. And using xor with a value and zero will set the answer to the value. By using bit manipulation, one can get the correct answer by looping over all array values and applying xor on all array values.
-```
+```jai
 single_number :: (nums:[] int) -> int {
     value := 0;
     for num : nums {
@@ -313,8 +313,7 @@ single_number :: (nums:[] int) -> int {
 **Problem:** Given an integer array nums where every element appears three times except for one, which appears exactly once. Find the single element and return it. You must implement a solution with a linear runtime complexity and use only constant extra space.
 
 ## Solution
-TODO:
-```
+```jai
 single_number :: (nums: [] int) -> int {
     ones := 0;
     twos := 0;
@@ -331,7 +330,7 @@ single_number :: (nums: [] int) -> int {
 **Problem:** Given an integer array nums of `2n` integers, group these integers into `n` pairs (a1, b1), (a2, b2), ..., (an, bn) such that the sum of min(ai, bi) for all i is maximized. Return the maximized sum.
 
 ## Solution
-```
+```jai
 array_pair_sum :: (nums: [] int) -> int {
     sort(nums);
     sum := 0;
@@ -352,7 +351,7 @@ The **Hamming distance** between two integers is the number of positions at whic
 
 We can obtain the bits which are different by doing `x ^ y`. After using xor to find the bit differences between x and y, we can do a popcount on the bits to count the number of bits which are different.
 
-```
+```jai
 hamming_distance :: (x: int, y: int) -> int {
     bits := x ^ y;
     count := 0;
@@ -368,7 +367,7 @@ hamming_distance :: (x: int, y: int) -> int {
 **Problem:** Given an integer `n`, return true if it is a power of two. Otherwise, return false.
 ## Solution
 A negative number cannot be a power of two, since two is a positive number and negative powers cannot be derived from positive numbers. A number that is a power of two has only a singular bit set and the rest of the bits of the number is zero. Therefore using `n &= n - 1;` is sufficient for figuring out whether a number is a power of two.
-```
+```jai
 is_power_of_two :: (n: int) -> bool {
     if n <= 0 return false;
     n &= n-1;
@@ -382,7 +381,7 @@ is_power_of_two :: (n: int) -> bool {
 ## Solution
 We can use the Sieve of Eratosthenes to calculate the number of prime numbers.
 
-```
+```jai
 count_primes :: (n: int) -> int {
     numbers := NewArray(n, bool);
     for i : 0..n-1 {
@@ -418,7 +417,7 @@ Each element `nums[i]` represents the maximum length of a forward jump from inde
 Return the minimum number of jumps to reach index n - 1. The test cases are generated such that you can reach index n - 1.
 
 ## Solution
-```
+```jai
 jump :: (nums: [] int) -> int {
     res := 0;
     l := 0;
@@ -443,7 +442,7 @@ jump :: (nums: [] int) -> int {
 Given an integer `num_rows`, return the first `num_rows` of Pascal's triangle. In Pascal's triangle, each number is the sum of the two numbers directly above it. Assume `1 <= num_rows <= 300`.
 ## Solution
 The base case is that the top of the triangle has an array with a singular element `1`. For the rest of the triangle, set the beginning and end of the triangle arrays to 1, and calculate each value as the sum of two numbers from the previous row. Append the completed array to the triangle.
-```
+```jai
 generate :: (num_rows: int) -> [][] int {
     pascal_triangle: [][] int = NewArray(num_rows, ([] int));
     first := NewArray(1, int);
@@ -473,7 +472,7 @@ Given a 0-indexed integer array nums of length n and an integer k, return the nu
 
 ## Solution
 Use a nested loop to iterate over all the pairs of numbers and increment the count if (i * j) equals k.
-```
+```jai
 count_pairs :: (nums: [] int, k: int) -> int {
     count := 0;
     i := 0;
@@ -502,7 +501,7 @@ An input string is valid if:
 * Every close bracket has a corresponding open bracket of the same type.
 ## Solution
 Push the character into the stack if it is a '(', '{' or '['. Pop if it is not. Pop the character and check that there is a matching character.
-```
+```jai
 is_valid :: (s: string) -> bool {
     braces: [..] u8;
     i := 0;
@@ -537,7 +536,7 @@ is_valid :: (s: string) -> bool {
 
 We can create an array of bools where each bool corresponds to whether a number is within the range [0, n]. If a boolean value of a particular index is not within the range, then return that index.
 
-```
+```jai
 missing_number :: (nums: [] int) -> int {
     array := NewArray(nums.count + 1, bool);
     for * value : array {
@@ -562,7 +561,7 @@ Return the array after sorting it.
 
 ## Solution
 We modify the bubble sort algorithm. Instead of the using the conventional comparison swap, we swap based off of the popcount.
-```
+```jai
 popcount :: (x: int) -> int {
     answer := 0;
     while x  {
@@ -609,7 +608,7 @@ Roman numerals are formed by appending the conversions of decimal place values f
 Given an integer, convert it to a Roman numeral.
 
 ## Solution
-```
+```jai
 int_to_roman :: (num: int) -> string {
     ones := string.["","I","II","III","IV","V","VI","VII","VIII","IX"];
     tens := string.["","X","XX","XXX","XL","L","LX","LXX","LXXX","XC"];
@@ -640,7 +639,7 @@ Roman numerals are usually written largest to smallest from left to right. Howev
 * `C` can be placed before `D` (500) and `M` (1000) to make 400 and 900.
 Given a roman numeral, convert it to an integer.
 ## Solution
-```
+```jai
 roman_to_int :: (s: string) -> int {
     sum := 0;
     i := 0;
@@ -693,7 +692,7 @@ roman_to_int :: (s: string) -> int {
 **Problem:** Given the root of a binary tree and an integer `target_sum`, return `true` if the tree has a root-to-leaf path such that adding up all the values along the path equals `target_sum`. A leaf is a node with no children.
 ## Solution
 
-```
+```jai
 has_path_sum :: (root: *TreeNode, target_sum: int) -> bool {
     if !root {
         return false;
@@ -712,7 +711,7 @@ has_path_sum :: (root: *TreeNode, target_sum: int) -> bool {
 
 ## Solution
 We concatenate the binary values together. If the binary string exceeds the 1_000_000_000 + 7 value, we do a modulus to keep the value from overflowing.
-```
+```jai
 concatenated_binary :: (n: int) -> int {
     value := 1;
     shift := 1;
@@ -737,7 +736,7 @@ concatenated_binary :: (n: int) -> int {
 
 ## Solution
 Start with the smallest possible number with all set bits 1, and keep adding bits to the number in a loop until the number is greater or equal to `n`. When the number is `<= n`, return the value.
-```
+```jai
 smallest_number :: (n: int) -> int {
     sum := 1;
     while sum < n {
@@ -752,7 +751,7 @@ smallest_number :: (n: int) -> int {
 **Problem:** Given an integer array `nums`, find the subarray with the largest sum, and return its sum.
 
 ## Solution
-```
+```jai
 max_sub_array :: (nums: [] int) -> int {
     array := NewArray(nums.count, int);
     array[0] = nums[0];
@@ -776,7 +775,7 @@ The complement of an integer is the integer you get when you flip all the `0's` 
 Given an integer `n`, return its complement.
 
 ## Solution
-```
+```jai
 bitwise_complement :: (n: int) -> int {
     if n == 0 return 1;
 
@@ -798,7 +797,7 @@ On each day, you may decide to buy and/or sell the stock. You can only hold at m
 Find and return the maximum profit you can achieve.
 
 ## Solution
-```
+```jai
 max_profit :: (prices: [] int) -> int {
     profit := 0;
     min := prices[0];
@@ -833,7 +832,7 @@ It is guaranteed that you can always reach one for all test cases.
 
 ## Solution
 
-```
+```jai
 num_steps :: (s: string) -> int {
     num := 0;
     carry := 0;
@@ -876,7 +875,7 @@ Given an integer array `nums` representing the amount of money of each house, re
 
 ## Solution
 We can use dynamic programming to solve this problem.
-```
+```jai
 rob :: (nums: [] int) -> int {
     if nums.count == 1 {
         return nums[0];
@@ -905,8 +904,7 @@ We will use the integers 0, 1, and 2 to represent the color red, white, and blue
 
 You must solve this problem without using the library's sort function.
 ## Solution
-TODO: Give explaination.
-```
+```jai
 sort_colors :: (nums: [] int) {
     colors: [3] int = .[0, 0, 0];
     for n : nums {
@@ -928,7 +926,7 @@ Given a string s consisting of words and spaces, return the length of the **last
 
 ## Solution
 Start with the last character of the string and decrement backwards until one gets the first non-space string. That is the ending point of the last word. Then keep decrementing an integer while the characters are not spaces. When there is a space, stop and that marks the beginning of the last word. The time complexity of this solution is linear time O(n).
-```
+```jai
 length_of_last_word :: (s: string) -> int {
     endWordIndex := s.count - 1;
     while endWordIndex >= 0 && is_space(s[endWordIndex]) {
@@ -948,7 +946,7 @@ length_of_last_word :: (s: string) -> int {
 Given an integer array `nums` and an integer `k`, return `true` if there are two distinct indices `i` and `j` in the array such that `nums[i] == nums[j]` and `abs(i - j) <= k`.
 ## Naive Solution
 One can write a naive polynomial time solution to the problem using nested two nested for loops. This is the brute force approach.
-```
+```jai
 contains_nearby_duplicate :: (nums: [] int, k: int) -> bool {
     N := nums.count - 1;
     for i : 0..N {
@@ -964,7 +962,7 @@ contains_nearby_duplicate :: (nums: [] int, k: int) -> bool {
 
 ## Optimized Hash Table Implementation
 One can write an optimized hash table implementation. Store duplicate values in a hash table, and if a hash table hit occurs, compare if the index is such that `abs(j - i) <= k`.
-```
+```jai
 contains_nearby_duplicate :: (nums: [] int, k: int) -> bool {
     values: Table(int, int);
     i := 0;
@@ -985,7 +983,7 @@ contains_nearby_duplicate :: (nums: [] int, k: int) -> bool {
 
 ## Solution by sorting
 To solve the majority element problem, one can sort the array in order from least to greatest. Because the majority element appears more the `n / 2` times, the middle element of a sorted array will always contain the majority. Due to the nature of quicksort, this algorithm runs in O(n log n) time complexity and uses O(1) space.
-```
+```jai
 majority_element :: (nums: [] int) -> int {
     quicksort(nums);
     mid := nums.count / 2;
@@ -993,7 +991,7 @@ majority_element :: (nums: [] int) -> int {
 }
 ```
 Here is the relevant standard quicksort implementation to give more context to the solution above:
-```
+```jai
 quicksort :: (array: [] int) {
 
     partition :: (array: [] int, low: int, high: int) -> int {
@@ -1029,7 +1027,7 @@ quicksort :: (array: [] int) {
 ## Solution using a Hash Table
 One can also solve this problem using a Hash Table. The Hash Table key can track the set of values of the array, and the Hash Table value can keep track of the number of times the element appears in the array. At the end, iterate over all key-value pairs and select the key with the highest value. This algorithm runs in linear time O(n), but uses up O(n) memory because the Hash Table has to keep track of all possible elements the array could hold.
 
-```
+```jai
 majority_element :: (nums: [] int) -> int {
     table: Table(int, int);
     for n : nums {
@@ -1057,7 +1055,7 @@ majority_element :: (nums: [] int) -> int {
 **Problem:** Given an integer array of size `n`, find all elements that appear more than `n/3` times.
 
 ## Solution
-```
+```jai
 majority_element :: (nums: [] int) -> [] int {
     table: Table(int, int);
     for n : nums {
@@ -1086,7 +1084,7 @@ majority_element :: (nums: [] int) -> [] int {
 
 ## Solution
 
-```
+```jai
 range_bitwise_and :: (left: int, right: int) -> int {
     added := right & left;
     bit_mask := 1;
@@ -1116,7 +1114,7 @@ Given an array of strings operations containing a list of operations, return the
 
 ## Solution
 Loop through all operations and increment and decrement `x` based on the operation.
-```
+```jai
 finalValueAfterOperations :: (operations: [] string) -> int {
     x := 0;
     for op : operations {
@@ -1137,7 +1135,7 @@ Given the two integers `m` and `n`, return the number of possible unique paths t
 
 ## Solution
 
-```
+```jai
 unique_paths :: ($M: int, $N: int) {
     a: [M][N] int;
 
@@ -1162,7 +1160,7 @@ unique_paths :: ($M: int, $N: int) {
 **Problem:** Given the root of a complete binary tree, return the number of the nodes in the tree. Design an algorithm that runs in O(n) time complexity.
 
 The `TreeNode` data structure is defined as follows:
-```
+```jai
 TreeNode :: struct {
     data: int;
     left:  *TreeNode;
@@ -1172,7 +1170,7 @@ TreeNode :: struct {
 
 ## Solution
 At the base case, if the root is empty, we return 0. Else we count 1 node and recursively search the left and right branches of the tree node.
-```
+```jai
 count_nodes :: (root: *TreeNode) -> int {
     if !root {
         return 0;
@@ -1188,7 +1186,7 @@ count_nodes :: (root: *TreeNode) -> int {
 # Same Tree
 **Problem:** Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not. Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
 
-```
+```jai
 TreeNode :: struct {
     val: int;
     left: *TreeNode;
@@ -1198,7 +1196,7 @@ TreeNode :: struct {
 
 ## Solution
 Traverse the tree and its branches, checking if the values of each of the nodes are equivalent. Traverse the tree using recursion.
-```
+```jai
 is_same_tree :: (p: *TreeNode, q: *TreeNode) -> bool {
     if !p && !q {
        return true;
@@ -1221,8 +1219,7 @@ is_same_tree :: (p: *TreeNode, q: *TreeNode) -> bool {
 **Problem:** Given the root of a binary tree, check whether it is a mirror of itself (i.e., symmetric around its center).
 
 ## Solution
-TODO: Add description...
-```
+```jai
 is_symmetric :: (root: *TreeNode) -> bool {
     subtrees :: (left: *TreeNode, right: *TreeNode) -> bool {
         if !left && !right {
@@ -1257,7 +1254,7 @@ Return true if there is a cycle in the linked list. Otherwise, return false.
 
 ## Solution
 We can add visited nodes to a hash table. If a newly visited node matches a node found in the hash table, then we found a cycle and return true. Else we return false.
-```
+```jai
 has_cycle :: (head: *Node) -> bool {
     table: Table(*Node, void);
     while head {
@@ -1280,7 +1277,7 @@ You can return the answer in any order.
 
 ## Naive Solution
 We can use two nested loops to iterate over the array, examining all the possibilities and finding the two indices. This naive approach is slow and runs in polynomial time.
-```
+```jai
 two_sum :: (nums: [] int, value: int) -> int, int {
     N := nums.count - 1;
     for i : 0..N {
@@ -1297,7 +1294,7 @@ two_sum :: (nums: [] int, value: int) -> int, int {
 
 ## Optimized Solution
 We can use a hash table to store the values of the array and look up the difference. If the value is equivalent to the difference, then we have the solution to the two sum problem.
-```
+```jai
 two_sum :: (nums: [] int, target: int) -> int, int {
     values: Table(int, int);
     for num, i : nums {
@@ -1318,7 +1315,7 @@ two_sum :: (nums: [] int, target: int) -> int, int {
 Notice that the solution set must not contain duplicate triplets.
 
 ## Solution
-```
+```jai
 sort :: (nums: [] int) {
     // sort the numbers...
 }
@@ -1357,7 +1354,7 @@ three_sum :: (nums: [] int) -> [][] int {
 
 ## Solution
 Create a helper function to determine the number of factors and to sum up the factors. Filter out the numbers that do not have exactly four divisors and compute the sum.
-```
+```jai
 has_four_divisors :: (num: int) -> bool, int {
     max := num;
     count := 2;
@@ -1404,7 +1401,7 @@ A valid BST is defined as follows:
 
 ## Solution
 
-```
+```jai
 TreeNode :: struct {
     val: int;
     left: *TreeNode;
@@ -1441,7 +1438,7 @@ isValidBST :: (root: *TreeNode) -> bool {
 
 ## Hash Table Solution
 This is a much more optimized two sum solution using a hash table to store input. This solution runs in linear time.
-```
+```jai
 two_sum :: (nums: [] int, value: int) -> int, int {
     // Use the key to represent the array number.
     // Use the value to represent the array index.
@@ -1470,7 +1467,7 @@ Your task is to flip the submatrix by reversing the order of its rows vertically
 Return the updated matrix.
 
 ## Solution
-```
+```jai
 reverse_submatrix :: (grid: [][] int, x: int, y: int, k: int) -> [][] int {
     i := 0;
     k_div_2 := k / 2;
@@ -1498,7 +1495,7 @@ The string is called alternating if no two adjacent characters are equal. For ex
 Return the minimum number of operations needed to make `s` alternating.
 
 ## Solution
-```
+```jai
 min_operations :: (s: string) -> int {
     c: u8 = #char "0";
     value1 := 0;
@@ -1534,7 +1531,7 @@ Return an integer array pairs of length `n` where `pairs[i]` is the number of po
 
 ## Naive Solution
 We can solve this problem using the following brute force method.
-```
+```jai
 successful_pairs(spells: [] int, potions: [] int, success: int) {
     answer: [..] int;
     for spell, spell_index : spells {
@@ -1562,7 +1559,7 @@ All occurrences of a character must be replaced with another character while pre
 
 ## Solution
 Create two arrays, `array1` and `array2` to store mappings between individual characters from strings `s` to `t` and `t` to `s` respectively. If two characters map to the same character, then `return false`. Else `return true`.
-```
+```jai
 is_isomorphic :: (s: string, t: string) -> bool {
     array1: [256] u8;
     array2: [256] u8;
@@ -1589,7 +1586,7 @@ is_isomorphic :: (s: string, t: string) -> bool {
 
 ## Hash Table Solution
 Same solution and functionality as the array version, but with the `Table` instead.
-```
+```jai
 is_isomorphic :: (s: string, t: string) -> bool {
     table1: Table(u8, u8);
     table2: Table(u8, u8);
@@ -1619,7 +1616,7 @@ Return the maximum amount of water a container can store.
 
 ## Naive Solution
 One can naively simulate the solution to the problem in polynomial time. This is a basic solution that runs incredibly slow compared to a more optimized solution.
-```
+```jai
 max_area :: (height: [] int) -> int {
     max_value := 0;
     i := 0;
@@ -1639,7 +1636,7 @@ max_area :: (height: [] int) -> int {
 
 ## Optimized Solution
 This is a highly optimized solution to the problem that runs in linear time. For this solution, we track two indices: one starting at the beginning of the array and one at the last element of the array. We always move the pointer that points to the lower line.
-```
+```jai
 max_area :: (height: [] int) -> int {
     max_value := 0;
     i := 0;
@@ -1663,7 +1660,7 @@ max_area :: (height: [] int) -> int {
 **Problem:** Given an `m x n` grid of characters `board` and a string `word`, return true if word exists in the grid. The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
 ## Solution
 Recursively traverse the board up, down, left, right using depth first search. Mark the board as being visited by setting the value to zero. If the path does not work out, reset the value back to the original value.
-```
+```jai
 exist :: (board: [][] u8, word: string) -> bool {
 
     exist_helper :: (board: [][] u8, i: int, j: int, word: string) -> bool {
@@ -1724,7 +1721,7 @@ Given an array nums of distinct integers, return all the possible permutations. 
 
 ## Solution
 Utilize recursion to generate all possible permutations.
-```
+```jai
 permute :: (nums: [] int) -> [][]int {
     permute_helper :: (values: *[..][] int, nums: [] int, l: int, r: int) {
         if l == r {
@@ -1758,7 +1755,7 @@ Return the kth string of this list or return an empty string if there are less t
 
 ## Solution
 Use depth first search to iterate through all lexicographical happy strings, incrementing a counter when a happy string is computed. When the counter hits `k`, return the happy string corresponding to the counter.
-```
+```jai
 get_happy_string :: (n: int, k: int) -> string {
     s := NewArray(n + 1, u8);
     i := 0;
@@ -1813,7 +1810,7 @@ The algorithm for `my_atoi(s: string)` is as follows:
 Return the integer as the final result.
 ## Solution
 In this solution, we skip leading whitespace, handle the optional sign, and convert digits.
-```
+```jai
 my_atoi :: (s: string) -> int {
 
     i := 0;
@@ -1853,7 +1850,7 @@ For all leaves in the tree, consider the numbers represented by the path from th
 The test cases are generated so that the answer fits in a 32-bits integer.
 
 Use the following binary tree definition:
-```
+```jai
 TreeNode :: struct {
     val: int;
     left: *TreeNode;
@@ -1863,7 +1860,7 @@ TreeNode :: struct {
 
 ## Solution
 If the tree node is empty, then return immediately. Then calculate the root-to-node path by left shifting 1 and bitwise or on the node value. If it is a leaf node and both left or right node pointers are null, then add the number to the sum of the root-to-left path. Else recursively calculate the left and right branches of the tree.
-```
+```jai
 sum_root_to_leaf :: (root: *TreeNode) -> int {
     if !root  {
         return 0;
@@ -1898,7 +1895,7 @@ Each time you can either climb `1` or `2` steps. In how many distinct ways can y
 
 ## Solution
 Apply the dynamic programming methodology to solve the problem.
-```
+```jai
 climb_stairs :: (n: int) -> int {
     if n <= 2 {
         return n;
@@ -1923,8 +1920,7 @@ climb_stairs :: (n: int) -> int {
 **Problem:** You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money. Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1. You may assume that you have an infinite number of each kind of coin.
 
 ## Solution
-TODO: Add description.
-```
+```jai
 coin_change :: (coins: [] int, amount: int) -> int {
     array := NewArray(amount+1, int);
     array[0] = 0;
@@ -1963,7 +1959,7 @@ coin_change :: (coins: [] int, amount: int) -> int {
 
 ## Naive Solution Brute Force
 A naive way to solve this problem is using recursion, where we try to take or skip each coin recursively. The time complexity is exponential, since it recalculates the same subproblems multiple times.
-```
+```jai
 change :: (amount: int, coins: [] int) -> int {
 
     change_recursive :: (amount: int, coins: [] int, index: int) -> int {
@@ -1990,7 +1986,7 @@ change :: (amount: int, coins: [] int) -> int {
 
 ## Solution with Bottom Up Dynamic Programming
 Use a 1 dimensional dynamic programming array to store the values bottom up. Iterate through the coins first, then amount, ensuring correct order of combinations.
-```
+```jai
 change :: (amount: int, coins: [] int) -> int {
     //return change_recursive(amount, coins, 0);
     values := NewArray(int, amount + 1);
@@ -2007,7 +2003,7 @@ change :: (amount: int, coins: [] int) -> int {
 **Problem:** Given the root of a binary tree, return its *maximum* depth. A binary tree's **maximum depth** is the number of nodes along the longest path from the root node down to the farthest leaf node.
 
 Assume the following definition of a tree:
-```
+```jai
 TreeNode :: struct {
     val: int;
     left: *TreeNode;
@@ -2017,7 +2013,7 @@ TreeNode :: struct {
 
 ## Solution
 Recursive iterate over the left and right subtrees to find the maximum depth of a tree. If the tree is empty, then the depth is 0. 
-```
+```jai
 max_depth :: (root: *TreeNode) -> int {
     if !root {
         return 0;
@@ -2047,7 +2043,7 @@ For example, the first four strings in the above sequence are:
 Return the kth bit in Sn. It is guaranteed that k is valid for the given n.
 
 ## Solution
-```
+```jai
 invert :: (s: string) -> string {
     for i : 0..s.count-1 {
         s[i] ^= 1;
@@ -2083,8 +2079,7 @@ findKthBit :: (n: int, k: int) -> u8 {
 **Problem:** Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.
 
 ## Solution
-
-```
+```jai
 trap :: (height: [] int) -> int {
     if !height return 0;
 
@@ -2123,7 +2118,7 @@ The next permutation of an array of integers is the next lexicographically great
 Given an array of integers nums, find the next permutation of nums.
 
 ## Solution
-```
+```jai
 next_permutation :: (nums: [] int) {
     i := nums.count - 2;
     while i >= 0 && nums[i] >= nums[i + 1] {
@@ -2155,7 +2150,7 @@ next_permutation :: (nums: [] int) {
 **Problem:** Given an integer n, count the total number of digit 1 appearing in all non-negative integers less than or equal to n.
 
 ## Solution
-```
+```jai
 count_digit_one :: (n: int) -> int {
     if n <= 0 {
         return 0;
@@ -2193,7 +2188,7 @@ count_digit_one :: (n: int) -> int {
 Return the number of that contain the top-left element of the `grid`, and have a sum less than or equal to `k`.
 
 ## Solution
-```
+```jai
 count_sub_matrices :: (grid: [$M][$N] int, k: int) -> int {
     array: [M][N] int;
     array[0][0] = grid[0][0];
