@@ -1351,7 +1351,7 @@ We always explore whichever tile has the lowest combined score first. This is wh
 
 ## Definitions
 We define a `Vector2i` which is a Vector of two integers, the different directions one can move in, and a definition of the Manhattan distance.
-```
+```jai
 #import "Basic";
 
 Vector2i :: struct {
@@ -1416,7 +1416,7 @@ print_grid :: (grid: [][] bool, path: [..] Vector2i, start: Vector2i, goal: Vect
 }
 ```
 
-## A Star Algorithm Implementation
+## A Star Implementation
 This is the algorithm procedure:
 * Put the start tile in the **open list** (tiles we know about but haven't explored yet)
 * Pick whichever open tile has the lowest score
@@ -1427,7 +1427,7 @@ This is the algorithm procedure:
 
 Each node stores a pointer to its `parent` — the tile we came from. Once we reach the goal, we just follow those parent pointers back to the start, then reverse the result to get the path in the right order.
 
-```
+```jai
 // Returns the path from start to goal, or an empty array if no path found.
 astar :: (grid: [][] bool, start: Vector2i, goal: Vector2i) -> [..] Vector2i {
     rows := grid.count;
