@@ -1,8 +1,10 @@
+# Minimax with Alpha Beta Pruning
+
 This is a Tic Tac Toe Interactive Console Application that allows a person to play against an Artificial Intelligence that uses Alpha Beta Pruning.
 
 Alpha-Beta pruning is implemented as two running bounds `alpha/beta` passed into each recursive call. When `beta <= alpha`, the current branch can't possibly influence the result — so the loop breaks early, pruning the subtree. This reduces the worst-case search from `O(b^d)` to roughly `O(b^(d/2))` — a dramatic speedup.
 
-# Imports
+## Imports
 For the application, we import `Basic` for `print` and `String_Builder` to manipulate and concatenate strings from the console input from the terminal. To utilize the standard console input, we import `Windows` and `ReadConsoleA` for the Windows operating system and import `POSIX` for the Linux and MacOS operating system.
 ```jai
 #import "Basic";   // print, read_entire_file, etc.
@@ -18,7 +20,7 @@ For the application, we import `Basic` for `print` and `String_Builder` to manip
 }
 ```
 
-# Constants
+## Constants
 `PLAYER_X` is `1` and `PLAYER_O` is `-1`, allowing one to flip the current player by just computing `current_player *= -1`. When the board is `EMPTY`, it is zero.
 ```jai
 BOARD_SIZE  :: 9;   // 3x3 = 9 cells
@@ -39,7 +41,7 @@ WIN_LINES :: int.[
 ];
 ```
 
-# Data Structures
+## Data Structures
 Board is a plain struct with a static `[9] int` array. Zero-initialised by default (all `EMPTY`).
 
 `minimax` uses signed player encoding — `PLAYER_X = 1`, `PLAYER_O = -1`. Flipping the current player is just `current_player *= -1`, which neatly toggles between the two values.
@@ -51,7 +53,7 @@ Board :: struct {
 }
 ```
 
-# Board Utilities
+## Board Utilities
 Board Utilities include the ability to print the board state, the ability to check the winner of a board state, read and parse console standard input, check whether the board is full, make a move, and unmake the move. These utilities provide functionality to the Tic Tac Toe board.
 ```jai
 print_board :: (board: Board) {
@@ -175,7 +177,7 @@ parse_int :: (s: string) -> (int, bool) {
 }
 ```
 
-# Minimax with Alpha Beta Pruning
+## Minimax with Alpha Beta Pruning
 The AI plays as `PLAYER_O` (score `-1` is best for it).
 For Alpha-Beta pruning: we carry two bounds:
 * alpha = best score the maximiser `(X)` is guaranteed so far
@@ -246,7 +248,7 @@ find_best_move :: (board: *Board) -> int {
 }
 ```
 
-# Main Game Loop
+## Main Game Loop
 This game loop gets initializes the Tic Tac Toe board, obtains standard input from the console, and allows the human player and computer AI to make moves on the board. When the game ends, we break out of the game loop and end the program.
 ```jai
 main :: () {
@@ -319,33 +321,19 @@ main :: () {
 ```
 
 # Tic Tac Toe Monte Carlo Tree Search
+Monte Carlo Tree Search builds a search tree incrementally by running thousands of random game simulations. Each iteration has four phases:
 
-```
-// =============================================================================
-//  Tic-Tac-Toe with AI — Monte Carlo Tree Search (MCTS)
-//  Written in the Jai Programming Language
-// =============================================================================
-//
-//  Build & Run:
-//      jai tictactoe_mcts.jai       (compiles using the x64 or LLVM backend)
-//      ./tictactoe_mcts             (Linux / macOS)
-//      tictactoe_mcts.exe           (Windows)
-//
-//  How MCTS works (four phases, repeated N times per move):
-//
-//    1. SELECTION   — walk the existing tree, picking children by UCB1 score
-//                     until we reach a node that is not fully expanded.
-//    2. EXPANSION   — add one new child node for an unexplored move.
-//    3. SIMULATION  — play out the game randomly from that child (rollout).
-//    4. BACKPROP    — walk back up the tree, updating wins/visits on every
-//                     ancestor node.
-//
-//  After all iterations the root picks the child with the most visits.
-//  UCB1 formula:   score = wins/visits + C * sqrt(ln(parent_visits)/visits)
-//  where C = sqrt(2) balances exploration vs exploitation.
-//
-// =============================================================================
+* **Selection** — Starting from the root, walk down the existing tree by always choosing the child with the highest UCB1 score. UCB1 = `wins/visits + C·√(ln(parent_visits)/visits)`. The constant `C=√2` prevents the AI from over-committing to any single branch before it has enough evidence.
+* **Expansion** — When we reach a node that still has unexplored moves, we pick one at random and create a new child node. The `unexplored` array is implemented with a shrink-swap trick — swap the chosen entry to the end and decrement the count — avoiding any heap re-allocation.
+* **Simulation** — From the new child, play randomly to the end of the game. No tree is built here; this is a fast, cheap signal about whether the position is roughly good or bad.
+* **Backpropagation** — Walk back from the expanded node to the root, incrementing visits on every ancestor. Add `1.0` for a win, `0.5` for a draw, `0.0` for a loss, always relative to the player who made the move that led to each node.
 
+After all iterations, the root picks the most-visited child — not the highest win rate. Visit count is a more robust signal because the algorithm naturally spends more iterations on promising branches.
+
+## Imports
+For the application, we import `Basic` for `print` and `String_Builder` to manipulate and concatenate strings from the console input from the terminal. To utilize the standard console input, we import `Windows` and `ReadConsoleA` for the Windows operating system and import `POSIX` for the Linux and MacOS operating system.
+
+```jai
 #import "Basic";
 #import "Random";
 #import "Math";     // for log, sqrt
@@ -358,11 +346,11 @@ main :: () {
 } else {
     #import "POSIX";
 }
+```
 
-// -----------------------------------------------------------------------------
-//  Constants
-// -----------------------------------------------------------------------------
-
+## Constants
+`PLAYER_X` is `1` and `PLAYER_O` is `-1`, allowing one to flip the current player by just computing `current_player *= -1`. When the board is `EMPTY`, it is zero.
+```jai
 BOARD_SIZE    :: 9;
 EMPTY         :: 0;
 PLAYER_X      :: 1;   // Human
@@ -377,11 +365,12 @@ WIN_LINES :: int.[
     0,3,6,  1,4,7,  2,5,8,  // cols
     0,4,8,  2,4,6,           // diagonals
 ];
+```
 
-// -----------------------------------------------------------------------------
-//  Board
-// -----------------------------------------------------------------------------
+## Board Utilities
+Board Utilities include the ability to print the board state, the ability to check the winner of a board state, read and parse console standard input, check whether the board is full, make a move, and unmake the move. These utilities provide functionality to the Tic Tac Toe board.
 
+```jai
 Board :: struct {
     cells : [BOARD_SIZE] int;   // 0=empty, 1=X, 2=O
 }
@@ -458,6 +447,56 @@ read_from_standard_input :: (ch: *u8, n: u64) -> int {
     }
 }
 
+
+// -----------------------------------------------------------------------------
+//  Input helpers
+// -----------------------------------------------------------------------------
+
+read_line :: () -> string {
+    builder: String_Builder;
+    init_string_builder(*builder);
+    defer free_buffers(*builder);
+
+    while true {
+        ch: u8;
+        bytes_read := read_from_standard_input(*ch, 1);
+        if bytes_read <= 0     break;
+        if ch == #char "\n"    break;
+        if ch == #char "\r"    continue;
+        append(*builder, ch);
+    }
+    return builder_to_string(*builder);
+}
+
+// Returns (value, ok).  Multiple return values are a first-class Jai feature.
+parse_int :: (s: string) -> (int, bool) {
+    if s.count == 0 return 0, false;
+    result   := 0;
+    negative := false;
+    start    := 0;
+    if s[0] == #char "-" { negative = true; start = 1; }
+    for i : start..s.count-1 {
+        ch := s[i];
+        if ch < #char "0" || ch > #char "9" return 0, false;
+        result = result * 10 + cast(int)(ch - #char "0");
+    }
+    if negative result = -result;
+    return result, true;
+}
+```
+
+## Monte Carlo Tree Search
+Monte Carlo Tree Search is a decision-making algorithm used to choose optimal moves in complex problems—especially games—by combining random simulation with incremental learning of which choices work best.
+
+Instead of trying to calculate every possible outcome (which is often impossible), MCTS:
+
+* Simulates many random playthroughs from the current position
+* Learns which moves tend to lead to better outcomes
+* Gradually builds a tree of promising decisions
+
+
+This algorithm repeats the steps of selection, expansion, simulation, and backpropagation many times to achieve an accurate result. The more iterations done, the higher the probability of strong decision making.
+```jai
 // -----------------------------------------------------------------------------
 //  MCTS Node
 //
@@ -681,52 +720,17 @@ mcts_best_move :: (board: Board, ai_player: int) -> int {
     return best_move;
 }
 
-// -----------------------------------------------------------------------------
-//  Input helpers
-// -----------------------------------------------------------------------------
-
-read_line :: () -> string {
-    builder: String_Builder;
-    init_string_builder(*builder);
-    defer free_buffers(*builder);
-
-    while true {
-        ch: u8;
-        bytes_read := read_from_standard_input(*ch, 1);
-        if bytes_read <= 0     break;
-        if ch == #char "\n"    break;
-        if ch == #char "\r"    continue;
-        append(*builder, ch);
-    }
-    return builder_to_string(*builder);
-}
-
-// Returns (value, ok).  Multiple return values are a first-class Jai feature.
-parse_int :: (s: string) -> (int, bool) {
-    if s.count == 0 return 0, false;
-    result   := 0;
-    negative := false;
-    start    := 0;
-    if s[0] == #char "-" { negative = true; start = 1; }
-    for i : start..s.count-1 {
-        ch := s[i];
-        if ch < #char "0" || ch > #char "9" return 0, false;
-        result = result * 10 + cast(int)(ch - #char "0");
-    }
-    if negative result = -result;
-    return result, true;
-}
-
 // Seed the RNG using the current wall-clock time so each run differs.
 seed_rng :: () {
     t := cast(u32)(seconds_since_init() * 1_000_000.0);
     random_seed(t);
 }
 
-// -----------------------------------------------------------------------------
-//  Main game loop
-// -----------------------------------------------------------------------------
+```
 
+## Main Game Loop
+This game loop gets initializes the Tic Tac Toe board, obtains standard input from the console, and allows the human player and computer AI to make moves on the board. When the game ends, we break out of the game loop and end the program.
+```
 main :: () {
     seed_rng();
 
