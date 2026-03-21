@@ -320,7 +320,7 @@ main :: () {
 }
 ```
 
-# Tic Tac Toe Monte Carlo Tree Search
+# Monte Carlo Tree Search
 Monte Carlo Tree Search builds a search tree incrementally by running thousands of random game simulations. Each iteration has four phases:
 
 * **Selection** — Starting from the root, walk down the existing tree by always choosing the child with the highest UCB1 score. UCB1 = `wins/visits + C·√(ln(parent_visits)/visits)`. The constant `C=√2` prevents the AI from over-committing to any single branch before it has enough evidence.
@@ -485,7 +485,7 @@ parse_int :: (s: string) -> (int, bool) {
 }
 ```
 
-## Monte Carlo Tree Search
+## Monte Carlo Tree Search Implementation
 Monte Carlo Tree Search is a decision-making algorithm used to choose optimal moves in complex problems—especially games—by combining random simulation with incremental learning of which choices work best.
 
 Instead of trying to calculate every possible outcome (which is often impossible), MCTS:
