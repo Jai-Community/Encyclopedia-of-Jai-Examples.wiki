@@ -1,7 +1,7 @@
 # Polymorphic Linked List
 
 A polymorphic linked list can be defined by using a parenthesized struct with type parameters `T: Type`. To specify a different linked list type, just change the `T: Type` parameter to match what one desires. This approach allows one to create linked lists of integers, floats, strings, etc. and generalize the linked list data structure across all different types.
-```
+```jai
 Node :: struct(T: Type) {
     data: T;
     next: *Node(T);
@@ -11,7 +11,7 @@ Node :: struct(T: Type) {
 ## Print Linked List 1
 
 Given Linked List definition above, one can write a polymorphic print linked list function and specific `$T` parameter to allow the type of the function to be determined at compile time.
-```
+```jai
 print_linked_list :: (node: *Node($T)) {
     print("[");
     while node {
@@ -24,7 +24,7 @@ print_linked_list :: (node: *Node($T)) {
 ## Print Linked List 2
 
 This is another polymorphic print linked list, but instead of parameterizing the Node parameter the `$T`, one parameterizes the entire struct. This has the same functionality of the previous print, but slightly different error messages.
-```
+```jai
 print_linked_list :: (node: *$T/Node) {
     print("[");
     while node {
@@ -37,7 +37,7 @@ print_linked_list :: (node: *$T/Node) {
 
 ## Print Linked List 3
 This is a implicit polymorphism version of the print linked list function. This functions exactly the same as previous functions, except the polymorphism is implicit rather than explicit. Implicit polymorphism allows easy conversion of functions manipulating data structures into polymorphic functions, reducing friction when refactoring code into more polymorphic code.
-```
+```jai
 print_linked_list :: (node: *Node) {
     print("[");
     while node {
@@ -50,7 +50,7 @@ print_linked_list :: (node: *Node) {
 
 ## Instantiating a node
 This function instantiates a polymorphic linked list node. This function generalizes across all different types of nodes.
-```
+```jai
 create_node :: (value: $T) -> *Node(T) {
     node := New(Node(T));
     node.data = value;
@@ -61,7 +61,7 @@ create_node :: (value: $T) -> *Node(T) {
 
 ## Append Front 1
 Append front can be transformed into a polymorphic function in the following way.
-```
+```jai
 append_front :: (head: **Node($T), data: T) {
     new_node := New(Node(T));
     new_node.data = data;
@@ -72,7 +72,7 @@ append_front :: (head: **Node($T), data: T) {
 
 ## Append Front 2
 One can switch around the `$T` to the second parameter if one wants to.
-```
+```jai
 append_front :: (head: **Node(T), data: $T) {
     new_node := New(Node(T));
     new_node.data = data;
@@ -83,7 +83,7 @@ append_front :: (head: **Node(T), data: $T) {
 
 ## Append Front 3
 This is another way of writing a polymorphic append front.
-```
+```jai
 append_front :: (head: **$T/Node, data: T.T) {
     new_node := New(Node(T.T));
     new_node.data = data;
@@ -94,7 +94,7 @@ append_front :: (head: **$T/Node, data: T.T) {
 
 ## Append 1
 Append can be made into a polymorphic function using the following method.
-```
+```jai
 // create a node at the end of the list.
 append :: (head: *Node($T), data: T) {
     assert(head != null);
@@ -115,7 +115,7 @@ append :: (head: *Node($T), data: T) {
 
 ## Append 2
 Append can be made into a polymorphic function using the following method.
-```
+```jai
 // create a node at the end of the list.
 append :: (head: *Node, data: head.T) {
     assert(head != null);
@@ -136,7 +136,7 @@ append :: (head: *Node, data: head.T) {
 
 ## Insert Sorted 1
 This function inserts an element into a sorted linked list. This polymorphic function applies the `$T` on the Node parameterized struct.
-```
+```jai
 insert_sorted :: (head: **Node($T), value: T) {
     new_node := create_node(value);
 
@@ -161,7 +161,7 @@ insert_sorted :: (head: **Node($T), value: T) {
 
 ## Insert Sorted 2
 This is another function that inserts an element into a sorted linked list.
-```
+```jai
 insert_sorted2 :: (head: **$T/Node, value: T.T) {
     new_node := create_node(value);
 
@@ -186,7 +186,7 @@ insert_sorted2 :: (head: **$T/Node, value: T.T) {
 
 ## Remove Value 1
 This function traverses a linked list and removes all occurrences of a value from a linked list. This is a polymorphic function that uses `$T` polymorphism.
-```
+```jai
 remove_value :: (head: *Node($T), value: T) {
     if !head return;
     previous := head;
@@ -203,7 +203,7 @@ remove_value :: (head: *Node($T), value: T) {
 ```
 ## Remove Value 2
 This function traverses a linked list and removes all occurrences of a value from a linked list. This is another version of the polymorphic function.
-```
+```jai
 remove_value :: (head: *$T/Node, value: T.T) {
     if !head return;
     previous := head;
@@ -220,7 +220,7 @@ remove_value :: (head: *$T/Node, value: T.T) {
 ```
 ## Remove Value 3
 This function traverses a linked list and removes all occurrences of a value from a linked list. This is function that takes advantage of implicit polymorphism.
-```
+```jai
 remove_value3 :: (head: *Node, value: head.T) {
     if !head return;
     previous := head;
@@ -237,7 +237,7 @@ remove_value3 :: (head: *Node, value: head.T) {
 ```
 ## Search 1
 This is a polymorphic linked list search function where the Node has a polymorphic parameter `$T`.
-```
+```jai
 search :: (head: *Node($T), value: T) -> *Node(T) {
     current := head;
     while current {
@@ -252,7 +252,7 @@ search :: (head: *Node($T), value: T) -> *Node(T) {
 
 ## Search 2
 This is a polymorphic linked list search function where `$T` must be a parameterized struct of type `Node`.
-```
+```jai
 search :: (head: *$T/Node, value: T.T) -> *T {
     current := head;
     while current {
@@ -267,7 +267,7 @@ search :: (head: *$T/Node, value: T.T) -> *T {
 
 ## Search 3
 This is a polymorphic linked list search function using implicit polymorphism.
-```
+```jai
 search :: (head: *Node, value: head.T) -> type_of(head) {
     current := head;
     while current {
@@ -282,7 +282,7 @@ search :: (head: *Node, value: head.T) -> type_of(head) {
 
 ## Length 1
 This is a polymorphic linked list length function where the Node has a polymorphic parameter `$T`.
-```
+```jai
 length :: (head: *Node($T)) -> int {
     count := 0;
     current := head;
@@ -296,7 +296,7 @@ length :: (head: *Node($T)) -> int {
 
 ## Length 2
 This is a polymorphic linked list length function where `$T` must be a parameterized struct of type `Node`.
-```
+```jai
 length :: (head: *$T/Node) -> int {
     count := 0;
     current := head;
@@ -310,7 +310,7 @@ length :: (head: *$T/Node) -> int {
 
 ## Length 3
 This is a polymorphic linked list length function using implicit polymorphism.
-```
+```jai
 length :: (head: *Node) -> int {
     count := 0;
     current := head;
@@ -324,7 +324,7 @@ length :: (head: *Node) -> int {
 
 ## Reverse 1
 This is a polymorphic linked list reverse function where the Node has a polymorphic parameter `$T`.
-```
+```jai
 reverse1 :: (head: **Node($T)) {
     previous: *Node(T) = null;
     current := head.*;
@@ -339,7 +339,7 @@ reverse1 :: (head: **Node($T)) {
 ```
 ## Reverse 2
 This is a polymorphic linked list reverse function where `$T` must be a parameterized struct of type `Node`.
-```
+```jai
 reverse :: (head: **$T/Node) {
     previous: *T = null;
     current := head.*;
@@ -355,7 +355,7 @@ reverse :: (head: **$T/Node) {
 ```
 ## Reverse 3
 This is a polymorphic linked list reverse function using implicit polymorphism.
-```
+```jai
 reverse :: (head: **Node) {
     previous: type_of(head.*) = null;
     current := head.*;
@@ -372,7 +372,7 @@ reverse :: (head: **Node) {
 # Polymorphic Tree
 A binary tree is a hierarchical data structure where each node has at most two children: a left child and a right child. In Jai, we can implement this elegantly using structs and pointers.
 
-```
+```jai
 Tree :: struct(T: Type) {
     data: T;
     left:  *Tree(T);
@@ -382,7 +382,7 @@ Tree :: struct(T: Type) {
 
 ## Create Node
 This function allocates a new tree node on the heap and initializes it with the given value.
-```
+```jai
 create_node :: (value: $T) -> *Tree(T) {
     node := New(Tree(T));
     node.data = value;
@@ -394,7 +394,7 @@ create_node :: (value: $T) -> *Tree(T) {
 
 ## Insert 1
 This is a polymorphic tree insert function where the Node has a polymorphic parameter `$T`.
-```
+```jai
 insert :: (root: **Tree($T), value: T) {
     // If tree is empty, create the root
     if !root.* {
@@ -414,7 +414,7 @@ insert :: (root: **Tree($T), value: T) {
 
 ## Insert 2
 This is a polymorphic insert function where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 insert :: (root: **$T/Tree, value: T.T) {
     // If tree is empty, create the root
     if !root.* {
@@ -434,7 +434,7 @@ insert :: (root: **$T/Tree, value: T.T) {
 
 ## Insert 3
 This is a polymorphic insert function which uses implicit polymorphism.
-```
+```jai
 insert :: (root: **Tree, value: type_of(root.*.data)) {
     // If tree is empty, create the root
     if !root.* {
@@ -454,7 +454,7 @@ insert :: (root: **Tree, value: type_of(root.*.data)) {
 
 ## Traverse Inorder 1
 This is a polymorphic inorder tree traversal where the Tree has a polymorphic parameter `$T`.
-```
+```jai
 traverse_inorder :: (root: *Tree($T)) {
     if !root return;
     traverse_inorder(root.left);
@@ -464,7 +464,7 @@ traverse_inorder :: (root: *Tree($T)) {
 ```
 ## Traverse Inorder 2
 This is a polymorphic inorder tree traversal where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 traverse_inorder :: (root: *$T/Tree) {
     if !root return;
     traverse_inorder(root.left);
@@ -474,7 +474,7 @@ traverse_inorder :: (root: *$T/Tree) {
 ```
 ## Traverse Inorder 3
 This is a polymorphic inorder tree traversal function which uses implicit polymorphism.
-```
+```jai
 traverse_inorder :: (root: *Tree) {
     if !root return;
     traverse_inorder(root.left);
@@ -484,7 +484,7 @@ traverse_inorder :: (root: *Tree) {
 ```
 ## Traverse Preorder 1
 This is a polymorphic preorder tree traversal where the Tree has a polymorphic parameter `$T`.
-```
+```jai
 traverse_preorder :: (root: *Tree($T)) {
     if !root return;
     print("% ", root.data);
@@ -494,7 +494,7 @@ traverse_preorder :: (root: *Tree($T)) {
 ```
 ## Traverse Preorder 2
 This is a polymorphic preorder tree traversal where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 traverse_preorder :: (root: *$T/Tree) {
     if !root return;
     print("% ", root.data);
@@ -504,7 +504,7 @@ traverse_preorder :: (root: *$T/Tree) {
 ```
 ## Traverse Preorder 3
 This is a polymorphic preorder tree traversal function which uses implicit polymorphism.
-```
+```jai
 traverse_preorder :: (root: *Tree) {
     if !root return;
     print("% ", root.data);
@@ -514,7 +514,7 @@ traverse_preorder :: (root: *Tree) {
 ```
 ## Traverse Postorder 1
 This is a polymorphic postorder tree traversal where the Tree has a polymorphic parameter `$T`.
-```
+```jai
 traverse_postorder :: (root: *Tree($T)) {
     if !root return;
     traverse_postorder(root.left);
@@ -524,7 +524,7 @@ traverse_postorder :: (root: *Tree($T)) {
 ```
 ## Traverse Postorder 2
 This is a polymorphic postorder tree traversal where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 traverse_postorder :: (root: *$T/Tree) {
     if !root return;
     traverse_postorder(root.left);
@@ -534,7 +534,7 @@ traverse_postorder :: (root: *$T/Tree) {
 ```
 ## Traverse Postorder 3
 This is a polymorphic postorder tree traversal function which uses implicit polymorphism.
-```
+```jai
 traverse_postorder :: (root: *Tree) {
     if !root return;
     traverse_postorder(root.left);
@@ -545,7 +545,7 @@ traverse_postorder :: (root: *Tree) {
 
 ## Search 1
 This is a polymorphic tree search where the Tree has a polymorphic parameter `$T`.
-```
+```jai
 search :: (root: *Tree($T), value: T) -> *Tree(T) {
     // Base cases: empty tree or value found
     if !root || root.data == value {
@@ -563,7 +563,7 @@ search :: (root: *Tree($T), value: T) -> *Tree(T) {
 ```
 ## Search 2
 This is a polymorphic tree search where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 search :: (root: *$T/Tree, value: T.T) -> *T {
     // Base cases: empty tree or value found
     if !root || root.data == value {
@@ -581,7 +581,7 @@ search :: (root: *$T/Tree, value: T.T) -> *T {
 ```
 ## Search 3
 This is a polymorphic tree search function which uses implicit polymorphism.
-```
+```jai
 search :: (root: *Tree, value: root.T) -> type_of(root) {
     // Base cases: empty tree or value found
     if !root || root.data == value {
@@ -600,7 +600,7 @@ search :: (root: *Tree, value: root.T) -> type_of(root) {
 
 ## Find Minimum 1
 This function finds the tree node with the smallest value of a binary search tree. This is a polymorphic function where the Tree has a polymorphic parameter `$T`.
-```
+```jai
 find_minimum :: (root: *Tree($T)) -> *Tree(T) {
     if !root return null;
     // Keep going left until we can't anymore
@@ -612,7 +612,7 @@ find_minimum :: (root: *Tree($T)) -> *Tree(T) {
 ```
 ## Find Minimum 2
 This function finds the tree node with the smallest value of a binary search tree. This is a polymorphic tree search where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 find_minimum :: (root: *$T/Tree) -> *T {
     if !root return null;
     // Keep going left until we can't anymore
@@ -624,7 +624,7 @@ find_minimum :: (root: *$T/Tree) -> *T {
 ```
 ## Find Minimum 3
 This function finds the tree node with the smallest value of a binary search tree. This is a polymorphic tree search that utilizes implicit polymorphism.
-```
+```jai
 find_minimum :: (root: *Tree) -> type_of(root) {
     if !root return null;
     // Keep going left until we can't anymore
@@ -637,7 +637,7 @@ find_minimum :: (root: *Tree) -> type_of(root) {
 
 ## Find Maximum 1
 This function finds the tree node with the largest value of a binary search tree. This is a polymorphic function where the Tree has a polymorphic parameter `$T`.
-```
+```jai
 find_maximum :: (root: *Tree($T)) -> *Tree(T) {
     if !root return null;
     // Keep going right until we can't anymore
@@ -649,7 +649,7 @@ find_maximum :: (root: *Tree($T)) -> *Tree(T) {
 ```
 ## Find Maximum 2
 This function finds the tree node with the largest value of a binary search tree. This is a polymorphic tree search where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 find_maximum :: (root: *$T/Tree) -> *T {
     if !root return null;
     // Keep going right until we can't anymore
@@ -661,7 +661,7 @@ find_maximum :: (root: *$T/Tree) -> *T {
 ```
 ## Find Maximum 3
 This function finds the tree node with the largest value of a binary search tree. This is a polymorphic tree search that utilizes implicit polymorphism.
-```
+```jai
 find_maximum :: (root: *Tree) -> type_of(root) {
     if !root return null;
     // Keep going right until we can't anymore
@@ -674,7 +674,7 @@ find_maximum :: (root: *Tree) -> type_of(root) {
 
 ## Delete Node
 Delete a node from the tree while maintaining the binary search tree correctness. This takes advantage of implicit polymorphism to generalize this function across all polymorphic Tree data structures.
-```
+```jai
 delete :: (root: **Tree, value: type_of(root.*.data)) {
     if !root.* return;
     if value < root.*.data {
@@ -715,7 +715,7 @@ delete :: (root: **Tree, value: type_of(root.*.data)) {
 
 ## Count Nodes 1
 This function counts the number of nodes in a tree. This is a polymorphic function where the Tree has a polymorphic parameter `$T`.
-```
+```jai
 count_nodes :: (root: *Tree($T)) -> int {
     if !root return 0;
     return 1 + count_nodes(root.left) + count_nodes(root.right);
@@ -723,7 +723,7 @@ count_nodes :: (root: *Tree($T)) -> int {
 ```
 ## Count Nodes 2
 This function counts the number of nodes in a tree. This is a polymorphic function where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 count_nodes :: (root: *$T/Tree) -> int {
     if !root return 0;
     return 1 + count_nodes(root.left) + count_nodes(root.right);
@@ -731,7 +731,7 @@ count_nodes :: (root: *$T/Tree) -> int {
 ```
 ## Count Nodes 3
 This function counts the number of node in a tree. This is a polymorphic tree search that utilizes implicit polymorphism.
-```
+```jai
 count_nodes :: (root: *Tree) -> int {
     if !root return 0;
     return 1 + count_nodes(root.left) + count_nodes(root.right);
@@ -739,7 +739,7 @@ count_nodes :: (root: *Tree) -> int {
 ```
 ## Height 1
 This function computes the height of a tree. This is a polymorphic tree search that utilizes implicit polymorphism.
-```
+```jai
 height :: (root: *Tree($T)) -> int {
     if !root return 0;
     left_height := height(root.left);
@@ -749,7 +749,7 @@ height :: (root: *Tree($T)) -> int {
 ```
 ## Height 2
 This function computes the height of a tree. This is a polymorphic function where `$T` must be a parameterized struct of type `Tree`.
-```
+```jai
 height :: (root: *$T/Tree) -> int {
     if !root return 0;
     left_height := height(root.left);
@@ -760,7 +760,7 @@ height :: (root: *$T/Tree) -> int {
 
 ## Height 3
 This function computes the height of a tree. This is a polymorphic tree search that utilizes implicit polymorphism.
-```
+```jai
 height :: (root: *Tree) -> int {
     if !root return 0;
     left_height := height(root.left);
@@ -771,7 +771,7 @@ height :: (root: *Tree) -> int {
 
 # Polymorphic Vec3
 A polymorphic Vec3 struct that allows for any parameter type for data members `x`, `y`, and `z`.
-```
+```jai
 Vec3 :: struct(T: Type) {
     x: T;
     y: T;
@@ -781,7 +781,7 @@ Vec3 :: struct(T: Type) {
 
 ## Operator Add 1
 This is an operator overloaded `+` for `Vec3`. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`.
-```
+```jai
 operator + :: (a: Vec3($T), b: Vec3(T)) -> Vec3(T) {
     c: Vec3(T);
     c.x = a.x + b.x;
@@ -793,7 +793,7 @@ operator + :: (a: Vec3($T), b: Vec3(T)) -> Vec3(T) {
 
 ## Operator Add 2
 This is an operator overloaded `+` for `Vec3`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec`.
-```
+```jai
 operator + :: (a: $T/Vec3, b: T) -> T {
     c: Vec3(T.T);
     c.x = a.x + b.x;
@@ -805,7 +805,7 @@ operator + :: (a: $T/Vec3, b: T) -> T {
 
 ## Operator Sub 1
 This is an operator overloaded `-` for `Vec3`. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`.
-```
+```jai
 operator - :: (a: Vec3($T), b: Vec3(T)) -> Vec3(T) {
     c: Vec3(T);
     c.x = a.x - b.x;
@@ -816,7 +816,7 @@ operator - :: (a: Vec3($T), b: Vec3(T)) -> Vec3(T) {
 ```
 ## Operator Sub 2
 This is an operator overloaded `-` for `Vec3`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec`.
-```
+```jai
 operator - :: (a: $T/Vec3, b: T) -> T {
     c: Vec3(T.T);
     c.x = a.x - b.x;
@@ -828,7 +828,7 @@ operator - :: (a: $T/Vec3, b: T) -> T {
 
 ## Operator Negation 1
 This is an operator overloaded `-` for `Vec3`. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`.
-```
+```jai
 operator - :: (a: Vec3($T)) -> Vec3(T) {
     b: Vec3(T);
     b.x = -a.x;
@@ -839,7 +839,7 @@ operator - :: (a: Vec3($T)) -> Vec3(T) {
 ```
 ## Operator Negation 2
 This is an operator overloaded `-` for `Vec3`. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec`.
-```
+```jai
 operator - :: (a: $T/Vec3) -> T {
     b: T;
     b.x = -a.x;
@@ -851,7 +851,7 @@ operator - :: (a: $T/Vec3) -> T {
 
 ## Scalar Multiply 1
 One can overload the multiplication operator so that Vec3 can support scalar multiplication. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`.
-```
+```jai
 operator * :: (a: Vec3($T), b: T) -> Vec3(T) #symmetric {
     c: Vec3(T) = a;
     c.x *= b;
@@ -862,7 +862,7 @@ operator * :: (a: Vec3($T), b: T) -> Vec3(T) #symmetric {
 ```
 ## Scalar Multiply 2
 One can overload the multiplication operator so that Vec3 can support scalar multiplication. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec3`.
-```
+```jai
 operator * :: (a: $T/Vec3, b: T.T) -> T #symmetric {
     c: T = a;
     c.x *= b;
@@ -874,7 +874,7 @@ operator * :: (a: $T/Vec3, b: T.T) -> T #symmetric {
 
 ## Dot Product 1
 Dot Product for Vec3 can be written in the following way. This is a polymorphic function where the Vec3 has a polymorphic parameter `$T`.
-```
+```jai
 dot :: (a: Vec3($T), b: Vec3(T)) -> T {
     c := (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
     return c;
@@ -882,7 +882,7 @@ dot :: (a: Vec3($T), b: Vec3(T)) -> T {
 ```
 ## Dot Product 2
 Dot Product for Vec3 can be written in the following way. This is a polymorphic function where `$T` must be a parameterized struct of type `Vec3`.
-```
+```jai
 dot :: (a: $T/Vec3, b: T) -> T.T {
     c := (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
     return c;
@@ -891,7 +891,7 @@ dot :: (a: $T/Vec3, b: T) -> T.T {
 
 # Polymorphic Matrix
 A 2D matrix capable of generalizing across different number types `T` such as int, floating point, and complex numbers.
-```
+```jai
 Matrix :: struct(M: int, N: int, T: Type) {
     data: [M][N] T;
 }
@@ -899,7 +899,7 @@ Matrix :: struct(M: int, N: int, T: Type) {
 
 ## Matrix Add 1
 Matrix addition can be written in the following way. This is a polymorphic function where the Matrix has a polymorphic parameters `$M`, `$N`, and `$T`.
-```
+```jai
 operator + :: (a: Matrix($M, $N, $T), b: Matrix(M, N, T)) -> Matrix(M, N, T) {
     c: Matrix(M, N, T);
     for i : 0..(M-1) {
@@ -913,7 +913,7 @@ operator + :: (a: Matrix($M, $N, $T), b: Matrix(M, N, T)) -> Matrix(M, N, T) {
 
 ## Matrix Add 2
 Matrix addition can be written in the following way. This is a polymorphic function where `$T` must be a parameterized struct of type `Matrix`. Due to the multiple parameters on `Matrix`, writing it in this way compared to Matrix Add 1 is a lot less verbose.
-```
+```jai
 operator + :: (a: $T/Matrix, b: T) -> T {
     c: T;
     for i : 0..(T.M-1) {
@@ -927,7 +927,7 @@ operator + :: (a: $T/Matrix, b: T) -> T {
 
 ## Matrix Sub 1
 Matrix subtraction can be written in the following way. This is a polymorphic function where the Matrix has a polymorphic parameters `$M`, `$N`, and `$T`.
-```
+```jai
 operator - :: (a: Matrix($M, $N, $T), b: Matrix(M, N, T)) -> Matrix(M, N, T) {
     c: Matrix(M, N, T);
     for i : 0..(M-1) {
@@ -941,7 +941,7 @@ operator - :: (a: Matrix($M, $N, $T), b: Matrix(M, N, T)) -> Matrix(M, N, T) {
 
 ## Matrix Sub 2
 Matrix subtraction can be written in the following way. This is a polymorphic function where `$T` must be a parameterized struct of type `Matrix`. Due to the multiple parameters on `Matrix`, writing it in this way compared to Matrix Sub 1 is a lot less verbose.
-```
+```jai
 operator - :: (a: $T/Matrix, b: T) -> T {
     c: T;
     for i : 0..(T.M-1) {
@@ -955,7 +955,7 @@ operator - :: (a: $T/Matrix, b: T) -> T {
 
 ## Matrix Multiplication 1
 Given the definition, one can implement matrix multiplication of two matrices in the following way. This multiplication generalizes across all different matrices of Type `T`.
-```
+```jai
 operator * :: (a: Matrix($M, $X, $T), b: Matrix(X, $N, T)) -> Matrix(M, N, T) {
     c: Matrix(M, N, T);
     for i : 0..(M-1) {
@@ -973,7 +973,7 @@ operator * :: (a: Matrix($M, $X, $T), b: Matrix(X, $N, T)) -> Matrix(M, N, T) {
 
 ## Matrix Multiplication 2
 Another matrix multiplication function implementation where `$T` must be a parameterized struct of type `Matrix`.. This multiplication generalizes across all different matrices of Type `T`.
-```
+```jai
 operator * :: (a: $T/Matrix, b: Matrix(T.N, $N, T.T)) -> Matrix(T.M, N, T.T) {
     c: Matrix(T.M, N, T.T);
     for i : 0..(T.M-1) {
@@ -991,7 +991,7 @@ operator * :: (a: $T/Matrix, b: Matrix(T.N, $N, T.T)) -> Matrix(T.M, N, T.T) {
 
 ## Matrix Scalar Multiplication 1
 One can overload the multiplication operator so that Matrix can support scalar multiplication. We can attach the #symmetric keyword to the function so that the scalar float value is swappable with the Matrix; in this way, we do not need to define two different functions to represent scalar multiplication.
-```
+```jai
 operator * :: (a: Matrix($M, $N, $T), b: T) -> Matrix(M, N, T) #symmetric {
     c: Matrix(M, N, T);
     for i : 0..(M-1) {
@@ -1005,7 +1005,7 @@ operator * :: (a: Matrix($M, $N, $T), b: T) -> Matrix(M, N, T) #symmetric {
 
 ## Matrix Scalar Multiplication 2
 Another matrix scalar multiplication function implementation where `$T` must be a parameterized struct of type `Matrix`. This scalar multiplication generalizes across all different matrices of Type `T`.
-```
+```jai
 operator * :: (a: $T/Matrix, b: T.T) -> T #symmetric {
     c: T;
     for i : 0..(T.M-1) {
@@ -1019,7 +1019,7 @@ operator * :: (a: $T/Matrix, b: T.T) -> T #symmetric {
 
 ## Matrix Transpose 1
 The transpose of a matrix is obtained by flipping it over its diagonal, which means switching its rows with its columns.
-```
+```jai
 transpose :: (matrix: Matrix($M, $N, $T)) -> Matrix(N, M, T) {
     answer: Matrix(N, M, T);
     for i : 0..M-1 {
@@ -1033,7 +1033,7 @@ transpose :: (matrix: Matrix($M, $N, $T)) -> Matrix(N, M, T) {
 
 ## Matrix Transpose 2
 Another matrix transpose function implementation where `$T` must be a parameterized struct of type `Matrix`. This transpose function generalizes across all different matrices of Type `T`.
-```
+```jai
 transpose :: (matrix: $T/Matrix) -> Matrix(T.N, T.M, T.T) {
     answer: Matrix(T.N, T.M, T.T);
     for i : 0..T.M-1 {
@@ -1053,7 +1053,7 @@ A complex number is a number that combines a real part and an imaginary part. It
     i is the imaginary unit, defined as the square root of -1
 
 We can define complex numbers using the following struct:
-```
+```jai
 Complex :: struct(T: Type) {
     real: T;
     imaginary: T;
@@ -1063,7 +1063,7 @@ By making the struct polymorphic, one can make Complex numbers more flexible. Fo
 
 ## Complex Add 1
 We can define complex number addition using operator overloading. Adds the corresponding real and imaginary member fields together.
-```
+```jai
 operator + :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
     c: Complex(T);
     c.real = a.real + b.real;
@@ -1074,7 +1074,7 @@ operator + :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
 
 ## Complex Add 2
 Another complex number addition created where `$T` must be a parameterized struct of type `Complex`. Adds the corresponding real and imaginary member fields together.
-```
+```jai
 operator + :: (a: $T/Complex($T), b: T) -> T {
     c: T;
     c.real = a.real + b.real;
@@ -1084,7 +1084,7 @@ operator + :: (a: $T/Complex($T), b: T) -> T {
 ```
 ## Complex Add 3
 Another complex number addition that utilizes implicit polymorphism. Adds the corresponding real and imaginary member fields together.
-```
+```jai
 operator + :: (a: Complex, b: type_of(a)) -> type_of(a) {
     c: type_of(a);
     c.real = a.real + b.real;
@@ -1094,7 +1094,7 @@ operator + :: (a: Complex, b: type_of(a)) -> type_of(a) {
 ```
 ## Complex Sub 1
 We can define complex number subtraction using operator overloading. Subtracts the corresponding real and imaginary member fields together.
-```
+```jai
 operator - :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
     c: Complex(T);
     c.real = a.real - b.real;
@@ -1105,7 +1105,7 @@ operator - :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
 
 ## Complex Sub 2
 Another complex number subtraction created where `$T` must be a parameterized struct of type `Complex`. Subtracts the corresponding real and imaginary member fields together.
-```
+```jai
 operator - :: (a: $T/Complex($T), b: T) -> T {
     c: T;
     c.real = a.real - b.real;
@@ -1115,7 +1115,7 @@ operator - :: (a: $T/Complex($T), b: T) -> T {
 ```
 ## Complex Sub 3
 Another complex number subtraction that utilizes implicit polymorphism. Subtracts the corresponding real and imaginary member fields together.
-```
+```jai
 operator + :: (a: Complex, b: type_of(a)) -> type_of(a) {
     c: type_of(a);
     c.real = a.real + b.real;
@@ -1125,7 +1125,7 @@ operator + :: (a: Complex, b: type_of(a)) -> type_of(a) {
 ```
 ## Complex Multiplication 1
 We can define complex number multiplication using operator overloading. Calculate the multiplication of the square roots of -1 and the multiplication of real and imaginary values when multiplying.
-```
+```jai
 operator * :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
     c: Complex(T);
     c.real = (a.real * b.real) - (a.imaginary * b.imaginary);
@@ -1136,7 +1136,7 @@ operator * :: (a: Complex($T), b: Complex(T)) -> Complex(T) {
 
 ## Complex Multiplication 2
 Another complex number multiplication created where `$T` must be a parameterized struct of type `Complex`. 
-```
+```jai
 operator * :: (a: $T/Complex, b: T) -> T {
     c: T;
     c.real = (a.real * b.real) - (a.imaginary * b.imaginary);
@@ -1146,7 +1146,7 @@ operator * :: (a: $T/Complex, b: T) -> T {
 ```
 ## Complex Multiplication 3
 Another complex number multiplication using implicit polymorphism. 
-```
+```jai
 operator * :: (a: Complex, b: type_of(a)) -> type_of(a) {
     c: type_of(a);
     c.real = (a.real * b.real) - (a.imaginary * b.imaginary);
