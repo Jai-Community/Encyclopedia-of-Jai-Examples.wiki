@@ -1,7 +1,7 @@
 # Swap
 
 You can swap two numbers using `a, b = b, a;` 
-```
+```jai
 #import "Basic";
 
 main :: () {
@@ -19,7 +19,7 @@ main :: () {
 A perfect number is an integer that is equal to the sum of its positive proper divisors, that is, divisors excluding the number itself. For instance, 6 has proper divisors 1, 2, and 3, and 1 + 2 + 3 = 6, so 6 is a perfect number. The next perfect number is 28, because 1 + 2 + 4 + 7 + 14 = 28.
 
 We can create a function to determine if a number is perfect or not. Add up all the factors of the number, and if the sum of all factors is equal to the number, then return true.
-```
+```jai
 #import "Basic";
 
 is_perfect :: (n: int) -> bool {
@@ -48,7 +48,7 @@ main :: () {
 
 The XOR swap is an algorithm that uses the XOR bitwise operation to swap the values of two variables without using the temporary variable which is normally required.
 
-```
+```jai
 #import "Basic";
 
 main :: () {
@@ -69,7 +69,7 @@ main :: () {
 
 To set a specific bit in a number, perform the Bitwise OR operation on the given number with a bit mask in which only the bit you want to set is set to 1, and all other bits are set to 0.
 
-```
+```jai
 set_bit :: (number: int, k: int) -> int {
     bit := 1 << k;
     return number | bit;
@@ -79,7 +79,7 @@ set_bit :: (number: int, k: int) -> int {
 # Unset a Bit
 To clear a specific bit in a number to 0, perform the Bitwise AND operation on the given number with a bit mask in which only the bit you want to clear is set to 0, and all other bits are set to 1.
 
-```
+```jai
 unset_bit :: (number: int, k: int) -> int {
     bit := ~(1 << k);
     return number & bit;
@@ -89,7 +89,7 @@ unset_bit :: (number: int, k: int) -> int {
 # Toggle a Bit
 To toggle a specific bit in a number, perform the Bitwise XOR operation on the given number with a bit mask in which only the bit you want to toggle is set to 1, and all other bits are set to 0.
 
-```
+```jai
 toggle_bit :: (number: int, k: int) -> int {
     bit := 1 << k;
     return number ^ bit;
@@ -100,7 +100,7 @@ toggle_bit :: (number: int, k: int) -> int {
 
 A recursive factorial function to demonstrate Jai's ability to handle recursion. 
 
-```
+```jai
 factorial :: (n: int) -> int {
     if n <= 1 {
         return 1;
@@ -114,7 +114,7 @@ factorial :: (n: int) -> int {
 
 A recursive Fibonacci function to demonstrate Jai's ability to handle recursion. In this function, we calculate the nth Fibonacci number in the Fibonacci sequence. The nth Fibonacci is defined as the sum of the previous two numbers in the Fibonacci sequence.
 
-```
+```jai
 fibonacci :: (n: int) -> int {
     if n <= 0 {
         return 0;
@@ -131,7 +131,7 @@ fibonacci :: (n: int) -> int {
 # Reverse Integer Bits
 This code reverses the bits of a `u64` integer.
 
-```
+```jai
 reverse_u64 :: (bits: u64) -> u64 {
     result: u64 = 0;
     bit: u64 = 1;
@@ -149,7 +149,7 @@ reverse_u64 :: (bits: u64) -> u64 {
 
 # Reverse an Array
 This code reverses all the elements in an array.
-```
+```jai
 reverse :: (array: [] int) {
     begin := 0;
     end := array.count - 1;
@@ -163,7 +163,7 @@ reverse :: (array: [] int) {
 
 # Integer to String Conversion
 This algorithm repeatedly taking the last digit of the number, converting that digit to its ASCII character representation, and building the string in reverse order. If the number is negative, we negate the negative number such that the number becomes positive.
-```
+```jai
 int_to_string :: (n: int) -> string {
     builder: String_Builder;
     if n == 0 {
@@ -207,7 +207,7 @@ int_to_string :: (n: int) -> string {
 
 This is some code to shuffle an array using the Fischer-Yates shuffle algorithm. One can define a `random_s64` function to make the casting to make the code more aesthetically pleasing to read.
 
-```
+```jai
 random_s64 :: () -> s64 {
     r := (random_get() & 0x7FFF_FFFF);
     return cast(s64)r;
@@ -223,7 +223,7 @@ shuffle :: (array: [] int) {
 ```
 
 Here is a while loop version of the code:
-```
+```jai
 shuffle :: (array: [] int) {
     i := array.count - 1;
     while i >= 1 {
@@ -237,7 +237,7 @@ shuffle :: (array: [] int) {
 # Popcount
 This algorithm performs a popcount based off of Brian Kernighan's algorithm. One only considers the set bits of an integer. One turns off the rightmost set bit after counting it, and we iterate until no more bits are left. The expression `n-1` flips all the bits after the rightmost set bit of `n`, including the rightmost set bit itself.
 
-```
+```jai
 popcount :: (number: u64) -> int {
     result := 0;
     while number != 0 {
@@ -249,7 +249,7 @@ popcount :: (number: u64) -> int {
 
 # Palindrome
 A palindrome is a word, number, phrase, or other sequence of symbols that reads the same backwards as forwards. This is a function to compute whether a string is a palindrome.
-```
+```jai
 #import "Basic";
 #import "String";
 
@@ -284,7 +284,7 @@ The Ackermann function is a classic example of a recursive function. It grows ve
 
 This is a straightforward implementation based off the definition of the Ackermann function.
 
-```
+```jai
 ackermann :: (m: int, n: int) -> int {
     if !m {
         return n + 1;
@@ -302,7 +302,7 @@ ackermann :: (m: int, n: int) -> int {
 
 In the theory of computation, the Sudan function is an example of a function that is recursive, but not primitive recursive. This is also true of the better-known Ackermann function.
 
-```
+```jai
 sudan_function :: (n: int, x: int, y: int) -> int {
     if n == 0 {
         return x + y;
@@ -319,7 +319,7 @@ sudan_function :: (n: int, x: int, y: int) -> int {
 # Bit Scan Forward
 
 A bit scan forward implementation using De Bruijn Multiplication based off of [this implementation](https://www.chessprogramming.org/BitScan#DeBruijnMultiplation).
-```
+```jai
 index64 :: int.[
      0,    1,   48,    2,   57,   49,   28,    3,
     61,   58,   50,   42,   38,   29,   17,    4,
@@ -342,7 +342,7 @@ bit_scan_forward :: (value: u64) -> int {
 
 ## GCD using Subtraction
 This code performs GCD using recursion. This is a subtraction-based method to find the GCD and will help you find the GCD of two numbers, a and b.
-```
+```jai
 gcd :: (a: int, b: int) -> int {
     // Everything divides 0
     if a == 0 {
@@ -370,7 +370,7 @@ gcd :: (a: int, b: int) -> int {
 ## GCD using Modulo
 A more efficient version uses modulo instead of subtraction as it reduces the steps to a fewer number of steps.
 
-```
+```jai
 gcd :: (a: int, b: int) -> int {
     // Base case, if the second number becomes 0, the first number is the GCD
     if b == 0 {
@@ -385,7 +385,7 @@ gcd :: (a: int, b: int) -> int {
 ## GCD using Iterative Method
 
 We can perform the same recursive function using iterative methods.
-```
+```jai
 gcd :: (a: int, b: int) -> int {
   r := 0;
   while ((a % b) > 0)  {
@@ -403,7 +403,7 @@ gcd :: (a: int, b: int) -> int {
 
 Compute the least common multiple of two integers `m` and `n`. 
 
-```
+```jai
 gcd :: (m: int, n: int) -> int
 {
     while m {
@@ -424,7 +424,7 @@ lcm :: (m: int, n: int) -> int
 # Pi Calculation
 
 This piece of code computes the value of Pi using the Leibniz Formula.
-```
+```jai
 compute_pi :: () -> float {
   // calculate pi using the leibniz formula.
   n := 1.0;
@@ -450,7 +450,7 @@ The Tower of Hanoi is a game where the objective is to move the entire stack to 
 
 This is a solver for the Towers of Hanoi written in Jai:
 
-```
+```jai
 move :: (n: int, from: int, via: int, to: int) {
     if n > 1 {
         move(n - 1, from, to, via);
@@ -465,7 +465,7 @@ move :: (n: int, from: int, via: int, to: int) {
 # Newton Square Root Calculation
 Newton's method (also known as the Newton-Raphson method) is an efficient way to calculate square roots iteratively.
 
-```
+```jai
 newton_sqrt :: (number: float, epsilon: float) -> float {
     assert(number >= 0.0);
     if (number == 0) {
@@ -488,7 +488,7 @@ newton_sqrt :: (number: float, epsilon: float) -> float {
 
 This function converts integer numerical values into its respective English word representation. For example, the integer value 99 becomes the string "ninty nine" and the integer value 1689 becomes the string "one thousand six hundred and eighty nine". This function handles numbers from 0 to 999,999,999. It does not handle billions, but billions can be easily added if one knows what to do.
 
-```
+```jai
 number_to_english :: (number: int) -> string {
     builder: String_Builder;
     assert(number >= 0 && number <= 1_000_000_000);
