@@ -1688,7 +1688,7 @@ canonicalize :: (node: *Trie_Node) -> *Trie_Node {
 }
 ```
 
-# Pack into flat edge array
+## Pack into flat edge array
 Each edge is stored as one 32-bit word. All edges of a node occupy a contiguous sub-array; a node is referenced by the index of its *first* edge. The special node index 0 means "no children" (a node with no out-edges).
 
 ```jai
