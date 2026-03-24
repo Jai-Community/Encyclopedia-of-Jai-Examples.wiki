@@ -1928,7 +1928,7 @@ Here is a basic example where we:
 * pack the output into a flat array
 * test the functionality of the DAWG against words
 
-```
+```jai
 // ---------------------------------------------------------------------------
 // main – demonstrate with a small lexicon matching Figure 1 of the paper
 // ---------------------------------------------------------------------------
