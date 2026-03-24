@@ -3,7 +3,7 @@ When programming, there are many occasions where one wants to define addition/mu
 # Vector3 Struct Definition
 
 One can define a `Vec3` in the following way:
-```
+```jai
 Vec3 :: struct {
     x: float;
     y: float;
@@ -15,7 +15,7 @@ We use `x, y, z` to represent the 3D coordinates.
 ## Vector Addition
 
 Given the above definition, one can overload the addition operator as follows:
-```
+```jai
 operator + :: (a: Vec3, b: Vec3) -> Vec3 {
     c: Vec3;
     c.x = a.x + b.x;
@@ -26,7 +26,7 @@ operator + :: (a: Vec3, b: Vec3) -> Vec3 {
 ```
 
 This is a short example demonstrating vector addition:
-```
+```jai
 a := Vec3.{1, 2, 3};
 b := Vec3.{3, 4, 5};
 c := a + b;
@@ -36,7 +36,7 @@ print("c = %\n", c);
 ## Vector Subtraction
 
 Here is how one can overload the subtraction operator for `Vec3`.
-```
+```jai
 operator - :: (a: Vec3, b: Vec3) -> Vec3 {
     c: Vec3;
     c.x = a.x - b.x;
@@ -47,7 +47,7 @@ operator - :: (a: Vec3, b: Vec3) -> Vec3 {
 ```
 
 This is a short example demonstrating vector subtraction:
-```
+```jai
 a := Vec3.{1, 2, 3};
 b := Vec3.{3, 4, 5};
 c := a - b;
@@ -56,7 +56,7 @@ print("c = %\n", c);
 
 ## Vector Negation
 Here is how one can overload the negation operator for `Vec3`.
-```
+```jai
 operator - :: (a: Vec3) -> Vec3 {
     b: Vec3;
     b.x = -a.x;
@@ -66,7 +66,7 @@ operator - :: (a: Vec3) -> Vec3 {
 }
 ```
 This is a short example demonstrating vector negation:
-```
+```jai
 a := Vec3.{1, 2, 3};
 b := -a;
 print("b = %\n", b);
@@ -76,7 +76,7 @@ print("b = %\n", b);
 
 One can overload the multiplication operator so that `Vec3` can support scalar multiplication. We can attach the `#symmetric` keyword to the function so that the scalar `float` value is swappable with the `Vec3`; in this way, we do not need to define two different functions to represent scalar multiplication.
 
-```
+```jai
 operator * :: (a: Vec3, b: float) -> Vec3 #symmetric {
     c: Vec3 = a;
     c.x *= b;
@@ -87,7 +87,7 @@ operator * :: (a: Vec3, b: float) -> Vec3 #symmetric {
 ```
 
 When we compile the example below, the ordering of the `Vec3` and scalar `float` value does not need matter.
-```
+```jai
 a: Vec3 = Vec3.{1, 2, 3};
 b: float = 3.0;
 c := a * b; 
@@ -99,14 +99,14 @@ print("d = %\n", d);
 ## Vector Dot Product
 
 Dot Product for `Vec3` can be written as follows:
-```
+```jai
 dot :: (a: Vec3, b: Vec3) -> float {
     c := (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
     return c;
 }
 ```
 This is a short example demonstrating dot product:
-```
+```jai
 a := Vec3.{1, 2, 3};
 b := Vec3.{2, 4, 6};
 c := dot(a, b);
@@ -115,7 +115,7 @@ print("c = %\n", c); // <- answer should be 'c = 28.0'
 
 ## Vector4 Dot Product
 We can write a dot product using assembly language for a `Vector4` in the following way.
-```
+```jai
 #import "Basic";
 Vector4 :: struct {
     x: float;
@@ -149,7 +149,7 @@ main :: () {
 
 ## Vector4 Dot Product Version 2
 Here is another way we can write the same dot product using assembly language for a `Vector4`. This version is more succinct.
-```
+```jai
 dot_asm :: (a: Vector4, b: Vector4) -> float {
     c := a;
     result : float;
@@ -166,7 +166,7 @@ dot_asm :: (a: Vector4, b: Vector4) -> float {
 
 # Matrix Struct Definition
 There are many possible implementations of a matrix that have many pros and cons. This is one possible implementation of a matrix.
-```
+```jai
 Matrix :: struct(M: int, N: int) {
     data: [M][N] float;
 }
@@ -175,7 +175,7 @@ In this definition, a matrix is a 2D array of data, which takes M and N as a par
 
 ## Matrix Addition
 Given the definition, one can implement matrix addition by adding up the corresponding elements between matrix `A` and matrix `B` to get matrix `C`.
-```
+```jai
 operator + :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
     c: Matrix(M, N);
     for i : 0..(M-1) {
@@ -188,7 +188,7 @@ operator + :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
 ```
 ## Matrix Subtraction
 Given the definition, one can implement matrix subtraction by subtracting the corresponding elements between matrix `A` and matrix `B` to get matrix `C`.
-```
+```jai
 operator - :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
     c: Matrix(M, N);
     for i : 0..(M-1) {
@@ -202,7 +202,7 @@ operator - :: (a: Matrix($M, $N), b: Matrix(M, N)) -> Matrix(M, N) {
 
 ## Matrix Multiplication
 Given the definition, one can implement matrix multiplication of two matrices in the following way.
-```
+```jai
 operator * :: (a: Matrix($M, $X), b: Matrix(X, $N)) -> Matrix(M, N) {
     c: Matrix(M, N);
     for i : 0..(M-1) {
@@ -220,7 +220,7 @@ operator * :: (a: Matrix($M, $X), b: Matrix(X, $N)) -> Matrix(M, N) {
 
 ## Matrix Scalar Multiplication
 One can overload the multiplication operator so that `Matrix` can support scalar multiplication. We can attach the `#symmetric` keyword to the function so that the scalar `float` value is swappable with the `Matrix`; in this way, we do not need to define two different functions to represent scalar multiplication.
-```
+```jai
 operator * :: (a: Matrix($M, $N), b: float) -> Matrix(M, N) #symmetric {
     c: Matrix(M, N);
     for i : 0..(M-1) {
@@ -234,7 +234,7 @@ operator * :: (a: Matrix($M, $N), b: float) -> Matrix(M, N) #symmetric {
 
 ## Matrix Transpose
 The transpose of a matrix is obtained by flipping it over its diagonal, which means switching its rows with its columns.
-```
+```jai
 transpose :: (matrix: Matrix($M, $N)) -> Matrix(N, M) {
     answer: Matrix(N, M);
     for i : 0..M-1 {
@@ -249,7 +249,7 @@ transpose :: (matrix: Matrix($M, $N)) -> Matrix(N, M) {
 # Matrix SIMD
 
 We can write an optimized SIMD matrix addition and subtraction given the following `Matrix4` struct definition:
-```
+```jai
 Matrix4 :: struct {
     data: [4][4] float #align 16;
 }
@@ -258,7 +258,7 @@ Matrix4 :: struct {
 ## Matrix SIMD Addition
 
 We use SSE 128 bit SIMD operations to add matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. 
-```
+```jai
 // SIMD-optimized addition for 4x4 matrices
 operator + :: (a: Matrix4, b: Matrix4) -> Matrix4 {
     result: Matrix4 #align 16;
@@ -304,7 +304,7 @@ operator + :: (a: Matrix4, b: Matrix4) -> Matrix4 {
 ## Matrix SIMD Addition Concise
 
 We use SSE 128 bit SIMD operations to add matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. This is a more concise version compared to the previous Matrix SIMD Addition.
-```
+```jai
 // SIMD-optimized addition for 4x4 matrices
 operator + :: (a: Matrix4, b: Matrix4) -> Matrix4 {
     add_row :: inline (a: [4] float, b: [4] float) -> [4] float #expand {
@@ -328,7 +328,7 @@ operator + :: (a: Matrix4, b: Matrix4) -> Matrix4 {
 
 ## Matrix SIMD Subtraction
 We use SSE 128 bit SIMD operations to subtract matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. 
-```
+```jai
 operator - :: (a: Matrix4, b: Matrix4) -> Matrix4 {
     result: Matrix4 #align 16;
 
@@ -374,7 +374,7 @@ operator - :: (a: Matrix4, b: Matrix4) -> Matrix4 {
 
 We use SSE 128 bit SIMD operations to subtract matrix elements in parallel. We align all matrix elements to the 16 byte address such that SIMD operations may happen quickly. This is a more concise version compared to the previous Matrix SIMD Addition.
 
-```
+```jai
 // SIMD-optimized addition for 4x4 matrices
 operator - :: (a: Matrix4, b: Matrix4) -> Matrix4 {
     sub_row :: inline (a: [4] float, b: [4] float) -> [4] float #expand {
@@ -396,7 +396,7 @@ operator - :: (a: Matrix4, b: Matrix4) -> Matrix4 {
 
 
 ## Calling SIMD Matrix Operations
-```
+```jai
 main :: () {
     a: Matrix4 #align 16;
     b: Matrix4 #align 16;
@@ -454,7 +454,7 @@ Second Stage: We use movlhps and movhlps to complete the transpose:
 `movlhps` moves the low part of one register to the high part of another
 `movhlps` moves the high part of one register to the low part of another
 
-```
+```jai
 transpose_4x4 :: (matrix: *Matrix4) {
     // Load the 4 rows into SIMD registers
     ptr := *matrix.data[0][0];
@@ -521,7 +521,7 @@ A complex number is a number that combines a real part and an imaginary part. It
 * i is the imaginary unit, defined as the square root of -1
 
 We can define complex numbers using the following struct:
-```
+```jai
 Complex :: struct {
     real: float;
     imaginary: float;
@@ -530,7 +530,7 @@ Complex :: struct {
 
 ## Complex Number Addition
 We can define complex number addition using operator overloading. Add the corresponding real and imaginary member fields together.
-```
+```jai
 operator + :: (a: Complex, b: Complex) -> Complex {
     c: Complex;
     c.real = a.real + b.real;
@@ -540,7 +540,7 @@ operator + :: (a: Complex, b: Complex) -> Complex {
 ```
 ## Complex Number Subtraction
 We can define complex number subtraction using operator overloading. Subtract the corresponding real and imaginary member fields together.
-```
+```jai
 operator - :: (a: Complex, b: Complex) -> Complex {
     c: Complex;
     c.real = a.real - b.real;
@@ -551,7 +551,7 @@ operator - :: (a: Complex, b: Complex) -> Complex {
 
 ## Complex Number Multiplication
 We can define complex number multiplication using operator overloading. Calculate the multiplication of the square roots of -1 and the multiplication of real and imaginary values when multiplying.
-```
+```jai
 operator * :: (a: Complex, b: Complex) -> Complex {
     c: Complex;
     c.real = (a.real * b.real) - (a.imaginary * b.imaginary);
@@ -564,7 +564,7 @@ operator * :: (a: Complex, b: Complex) -> Complex {
 For most cases, 64 bit integer values are enough to represent a number range. However, some programs need to represent integer values that go beyond the normal 64 bit range.
 
 We can define a unsigned 128 bit integer as a struct of two 64 bit integers.
-```
+```jai
 U128 :: struct {
     low: u64;
     high: u64;
@@ -573,7 +573,7 @@ U128 :: struct {
 
 ## 128 Bit Integer Addition
 We can use the `adc` x86-64 assembly instruction and utilize the carry flag to carry over any significant bits that were dropped by the integer overflow of the low portion of `U128`.
-```
+```jai
 operator + :: (a: U128, b: U128) -> U128 {
     c_low  := a.low;
     c_high := a.high;
@@ -590,7 +590,7 @@ operator + :: (a: U128, b: U128) -> U128 {
 }
 ```
 We can use the `adc` x86-64 assembly instruction and utilize the carry flag to carry over any significant bits that were dropped by the integer overflow of adding a `U128` and `U64`.
-```
+```jai
 operator + :: (a: U128, b: u64) -> U128 {
     c_low  := a.low;
     c_high := a.high;
@@ -606,7 +606,7 @@ operator + :: (a: U128, b: u64) -> U128 {
 ```
 ## 128 Bit Integer Subtraction
 We can use the `sbb` x86-64 assembly instruction and utilize the carry flag to carry over any significant bits that were dropped by the integer underflow of the low portion of `U128`.
-```
+```jai
 operator - :: (a: U128, b: U128) -> U128 {
     c_low  := a.low;
     c_high := a.high;
@@ -623,7 +623,7 @@ operator - :: (a: U128, b: U128) -> U128 {
 }
 ```
 We can use the `sbb` x86-64 assembly instruction and utilize the carry flag to carry over any significant bits that were dropped by the integer underflow of subtracting a `U128` and `U64`.
-```
+```jai
 operator - :: (a: U128, b: u64) -> U128 {
     c_low  := a.low;
     c_high := a.high;
@@ -640,7 +640,7 @@ operator - :: (a: U128, b: u64) -> U128 {
 
 ## 128 Bit Integer AND
 We can define a bitwise AND overload by applying AND on each values' respectively low and high integer data members.
-```
+```jai
 operator & :: (a: U128, b: U128) -> U128 {
     c: U128;
     c.low = a.low & b.low;
@@ -651,7 +651,7 @@ operator & :: (a: U128, b: U128) -> U128 {
 
 ## 128 Bit Integer OR
 We can define a bitwise OR overload by applying OR on each values' respectively low and high integer data members.
-```
+```jai
 operator | :: (a: U128, b: U128) -> U128 {
     c: U128;
     c.low = a.low | b.low;
@@ -662,7 +662,7 @@ operator | :: (a: U128, b: U128) -> U128 {
 
 ## 128 Bit Integer XOR
 We can define a bitwise OR overload by applying OR on each values' respectively low and high integer data members.
-```
+```jai
 operator ^ :: (a: U128, b: U128) -> U128 {
     c: U128;
     c.low = a.low ^ b.low;
@@ -674,7 +674,7 @@ operator ^ :: (a: U128, b: U128) -> U128 {
 ## 128 Bit Integer Equals
 We can define a equality operator `==` overload by checking if both values' respective low and high integer data members are equivalent.
 
-```
+```jai
 operator == :: inline (a: U128, b: U128) -> bool {
     return (a.low == b.low) && (a.high == b.high);
 }
@@ -682,7 +682,7 @@ operator == :: inline (a: U128, b: U128) -> bool {
 
 ## 128 Bit Integer Not
 We can define a Not operator `!` overload by checking if low and high integer data members are both zero. If both are zero, return true, else return false.
-```
+```jai
 operator ! :: inline (a: S128) -> bool {
     return a.low == 0 && a.high == 0;
 }
