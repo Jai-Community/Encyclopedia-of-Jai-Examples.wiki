@@ -1577,3 +1577,434 @@ S
               .
               G
 ```
+
+# Directed Acyclic Word Graph
+
+This is an implementation of a directed acyclic word graph from the paper "The World's Fastest Scrabble Program" by Appel Jaconson.
+
+The algorithm from the paper can be described as follows:
+* Insert all words into a Trie.
+* Minimize the Trie bottom-up into a DAWG by merging nodes whose subtrees are structurally identical.
+* Pack nodes into a flat edge array (32 bits per edge) matching the paper's compact storage format.
+
+The Edge bit layout (32 bits) is organized in the following way:
+* bits 0-4 : letter index 0-25  (5 bits)
+* bits 5-28 : child node index   (24 bits)
+* bit 29 : is_terminal flag   (1 bit, word ends here)
+* bit 30 : is_last_edge flag  (1 bit, last edge in node)
+* bits 31-32 : unused             (2 bits)
+
+## Imports and Trie
+
+We first insert all words into a Trie and import modules such as `Basic`, `String`, `Hash_Table`, and `File`.
+
+```jai
+#import "Basic";
+#import "String";
+#import "Hash_Table";
+#import "File";
+
+// ---------------------------------------------------------------------------
+// Phase 1 – Trie
+// ---------------------------------------------------------------------------
+
+Trie_Node :: struct {
+    children : [26] *Trie_Node;
+    is_terminal : bool;
+}
+
+make_trie_node :: () -> *Trie_Node {
+    return New(Trie_Node);
+}
+
+trie_insert :: (root: *Trie_Node, word: string) {
+    node := root;
+    for i : 0..word.count-1 {
+        idx := word[i] - #char "a";
+        if !node.children[idx]
+            node.children[idx] = make_trie_node();
+        node = node.children[idx];
+    }
+    node.is_terminal = true;
+}
+```
+
+## Minimization Trie to Dawg
+We traverse the trie bottom-up.  At each node we first canonicalize all children, then compute a signature string:
+```jai
+ "<terminal_flag> | a:<child_id> b:<child_id> ..."
+```
+
+If a node with an identical signature already exists in the registry we reuse it; otherwise we register this node and assign it a fresh id. After this pass many Trie_Node pointers are redirected to shared nodes, giving us the DAWG.
+
+```jai
+minimization_registry : Table(string, *Trie_Node);
+next_node_id : int = 0;
+
+// A small wrapper so we can attach a numeric id to each canonical node.
+node_id_map : Table(*Trie_Node, int);
+
+assign_or_get_id :: (node: *Trie_Node) -> int {
+    id_ptr := table_find_pointer(*node_id_map, node);
+    if id_ptr return id_ptr.*;
+
+    id := next_node_id;
+    next_node_id += 1;
+    table_set(*node_id_map, node, id);
+    return id;
+}
+
+// Returns the canonical representative for `node` (may be a different pointer).
+canonicalize :: (node: *Trie_Node) -> *Trie_Node {
+    // Recurse into children first (bottom-up).
+    for i : 0..25 {
+        if node.children[i]
+            node.children[i] = canonicalize(node.children[i]);
+    }
+
+    // Build signature from canonical children ids.
+    builder : String_Builder;
+    if node.is_terminal  append(*builder, "T");
+    else                 append(*builder, "F");
+
+    for i : 0..25 {
+        child := node.children[i];
+        if child {
+            child_id := assign_or_get_id(child);
+            print_to_builder(*builder, "|%:%", i, child_id);
+        }
+    }
+    sig := builder_to_string(*builder);
+
+    existing := table_find_pointer(*minimization_registry, sig);
+    if existing {
+        return existing.*;          // reuse the already-registered node
+    }
+
+    // First time we see this signature – register this node.
+    table_set(*minimization_registry, sig, node);
+    assign_or_get_id(node);         // ensure it has an id
+    return node;
+}
+```
+
+# Pack into flat edge array
+Each edge is stored as one 32-bit word. All edges of a node occupy a contiguous sub-array; a node is referenced by the index of its *first* edge. The special node index 0 means "no children" (a node with no out-edges).
+
+```jai
+// Packed 32-bit edge word.
+Edge :: u32;
+
+make_edge :: (letter: int, child_first_edge: int, is_terminal: bool, is_last: bool) -> Edge {
+    e : u32 = 0;
+    e |= cast(u32)(letter          & 0x1F);        // bits 0-4
+    e |= cast(u32)(child_first_edge & 0xFF_FF_FF) << 5; // bits 5-20
+    if is_terminal  e |= (1 << 29);
+    if is_last      e |= (1 << 30);
+    return e;
+}
+
+edge_letter        :: (e: Edge) -> int  { return cast(int)(e        & 0x1F); }
+edge_child         :: (e: Edge) -> int  { return cast(int)((e >> 5) & 0xFF_FF_FF); }
+edge_is_terminal   :: (e: Edge) -> bool { return (e & (1 << 29)) != 0; }
+edge_is_last       :: (e: Edge) -> bool { return (e & (1 << 30)) != 0; }
+
+Packed_DAWG :: struct {
+    edges : [..] Edge;
+}
+
+// Maps canonical Trie_Node pointer -> index of its first edge in the array.
+node_to_first_edge : Table(*Trie_Node, int);
+
+// We need to serialize nodes in a stable order, so we collect them first.
+all_nodes : [..] *Trie_Node;
+
+collect_nodes_dfs :: (node: *Trie_Node) {
+    if table_find_pointer(*node_to_first_edge, node)  return;  // already visited
+
+    // Reserve a slot (filled in during packing).
+    table_set(*node_to_first_edge, node, -1);
+    array_add(*all_nodes, node);
+
+    for i : 0..25 {
+        child := node.children[i];
+        if child  collect_nodes_dfs(child);
+    }
+}
+
+pack_dawg :: (root: *Trie_Node) -> Packed_DAWG {
+    dawg : Packed_DAWG;
+
+    // Index 0 is reserved: the null / leaf node (no out-edges).
+    // We represent it as a single sentinel edge that is "last" with letter=0
+    // and child=0.  Lookups that arrive here know there are no children.
+    array_add(*dawg.edges, make_edge(0, 0, false, true));
+
+    // DFS to collect all reachable canonical nodes.
+    collect_nodes_dfs(root);
+
+    // --- First pass: assign first-edge indices ---
+    // We iterate all_nodes in order, laying out edges sequentially.
+    // We need to know child first-edge indices, so we do two passes.
+
+    // Compute layout offsets.  Start at 1 (slot 0 is the null sentinel).
+    offset := 1;
+    for node : all_nodes {
+        table_set(*node_to_first_edge, node, offset);
+        // Count how many children this node has.
+        child_count := 0;
+        for i : 0..25  if node.children[i]  child_count += 1;
+        // Nodes with no children get first_edge = 0 (sentinel).
+        if child_count == 0 {
+            table_set(*node_to_first_edge, node, 0);
+        } else {
+            offset += child_count;
+        }
+    }
+
+    // Resize the edge array to hold everything.
+    array_resize(*dawg.edges, offset);
+
+    // --- Second pass: write edge words ---
+    for node : all_nodes {
+        first := table_find_pointer(*node_to_first_edge, node);
+        if !first || first.* == 0  continue;   // leaf node, no edges to write
+
+        edge_idx := first.*;
+        last_child_letter := -1;
+        for i : 0..25  if node.children[i]  last_child_letter = i;
+
+        for i : 0..25 {
+            child := node.children[i];
+            if !child  continue;
+
+            child_first := table_find_pointer(*node_to_first_edge, child);
+            child_edge_idx := ifx child_first then child_first.* else 0;
+
+            is_last     := (i == last_child_letter);
+            is_terminal := child.is_terminal;
+
+            dawg.edges[edge_idx] = make_edge(i, child_edge_idx, is_terminal, is_last);
+            edge_idx += 1;
+        }
+    }
+
+    return dawg;
+}
+```
+
+## DAWG Functions
+`dawg_contains` checks whether a word is contained within a dawg. If this function returns `true`, the word is contained within the DAWG. If a word cannot be found, return false. `dawg_contains_prefix` checks whether a string is a part of a word. Unlike `dawg_contains`, `dawg_contains_prefix` does not require a complete word and will accept strings that are parts of words.
+
+```jai
+dawg_contains :: (dawg: Packed_DAWG, root_first_edge: int, word: string) -> bool {
+    first_edge := root_first_edge;
+
+    for char_idx : 0..word.count-1 {
+        letter := word[char_idx] - #char "a";
+
+        if first_edge == 0  return false;   // no children
+
+        found := false;
+        idx   := first_edge;
+        while true {
+            e := dawg.edges[idx];
+            if edge_letter(e) == letter {
+                // On the last character, check the terminal flag.
+                if char_idx == word.count-1  return edge_is_terminal(e);
+
+                first_edge = edge_child(e);
+                found = true;
+                break;
+            }
+            if edge_is_last(e)  break;
+            idx += 1;
+        }
+        if !found  return false;
+    }
+    return false;
+}
+
+// Returns true if `prefix` is a prefix of any word stored in the DAWG.
+// Unlike dawg_contains, it does not require the path to end on a terminal edge.
+dawg_contains_prefix :: (dawg: Packed_DAWG, root_first_edge: int, prefix: string) -> bool {
+    first_edge := root_first_edge;
+
+    for char_idx : 0..prefix.count-1 {
+        letter := prefix[char_idx] - #char "a";
+
+        if first_edge == 0  return false;  // no children, prefix goes nowhere
+
+        found := false;
+        idx   := first_edge;
+        while true {
+            e := dawg.edges[idx];
+            if edge_letter(e) == letter {
+                // On the final character we only need the edge to exist,
+                // not to be terminal — any continuation counts.
+                if char_idx == prefix.count-1  return true;
+
+                first_edge = edge_child(e);
+                found = true;
+                break;
+            }
+            if edge_is_last(e)  break;
+            idx += 1;
+        }
+        if !found  return false;
+    }
+
+    // Empty prefix is trivially a prefix of every word.
+    return true;
+}
+```
+
+## DAWG Helper Functions
+
+`print_dawg_stats` function track the memory footprint of the DAWG and the amount of memory saved by using this optimized data structure. The `get_words` function takes in a text file full of words separated by newlines, and transforms that into an array.
+
+```jai
+// ---------------------------------------------------------------------------
+// Pretty-print helpers
+// ---------------------------------------------------------------------------
+
+print_dawg_stats :: (dawg: Packed_DAWG, node_count: int) {
+    print("DAWG stats:\n");
+    print("  Canonical nodes : %\n", node_count);
+    print("  Edge array size : % edges\n", dawg.edges.count);
+    print("  Memory (edges)  : % bytes\n", dawg.edges.count * size_of(Edge));
+}
+
+print_first_n_edges :: (dawg: Packed_DAWG, n: int) {
+    limit := min(n, dawg.edges.count);
+    print("First % edges:\n", limit);
+    for i : 0..limit-1 {
+        e := dawg.edges[i];
+        letter_char := cast(u8)(edge_letter(e) + #char "a");
+        print("  [%] letter='%'  child=%  terminal=%  last=%\n",
+              i,
+              formatChar(letter_char),
+              edge_child(e),
+              edge_is_terminal(e),
+              edge_is_last(e));
+    }
+}
+
+formatChar :: (c: u8) -> string {
+    s : string;
+    s.data  = *c;
+    s.count = 1;
+    return copy_string(s);
+}
+
+/*
+
+'get_words' takes a text file and makes an array of words represented as strings.
+
+aa
+aah
+aahed
+aahing
+...
+zymurgies
+zymurgy
+zyzzyva
+zyzzyvas
+zzz
+*/
+
+get_words :: (filename: string) -> [] string {
+    words, success := read_entire_file(filename);
+    assert(success);
+    return split(words, #char "\n");
+}
+```
+
+## Setup and Example Usage
+
+Here is a basic example where we:
+* build the trie
+* minimize the trie into a DAWG
+* pack the output into a flat array
+* test the functionality of the DAWG against words
+
+```
+// ---------------------------------------------------------------------------
+// main – demonstrate with a small lexicon matching Figure 1 of the paper
+// ---------------------------------------------------------------------------
+
+main :: () {
+    // Get words from a text file containing words
+    words := get_words("dictionary.txt");
+
+    // -----------------------------------------------------------------------
+    // Phase 1: build the trie
+    // -----------------------------------------------------------------------
+    root := make_trie_node();
+    for w : words  trie_insert(root, w);
+    print("Trie built from % words.\n", words.count);
+    print("Words: %\n", words);
+
+    // -----------------------------------------------------------------------
+    // Phase 2: minimize into DAWG
+    // -----------------------------------------------------------------------
+    init(*minimization_registry);
+    init(*node_id_map);
+
+    dawg_root := canonicalize(root);
+
+    canonical_count := node_id_map.count;
+    print("Minimization complete. Canonical nodes: %\n", canonical_count);
+
+    // -----------------------------------------------------------------------
+    // Phase 3: pack into flat edge array
+    // -----------------------------------------------------------------------
+    init(*node_to_first_edge);
+
+    dawg := pack_dawg(dawg_root);
+
+    // Get the first-edge index for the root so we can search.
+    root_first_edge_ptr := table_find_pointer(*node_to_first_edge, dawg_root);
+    root_first_edge := ifx root_first_edge_ptr then root_first_edge_ptr.* else 0;
+
+    print_dawg_stats(dawg, canonical_count);
+    print("\n");
+    print_first_n_edges(dawg, 16);
+
+    // -----------------------------------------------------------------------
+    // Demonstrate lookup
+    // -----------------------------------------------------------------------
+    print("\n--- Lookup Strings Found ---\n");
+
+    test_words := string.[
+        "car", "cars", "cat", "cats",
+        "do",  "dog",  "dogs", "done",
+        "ear", "ears", "eat",  "eats",
+        "qi",  "queen", "vav", "zebra",
+    ];
+    print("%\n", root_first_edge);
+    for w : test_words {
+        found := dawg_contains(dawg, root_first_edge, w);
+        print("  \"%\" -> %\n", w, ifx found then "FOUND" else "not found");
+        assert(found, "[%] not found in the dictionary", w);
+    }
+
+    // not found in the dictionary.
+    test_not_in_dictionary := string.[
+        "bereshit", "daniel", "coalexander", "banananananana", "newroiualsdkfj",
+        "aaii", "joyjj", "abashest", "abbacyq", "xxxxxx", "norse",
+        "qiqqq", "pelge", "miama", "sheoll", "yacobq"
+    ];
+
+    print("\n--- Lookup Strings NOT Found ---\n");
+    for w : test_not_in_dictionary {
+        found := dawg_contains(dawg, root_first_edge, w);
+        print("  \"%\" -> %\n", w, ifx found then "FOUND" else "not found");
+        assert(!found, "function incorrect, false positive on [%]", w);
+    }
+
+    print("DAWG tested thoroughly. DAWG initialization successful.\n");
+}
+```
+
+
