@@ -3,7 +3,7 @@
 Bubble Sort is a simple sorting algorithm that repeatedly steps through the array, compares adjacent elements, and swaps them if they are in the wrong order. This process is repeated until the list is sorted.
 
 The following bubble sort algorithm below sorts all the elements in an array in ascending order.
-```
+```jai
 bubble_sort :: (array: [] int) {
 
     sorted := false;
@@ -28,7 +28,7 @@ bubble_sort :: (array: [] int) {
 Insertion sort that builds a sorted array one element at a time. Insertion sort iterates, consuming one input element each repetition, and grows a sorted output list. At each iteration, insertion sort removes one element from the input data, finds the correct location within the sorted list, and inserts it there. It repeats until no input elements remain.
 
 The following insertion sort algorithm below sorts all the elements in an array in ascending order.
-```
+```jai
 insertion_sort :: (array: [] int) {
     i := 1;
     while i < array.count {
@@ -48,7 +48,7 @@ insertion_sort :: (array: [] int) {
 Selection Sort is a simple comparison-based sorting algorithm. It works by dividing the input list into two parts: the sorted portion and the unsorted portion. The algorithm repeatedly selects the smallest (or largest, depending on the order) element from the unsorted portion and swaps it with the first unsorted element, gradually growing the sorted portion.
 
 The following selection sort algorithm below sorts all the elements in an array in ascending order.
-```
+```jai
 selection_sort :: (array: [] int) {
     N := array.count - 1;
     for i : 0..N {
@@ -68,7 +68,7 @@ selection_sort :: (array: [] int) {
 
 Heapsort is an efficient sorting algorithm that transforms an input array into a heap data structure. In a heap, each node is greater than its children. The largest node is repeatedly removed from that heap, and placed at the end of the array.
 
-```
+```jai
 heapsort :: (array: [] int) {
     heapify(array);
     end := array.count;
@@ -124,7 +124,7 @@ A merge sort works as follows:
 * Divide the unsorted list into n sub-lists, each containing one element.
 * Repeatedly merge sublists to produce new sorted sublists until there is only one sublist remaining. This will be the sorted list.
 
-```
+```jai
 merge_sort :: (arr: [] int) {
     // Merge two subarrays L and M into arr
     merge :: (arr: [] int, p: int, q: int, r: int) {
@@ -188,7 +188,7 @@ The Radix Sort algorithm sorts the elements by grouping the individual digits of
 * d is the number of digits in the largest number.
 This makes radix sort efficient for sorting large datasets with a fixed number of digits.
 
-```
+```jai
 radixsort :: (array: [] int) {
     // get the largest element from an array
     max_value := array[0];
@@ -244,7 +244,7 @@ Quicksort selects a pivot element from the array and partitions the other elemen
 * Elements greater than the pivot
 It then recursively applies the same logic to the sub-arrays.
 
-```
+```jai
 quicksort :: (array: [] int) {
 
     partition :: (array: [] int, low: int, high: int) -> int {
@@ -282,7 +282,7 @@ A linear search is a basic search algorithm that examines each element of an arr
 
 ## While Loop Linear Search
 An example of a linear search with a while loop.
-```
+```jai
 linear_search :: (array: [] int, value: int) -> found: bool, index: int {
     index := -1;
     i := 0;
@@ -298,7 +298,7 @@ linear_search :: (array: [] int, value: int) -> found: bool, index: int {
 
 ## For Loop Linear Search
 An example of a linear search with a for loop.
-```
+```jai
 linear_search :: (array: [] int, value: int) -> found: bool, index: int {
     for element, i : array {
         if element == value {
@@ -314,7 +314,7 @@ linear_search :: (array: [] int, value: int) -> found: bool, index: int {
 Binary search is a search algorithm that efficiently finds the position of a target value within a sorted array within **O(log n)** time.
 
 ## Iterative Binary Search
-```
+```jai
 binary_search :: (array: [] int, value: int) -> found: bool, index: int {
     low := 0;
     high := array.count - 1;
@@ -333,7 +333,7 @@ binary_search :: (array: [] int, value: int) -> found: bool, index: int {
 ```
 
 ## Recursive Binary Search
-```
+```jai
 binary_search :: (array: [] int, value: int) -> found: bool, index: int {
     binary_search_helper :: (array: [] int, value: int, low: int, high: int) -> found: bool, index: int {
         if low > high {
