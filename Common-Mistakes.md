@@ -860,6 +860,26 @@ while true {
 
 ---
 
+## Forgetting to declare register identifier
+**Problem:** Jai's `#asm` blocks require you to define and declare a register identifier before using it.
+```jai
+#asm {
+    // ❌ WRONG - unidentified register
+    mov.64 the_register, 10;
+}
+```
+
+**Solution:** Declare the register, then use it in the `#asm` block.
+```jai
+#asm {
+    // ✅ CORRECT
+    the_register: gpr;
+    mov.64 the_register, 10;
+}
+```
+
+---
+
 ## Assembly Statements Missing Semicolons
 **Problem:** Forgetting that assembly statements inside `#asm` blocks also require a semicolon.
 ```jai
