@@ -1,11 +1,13 @@
 # Minimax with Alpha Beta Pruning
 
-This is a Tic Tac Toe Interactive Console Application that allows a person to play against an Artificial Intelligence that uses Alpha Beta Pruning.
+This is a Tic Tac Toe console application that lets a human player compete against an AI using the Minimax algorithm with Alpha-Beta pruning.
 
-Alpha-Beta pruning is implemented as two running bounds `alpha/beta` passed into each recursive call. When `beta <= alpha`, the current branch can't possibly influence the result — so the loop breaks early, pruning the subtree. This reduces the worst-case search from `O(b^d)` to roughly `O(b^(d/2))` — a dramatic speedup.
+Alpha-Beta pruning works by passing two running bounds — `alpha` and `beta` — into each recursive call. When `beta <= alpha`, the current branch cannot possibly affect the final result, so the search stops early and prunes that subtree. This reduces the worst-case search from `O(b^d)` to roughly `O(b^(d/2))`, a dramatic speedup.
 
 ## Imports
-For the application, we import `Basic` for `print` and `String_Builder` to manipulate and concatenate strings from the console input from the terminal. To utilize the standard console input, we import `Windows` and `ReadConsoleA` for the Windows operating system and import `POSIX` for the Linux and MacOS operating system.
+
+The application imports `Basic` for `print` and `String_Builder` to build and manipulate strings. For reading console input, it imports `Windows` and `ReadConsoleA` on Windows, and `POSIX` on Linux and macOS.
+
 ```jai
 #import "Basic";   // print, read_entire_file, etc.
 
@@ -21,7 +23,9 @@ For the application, we import `Basic` for `print` and `String_Builder` to manip
 ```
 
 ## Constants
-`PLAYER_X` is `1` and `PLAYER_O` is `-1`, allowing one to flip the current player by just computing `current_player *= -1`. When the board is `EMPTY`, it is zero.
+
+`PLAYER_X` is `1` and `PLAYER_O` is `-1`. This signed encoding makes it easy to switch the current player with a single multiplication: `current_player *= -1`. An empty cell is represented by `EMPTY`, which equals zero.
+
 ```jai
 BOARD_SIZE  :: 9;   // 3x3 = 9 cells
 EMPTY       :: 0;
@@ -42,9 +46,9 @@ WIN_LINES :: int.[
 ```
 
 ## Data Structures
-Board is a plain struct with a static `[9] int` array. Zero-initialised by default (all `EMPTY`).
 
-`minimax` uses signed player encoding — `PLAYER_X = 1`, `PLAYER_O = -1`. Flipping the current player is just `current_player *= -1`, which neatly toggles between the two values.
+`Board` is a plain struct containing a static `[9] int` array. It is zero-initialized by default, meaning all cells start as `EMPTY`.
+
 ```jai
 // In Jai, structs are plain data containers — no member functions, no
 // constructors. Everything is a plain procedural function operating on data.
@@ -54,7 +58,9 @@ Board :: struct {
 ```
 
 ## Board Utilities
-Board Utilities include the ability to print the board state, the ability to check the winner of a board state, read and parse console standard input, check whether the board is full, make a move, and unmake the move. These utilities provide functionality to the Tic Tac Toe board.
+
+The board utilities handle printing the board state, checking for a winner, reading and parsing console input, checking whether the board is full, and making or undoing a move. These functions provide all the core behavior needed to run the Tic Tac Toe game.
+
 ```jai
 print_board :: (board: Board) {
     print("\n");
@@ -123,7 +129,7 @@ undo_move :: (board: *Board, index: int) {
 }
 
 // Read a single line from stdin and strip the trailing newline.
-// Jai strings are NOT null-terminated; they carry explicit length.
+// Jai strings are NOT null-terminated; they carry an explicit length.
 read_line :: () -> string {
     builder: String_Builder;
     init_string_builder(*builder);
@@ -177,12 +183,14 @@ parse_int :: (s: string) -> (int, bool) {
 }
 ```
 
-## Minimax with Alpha Beta Pruning
-The AI plays as `PLAYER_O` (score `-1` is best for it).
-For Alpha-Beta pruning: we carry two bounds:
-* alpha = best score the maximiser `(X)` is guaranteed so far
-* beta  = best score the minimiser `(O)` is guaranteed so far
-When `beta <= alpha` we can stop exploring — the opponent will never allow this branch to be reached.
+## Minimax with Alpha-Beta Pruning
+
+The AI plays as `PLAYER_O`, so lower scores are better for it. Alpha-Beta pruning tracks two bounds throughout the search:
+
+* `alpha` — the best score the maximizing player `(X)` is guaranteed so far
+* `beta` — the best score the minimizing player `(O)` is guaranteed so far
+
+When `beta <= alpha`, we can stop searching the current branch — the opponent will never allow it to be reached.
 
 ```jai
 minimax :: (board: *Board, depth: int, is_maximising: bool, alpha: int, beta: int) -> int {
@@ -249,7 +257,9 @@ find_best_move :: (board: *Board) -> int {
 ```
 
 ## Main Game Loop
-This game loop gets initializes the Tic Tac Toe board, obtains standard input from the console, and allows the human player and computer AI to make moves on the board. When the game ends, we break out of the game loop and end the program.
+
+The main game loop initializes the Tic Tac Toe board, reads input from the console, and alternates turns between the human player and the AI. When the game ends, the loop breaks and the program exits.
+
 ```jai
 main :: () {
     board: Board;   // Zero-initialised by default — all cells are EMPTY.
@@ -321,17 +331,19 @@ main :: () {
 ```
 
 # Monte Carlo Tree Search
-Monte Carlo Tree Search builds a search tree incrementally by running thousands of random game simulations. Each iteration has four phases:
 
-* **Selection** — Starting from the root, walk down the existing tree by always choosing the child with the highest UCB1 score. UCB1 = `wins/visits + C·√(ln(parent_visits)/visits)`. The constant `C=√2` prevents the AI from over-committing to any single branch before it has enough evidence.
-* **Expansion** — When we reach a node that still has unexplored moves, we pick one at random and create a new child node. The `unexplored` array is implemented with a shrink-swap trick — swap the chosen entry to the end and decrement the count — avoiding any heap re-allocation.
-* **Simulation** — From the new child, play randomly to the end of the game. No tree is built here; this is a fast, cheap signal about whether the position is roughly good or bad.
-* **Backpropagation** — Walk back from the expanded node to the root, incrementing visits on every ancestor. Add `1.0` for a win, `0.5` for a draw, `0.0` for a loss, always relative to the player who made the move that led to each node.
+Monte Carlo Tree Search (MCTS) builds a search tree incrementally by running thousands of random game simulations. Each iteration has four phases:
 
-After all iterations, the root picks the most-visited child — not the highest win rate. Visit count is a more robust signal because the algorithm naturally spends more iterations on promising branches.
+* **Selection** — Starting from the root, walk down the tree by always picking the child with the highest UCB1 score. UCB1 = `wins/visits + C·√(ln(parent_visits)/visits)`. The constant `C=√2` balances exploration and exploitation, preventing the AI from committing too strongly to one branch before it has enough evidence.
+* **Expansion** — When we reach a node that still has unexplored moves, pick one at random and create a new child node for it. The `unexplored` array uses a shrink-swap trick: swap the chosen entry to the end and decrement the count, avoiding any extra memory allocation.
+* **Simulation** — From the new child node, play randomly until the game ends. No tree is built during this phase — it is a fast, cheap way to estimate whether a position is roughly good or bad.
+* **Backpropagation** — Walk from the expanded node back up to the root, incrementing the visit count on every ancestor. Add `1.0` for a win, `0.5` for a draw, and `0.0` for a loss, always relative to the player who made the move leading to each node.
+
+After all iterations, the root selects the most-visited child rather than the child with the highest win rate. Visit count is a more robust signal because the algorithm naturally spends more iterations on promising branches.
 
 ## Imports
-For the application, we import `Basic` for `print` and `String_Builder` to manipulate and concatenate strings from the console input from the terminal. To utilize the standard console input, we import `Windows` and `ReadConsoleA` for the Windows operating system and import `POSIX` for the Linux and MacOS operating system.
+
+The application imports `Basic` for `print` and `String_Builder`. It also imports `Random` for random number generation during simulations, and `Math` for `log` and `sqrt`, which are needed by the UCB1 formula. For console input, it imports `Windows` and `ReadConsoleA` on Windows, and `POSIX` on Linux and macOS.
 
 ```jai
 #import "Basic";
@@ -349,7 +361,9 @@ For the application, we import `Basic` for `print` and `String_Builder` to manip
 ```
 
 ## Constants
-`PLAYER_X` is `1` and `PLAYER_O` is `-1`, allowing one to flip the current player by just computing `current_player *= -1`. When the board is `EMPTY`, it is zero.
+
+`PLAYER_X` is `1` and `PLAYER_O` is `2`. `MCTS_ITERATIONS` controls how many simulation cycles the AI runs per move — more iterations produce stronger play but take longer. `UCB_C` is the exploration constant `√2` used in the UCB1 formula.
+
 ```jai
 BOARD_SIZE    :: 9;
 EMPTY         :: 0;
@@ -368,7 +382,8 @@ WIN_LINES :: int.[
 ```
 
 ## Board Utilities
-Board Utilities include the ability to print the board state, the ability to check the winner of a board state, read and parse console standard input, check whether the board is full, make a move, and unmake the move. These utilities provide functionality to the Tic Tac Toe board.
+
+The board utilities handle printing the board, checking for a winner, determining the game result, finding empty cells, and reading and parsing console input. These functions provide all the core behavior needed to run the game and support the MCTS search.
 
 ```jai
 Board :: struct {
@@ -395,7 +410,7 @@ is_board_full :: (board: Board) -> bool {
     return true;
 }
 
-// Returns PLAYER_X, PLAYER_O, -1 for draw, or 0 if game is still in progress.
+// Returns PLAYER_X, PLAYER_O, -1 for draw, or 0 if the game is still in progress.
 game_result :: (board: Board) -> int {
     if check_winner(board, PLAYER_X) return PLAYER_X;
     if check_winner(board, PLAYER_O) return PLAYER_O;
@@ -447,11 +462,6 @@ read_from_standard_input :: (ch: *u8, n: u64) -> int {
     }
 }
 
-
-// -----------------------------------------------------------------------------
-//  Input helpers
-// -----------------------------------------------------------------------------
-
 read_line :: () -> string {
     builder: String_Builder;
     init_string_builder(*builder);
@@ -468,7 +478,7 @@ read_line :: () -> string {
     return builder_to_string(*builder);
 }
 
-// Returns (value, ok).  Multiple return values are a first-class Jai feature.
+// Returns (value, ok). Multiple return values are a first-class Jai feature.
 parse_int :: (s: string) -> (int, bool) {
     if s.count == 0 return 0, false;
     result   := 0;
@@ -486,35 +496,34 @@ parse_int :: (s: string) -> (int, bool) {
 ```
 
 ## Monte Carlo Tree Search Implementation
-Monte Carlo Tree Search is a decision-making algorithm used to choose optimal moves in complex problems—especially games—by combining random simulation with incremental learning of which choices work best.
 
-Instead of trying to calculate every possible outcome (which is often impossible), MCTS:
+MCTS is a decision-making algorithm that finds good moves by combining random simulation with incremental learning. Rather than evaluating every possible game state (which is computationally infeasible in complex games), MCTS:
 
-* Simulates many random playthroughs from the current position
+* Runs many random playthroughs from the current position
 * Learns which moves tend to lead to better outcomes
 * Gradually builds a tree of promising decisions
 
+The algorithm repeats the four phases — selection, expansion, simulation, and backpropagation — for many iterations. More iterations produce stronger, more reliable decisions.
 
-This algorithm repeats the steps of selection, expansion, simulation, and backpropagation many times to achieve an accurate result. The more iterations done, the higher the probability of strong decision making.
 ```jai
 // -----------------------------------------------------------------------------
 //  MCTS Node
 //
-//  In Jai, structs are plain data.  Self-referential pointers (*MCTS_Node) are
-//  fine; the struct is declared at file scope so the compiler knows the full
+//  In Jai, structs are plain data. Self-referential pointers (*MCTS_Node) are
+//  fine; the struct is declared at file scope so the compiler knows its full
 //  layout before any procedures reference it.
 // -----------------------------------------------------------------------------
 
 MCTS_Node :: struct {
     board         : Board;       // board state at this node
     move          : int;         // which cell index led to this state (-1 = root)
-    player        : int;         // which player is to move NEXT from this node
+    player        : int;         // which player moves NEXT from this node
     parent        : *MCTS_Node;
 
     // Children are stored in a dynamic array [..] — grows on demand
     children      : [..] *MCTS_Node;
 
-    // Unexplored moves for the node (filled at creation, shrinks as we expand)
+    // Unexplored moves for this node (filled at creation, shrinks as we expand)
     unexplored     : [BOARD_SIZE] int;
     unexplored_count : int;
 
@@ -522,7 +531,7 @@ MCTS_Node :: struct {
     wins          : float;       // fractional: win=1, draw=0.5, loss=0
 }
 
-// Allocate and initialise a new node.
+// Allocate and initialize a new node.
 // 'New(T)' in Jai heap-allocates one T (like C's malloc + memset 0).
 new_node :: (board: Board, move: int, player: int, parent: *MCTS_Node) -> *MCTS_Node {
     node := New(MCTS_Node);
@@ -546,7 +555,7 @@ free_tree :: (node: *MCTS_Node) {
     free(node);
 }
 
-// True once every legal move from this node has a child.
+// Returns true once every legal move from this node has a corresponding child.
 is_fully_expanded :: (node: *MCTS_Node) -> bool {
     return node.unexplored_count == 0;
 }
@@ -585,8 +594,8 @@ best_uct_child :: (node: *MCTS_Node) -> *MCTS_Node {
 
 // -----------------------------------------------------------------------------
 //  PHASE 1 — Selection
-//  Walk down the tree using UCB1 until we hit a non-terminal, non-fully-
-//  expanded node.
+//  Walk down the tree using UCB1 until we reach a node that is either
+//  terminal or not yet fully expanded.
 // -----------------------------------------------------------------------------
 
 select_node :: (root: *MCTS_Node) -> *MCTS_Node {
@@ -599,7 +608,7 @@ select_node :: (root: *MCTS_Node) -> *MCTS_Node {
 
 // -----------------------------------------------------------------------------
 //  PHASE 2 — Expansion
-//  Pick one random unexplored move, create a child node for it.
+//  Pick one random unexplored move and create a new child node for it.
 // -----------------------------------------------------------------------------
 
 expand :: (node: *MCTS_Node) -> *MCTS_Node {
@@ -667,7 +676,7 @@ backpropagate :: (node: *MCTS_Node, result: int, ai_player: int) {
         current.visits += 1;
 
         // The player who made the move that led TO 'current' is the *parent's*
-        // current player.  We award the win to whoever owns this node's move.
+        // current player. We award the win to whoever owns this node's move.
         mover := ifx current.parent != null then current.parent.player else -99;
 
         if result == -1 {
@@ -683,7 +692,7 @@ backpropagate :: (node: *MCTS_Node, result: int, ai_player: int) {
 
 // -----------------------------------------------------------------------------
 //  Top-level MCTS search
-//  Runs MCTS_ITERATIONS selection/expansion/simulation/backprop cycles,
+//  Runs MCTS_ITERATIONS selection/expansion/simulation/backpropagation cycles,
 //  then returns the index of the move with the most visits at the root.
 // -----------------------------------------------------------------------------
 
@@ -729,7 +738,9 @@ seed_rng :: () {
 ```
 
 ## Main Game Loop
-This game loop gets initializes the Tic Tac Toe board, obtains standard input from the console, and allows the human player and computer AI to make moves on the board. When the game ends, we break out of the game loop and end the program.
+
+The main game loop initializes the board, prints instructions, and alternates turns between the human player and the MCTS AI. When the game ends — by a win or a draw — the loop breaks and the program exits.
+
 ```jai
 main :: () {
     seed_rng();
@@ -798,4 +809,3 @@ main :: () {
     }
 }
 ```
-
