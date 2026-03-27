@@ -23,6 +23,6 @@ This encyclopedia hopes to better explain through examples on how to write Jai c
    8. [Directed Acyclic Word Graph](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Graph-Algorithms#directed-acyclic-word-graph)
 6. [Assembly Language Examples](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Assembly-Language-Examples)
 7. [Artificial Intelligence with Tic Tac Toe](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/AI-with-Tic-Tac-Toe)
-   1. (Minimax with Alpha Beta Pruning)[https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/AI-with-Tic-Tac-Toe#minimax-with-alpha-beta-pruning)
-   2. (Monte Carlo Tree Search)[https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/AI-with-Tic-Tac-Toe#monte-carlo-tree-search]
+   1. [Minimax with Alpha Beta Pruning](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/AI-with-Tic-Tac-Toe#minimax-with-alpha-beta-pruning)
+   2. [Monte Carlo Tree Search](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/AI-with-Tic-Tac-Toe#monte-carlo-tree-search)
    
