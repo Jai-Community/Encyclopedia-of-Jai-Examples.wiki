@@ -19,7 +19,7 @@ This encyclopedia hopes to better explain through examples on how to write Jai c
    4. [Dijkstra's Algorithm](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Graph-Algorithms#dijkstras-algorithm)
    5. [Bellman Ford Algorithm](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Graph-Algorithms#bellman-ford-algorithm)
    6. [Graph Coloring Algorithm](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Graph-Algorithms#graph-coloring-algorithm)
-   7. [A* Pathfinding with Manhateen Distance](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Graph-Algorithms#a-pathfinding-with-manhatten-distance)
+   7. [A* Pathfinding with Manhatten Distance](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Graph-Algorithms#a-pathfinding-with-manhatten-distance)
    8. [Directed Acyclic Word Graph](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Graph-Algorithms#directed-acyclic-word-graph)
 6. [Assembly Language Examples](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Assembly-Language-Examples)
 7. [Artificial Intelligence with Tic Tac Toe](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/AI-with-Tic-Tac-Toe)
