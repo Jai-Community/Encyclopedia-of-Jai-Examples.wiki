@@ -153,6 +153,38 @@ average :: (array: []$T) -> T {
 }
 ```
 
+
+## Polymorphic Array Shuffle
+
+This is some code to shuffle an array using the Fischer-Yates shuffle algorithm. One can define a `random_s64` function to make the casting to make the code more aesthetically pleasing to read. This algorithm works across of sorts of different data types, e.g. floats, integers, strings, user defined objects, etc.
+
+```jai
+random_s64 :: () -> s64 {
+    r := (random_get() & 0x7FFF_FFFF);
+    return cast(s64)r;
+}
+
+shuffle :: (array: [] $T) {
+    N := array.count - 1;
+    for < i : 1..N {
+        r := random_s64() % i;
+        array[i], array[r] = array[r], array[i];
+    }
+}
+```
+
+Here is a while loop version of the code:
+```jai
+shuffle :: (array: [] $T) {
+    i := array.count - 1;
+    while i >= 1 {
+        r := random_s64() % i;
+        array[i], array[r] = array[r], array[i];
+        i -= 1;
+    }
+}
+```
+
 # Polymorphic Sorting Algorithms
 
 ## Bubble Sort
@@ -495,37 +527,6 @@ main :: () {
     array_floats := float.[3.14, 97.3, 60.3, 4.5, 1.2];
     quicksort(array_floats, (a,b) => a < b);
     print("%\n", array_floats);
-}
-```
-
-# Polymorphic Array Shuffle
-
-This is some code to shuffle an array using the Fischer-Yates shuffle algorithm. One can define a `random_s64` function to make the casting to make the code more aesthetically pleasing to read. This algorithm works across of sorts of different data types, e.g. floats, integers, strings, user defined objects, etc.
-
-```jai
-random_s64 :: () -> s64 {
-    r := (random_get() & 0x7FFF_FFFF);
-    return cast(s64)r;
-}
-
-shuffle :: (array: [] $T) {
-    N := array.count - 1;
-    for < i : 1..N {
-        r := random_s64() % i;
-        array[i], array[r] = array[r], array[i];
-    }
-}
-```
-
-Here is a while loop version of the code:
-```jai
-shuffle :: (array: [] $T) {
-    i := array.count - 1;
-    while i >= 1 {
-        r := random_s64() % i;
-        array[i], array[r] = array[r], array[i];
-        i -= 1;
-    }
 }
 ```
 
