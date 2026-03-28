@@ -1,18 +1,20 @@
-# Polymorphic Add
+# Basic Polymorphism
+
+## Polymorphic Add
 A polymorphic add returns the sum of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```jai
 add :: (a: $T, b: T) -> T {
     return a + b;
 }
 ```
-# Polymorphic Sub
+## Polymorphic Sub
 A polymorphic sub returns the difference of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```jai
 sub :: (a: $T, b: T) -> T {
     return a + b;
 }
 ```
-# Polymorphic Multiply
+## Polymorphic Multiply
 A polymorphic multiply returns the product of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```jai
 multiply :: (a: $T, b: T) -> T {
@@ -20,7 +22,7 @@ multiply :: (a: $T, b: T) -> T {
 }
 ```
 
-# Polymorphic Divide
+## Polymorphic Divide
 A polymorphic divide returns the division of two elements of the same datatype. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```jai
 divide :: (a: $T, b: T) -> T {
@@ -28,7 +30,7 @@ divide :: (a: $T, b: T) -> T {
 }
 ```
 
-# Polymorphic Max
+## Polymorphic Max
 A polymorphic max returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```jai
 max :: (a: $T, b: T) -> T {
@@ -37,7 +39,7 @@ max :: (a: $T, b: T) -> T {
 }
 ```
 
-# Polymorphic Min
+## Polymorphic Min
 A polymorphic min returns the greater of two elements. This function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```jai
 min :: (a: $T, b: T) -> T {
@@ -46,7 +48,7 @@ min :: (a: $T, b: T) -> T {
 }
 ```
 
-# Polymorphic Absolute Value
+## Polymorphic Absolute Value
 A polymorphic absolute value function that transforms a negative value into a positive value and leaves the positive value alone. This function generalizes across all sorts of different number types such as `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```jai
 abs :: (x: $T) -> T {
@@ -58,7 +60,7 @@ abs :: (x: $T) -> T {
 }
 ```
 
-# Polymorphic Linear Search
+## Polymorphic Linear Search
 
 A linear search that iterates across an array to find a value that is equivalent to the provided given parameter.
 ```jai
@@ -72,7 +74,7 @@ linear_search :: (array: [] $T, value: T) -> int {
 }
 ```
 
-# Polymorphic Clamp
+## Polymorphic Clamp
 Clamping is the process of limiting a value to a range between a minimum and a maximum value. As a polymorphic procedure, this function generalizes across all sorts of different types like `s64`, `s32`, `s8`, `float32`, and `float64`.
 ```jai
 clamp :: (a: $T, min: T, max: T) -> T {
@@ -86,7 +88,7 @@ clamp :: (a: $T, min: T, max: T) -> T {
 }
 ```
 
-# Polymorphic Reverse
+## Polymorphic Reverse
 
 A function to reverse all elements in the array such that the first element is the last element and vice versa.
 ```jai
@@ -101,7 +103,7 @@ reverse :: (array: [] $T) {
 }
 ```
 
-# Polymorphic Fill
+## Polymorphic Fill
 This function fills an entire array with a specified value.
 ```jai
 fill :: (array: [] $T, value: T) {
@@ -111,7 +113,7 @@ fill :: (array: [] $T, value: T) {
 }
 ```
 
-# Polymorphic Count Occurances
+## Polymorphic Count Occurances
 This function counts how many times a value appears in an array.
 ```jai
 count_occurrences :: (array: []$T, value: T) -> int {
@@ -125,7 +127,7 @@ count_occurrences :: (array: []$T, value: T) -> int {
 }
 ```
 
-# Polymorphic Sum of Array Elements
+## Polymorphic Sum of Array Elements
 This function calculates the sum of all elements in an array.
 ```jai
 sum :: (array: []$T) -> T {
@@ -137,7 +139,7 @@ sum :: (array: []$T) -> T {
 }
 ```
 
-# Polymorphic Average of Array Elements
+## Polymorphic Average of Array Elements
 This function calculates the average value of array elements.
 ```jai
 average :: (array: []$T) -> T {
