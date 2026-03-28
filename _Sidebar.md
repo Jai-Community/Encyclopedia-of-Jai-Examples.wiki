@@ -25,6 +25,7 @@
    3. [Complex](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Using-Operator-Overloading-for-Math#complex-numbers)
    4. [Integer 128](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Using-Operator-Overloading-for-Math#complex-numbers)
 10. [Polymorphic Algorithms](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Polymorphic-Algorithms)
+    1. [Basic Polymorphism](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Polymorphic-Algorithms#basic-polymorphism)
 11. [Polymorphic Data Structures](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Polymorphic-Data-Structures)
 12. [Metaprogramming](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Metaprogramming)
 13. [Common Mistakes](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Common-Mistakes)
